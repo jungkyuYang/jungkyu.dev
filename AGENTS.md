@@ -28,15 +28,17 @@ src/
 
 ```text
 <slice>/
-├── ui/         # React 컴포넌트 (*.tsx) — 필요 시 *Layouts.tsx 분리, Client Hook 사용 시 최상단 'use client' 명시
-├── model/      # Context · Zustand store · 도메인 타입 정의 (*.ts / *.tsx)
-├── lib/        # 순수 가공 함수 · 커스텀 훅 (*.ts)
-├── api/        # 해당 슬라이스 전용 fetch/쿼리 (*.ts)
-└── index.ts    # Public API (npm run gen으로 자동 생성)
+├── ui/         # React 컴포넌트 (*.tsx) — JSX는 ui/에만 배치, Client Hook 사용 시 최상단 'use client' 명시
+├── model/      # Context · Zustand store · 도메인 타입 (*.ts) — ui/ import 금지
+├── lib/        # 순수 가공 함수 · 커스텀 훅 (*.ts) — ui/ import 금지
+├── config/     # 순수 선언 데이터 (*.ts) — React·HTTP·store import 금지
+├── api/        # REST 정의는 entities/*/api만 소유 (features/widgets에는 api/ 금지)
+└── index.ts    # Public API (신규 슬라이스는 명시적 named re-export 우선)
 ```
 
-- **금지**: `components/`, `utils/`, `helpers/`, `views/` 같은 임의 폴더명을 섞어 쓰지 않는다.
-- **Public API 원칙**: 외부 슬라이스는 내부 파일 경로 대신 가능한 슬라이스 루트(`index.ts`)를 통해 import한다. 단, `pdfjs-dist`(canvas SSR 충돌)처럼 SSR 분리가 필요한 경로(`src/widgets/pdf-preview/ui`)는 `scripts/generate-indices.mjs`의 `IGNORE_PATHS`에 유지한다.
+- **목적 기반 폴더명 (`purposeFolder`)**: 신규 모듈에 `components/`, `hooks/`, `utils/`, `helpers/`, `types/`, `constants/` 같은 범용 폴더를 추가하지 않고 목적 기반 폴더명을 사용한다. 기존 레거시 경로(`shared/constants`, `lib/hooks`)는 점진 정리 전까지 동결한다.
+- **Public API & 배럴 주의**: 기존 `npm run gen` 자동 배럴은 호환성을 위해 유지하되, **신규 슬라이스·리팩터링에서는 레이어 최상위 통합 배럴(`widgets/index.ts`)과 `export *`를 지양하고 슬라이스 루트 명시적 named re-export로 전환**한다(Next.js 번들 트리쉐이킹·SSR 충돌 방지). `src/widgets/pdf-preview/ui`는 `scripts/generate-indices.mjs`의 `IGNORE_PATHS`에 유지한다.
+- **Zustand 셀렉터 규칙**: `useXxxStore()` 무셀렉터 구독 금지 — 반드시 `useXxxStore((s) => s.field)` 또는 콜백 내 `getState()`를 사용한다.
 
 ---
 
