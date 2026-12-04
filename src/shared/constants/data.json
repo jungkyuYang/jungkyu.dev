@@ -98,14 +98,14 @@
       "id": "reprosnap",
       "name": "reprosnap",
       "title": "ReproSnap — 1-Click Browser Bug to Playwright & AI Context",
-      "description": "웹 QA·버그 재현 과정을 1클릭 Playwright 테스트 코드와 AI 디버깅 컨텍스트로 변환하는 Chrome MV3 확장",
-      "customDescription": "최소 권한 Chrome MV3(activeTab + world:MAIN)로 클릭 인과 체인·네트워크 오류·콘솔 에러를 로컬 캡처하고 민감정보를 자동 마스킹해 Playwright .spec.ts와 Claude Code/Cursor용 컨텍스트로 내보내는 오픈소스 개발자 도구입니다.",
+      "description": "웹 QA·버그 재현 과정을 1클릭 Playwright 테스트 코드와 AI 디버깅 컨텍스트로 변환하는 Chrome Web Store 공식 출시 MV3 확장",
+      "customDescription": "Chrome Web Store 공식 출시 개발자 도구. 최소 권한 Chrome MV3(activeTab + world:MAIN)로 클릭 인과 체인·네트워크 오류·콘솔 에러를 로컬 캡처하고 민감정보를 자동 마스킹해 Playwright .spec.ts와 Claude Code/Cursor용 컨텍스트로 내보냅니다.",
       "customCreatedAt": "2026-12-03",
-      "customUpdatedAt": "2026-12-03",
+      "customUpdatedAt": "2026-12-04",
       "language": "TypeScript",
       "techStack": ["TypeScript", "Chrome MV3", "Playwright", "Node.js"],
       "githubUrl": "https://github.com/jungkyuYang/reprosnap",
-      "liveUrl": "https://jungkyuyang.github.io/reprosnap/"
+      "liveUrl": "https://chromewebstore.google.com/detail/reprosnap-%E2%80%94-bug-to-ai-age/elponamamiancmkbkmbaobllfbhmjccp"
     }
   ],
   "socials": {
