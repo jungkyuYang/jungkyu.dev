@@ -33,6 +33,36 @@ export async function generateMetadata({ params }: Props) {
   );
 }
 
+const sources = [
+  {
+    id: 'reprosnap',
+    label: '테스트한 코드 · c116589',
+    url: 'https://github.com/jungkyuYang/reprosnap/commit/c116589c1807c22276951a45737e4a486d785fe0',
+  },
+  {
+    id: 'reproweb-agent',
+    label: '테스트한 코드 · 5bd2cdf',
+    url: 'https://github.com/jungkyuYang/reproweb-agent/commit/5bd2cdfea05918688a2fb24d07fabca4795e06e4',
+  },
+  {
+    id: 'trends-behind',
+    label: '현재 공개 RSS 보기',
+    url: 'https://rss.blog.naver.com/didwjd8590.xml',
+  },
+];
+
+function ProjectSource({ id }: { id: string }) {
+  const source = sources.find((entry) => entry.id === id);
+  if (!source) return null;
+  return (
+    <div className={s.actions}>
+      <a className="button secondary compact" href={source.url} target="_blank" rel="noreferrer">
+        {source.label} ↗
+      </a>
+    </div>
+  );
+}
+
 export default async function Page({ params }: Props) {
   const { name } = await params;
   const position = allWork.findIndex((p) => p.id === name);
@@ -103,6 +133,7 @@ export default async function Page({ params }: Props) {
                 </p>
                 <h2>{item.headline}</h2>
                 <p className={s.body}>{item.result}</p>
+                <ProjectSource id={name} />
               </div>
               {name === 'shorts-studio' && <FirstDayChart />}
             </section>
@@ -214,6 +245,7 @@ export default async function Page({ params }: Props) {
         <div>
           <h2>{repro ? '출시와 검증' : '팀 성과'}</h2>
           <p>{project.result}</p>
+          <ProjectSource id={name} />
         </div>
         <div>
           <h2>해결하려던 문제</h2>
