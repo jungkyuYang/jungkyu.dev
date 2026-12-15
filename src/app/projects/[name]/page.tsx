@@ -35,7 +35,7 @@ export default async function Page({ params }: Props) {
     const following = archive[(archive.indexOf(other) + 1) % archive.length];
     return (
       <main id="main-content" className={`wrap ${s.page}`}>
-        <Link className="button secondary compact" href="/projects#archive">
+        <Link className="button secondary compact" href={'/projects#work-' + other.id}>
           ← 다른 프로젝트
         </Link>
         <h1 className={s.title}>{other.title}</h1>

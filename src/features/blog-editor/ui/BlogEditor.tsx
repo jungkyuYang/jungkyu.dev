@@ -13,7 +13,7 @@ const prefix = 'jungkyu.blog.draft.v1.';
 const empty: Draft = { id: '', title: '', body: '', updated: 0 };
 const failure = '저장할 수 없습니다. 다른 화면으로 이동하기 전에 파일로 내려받아 주세요.';
 
-export function BlogEditor() {
+export function BlogEditor({ source = 'velog' }: { source?: 'naver' | 'velog' }) {
   const [draft, setDraft] = useState(empty);
   const [drafts, setDrafts] = useState<Draft[]>([]);
   const [preview, setPreview] = useState(false);
@@ -161,7 +161,10 @@ export function BlogEditor() {
 
   return (
     <main id="main-content" className={`wrap ${s.page}`}>
-      <Link href="/blog" className="button secondary compact">
+      <Link
+        href={source === 'naver' ? '/blog?source=naver' : '/blog'}
+        className="button secondary compact"
+      >
         ← 블로그 목록
       </Link>
       <div className={s.row}>

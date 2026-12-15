@@ -1,6 +1,7 @@
 'use client';
 import { Suspense } from 'react';
 
+import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 
 import type { Feed } from '@/shared/api/blogPosts';
@@ -37,6 +38,27 @@ function Posts({ velog, naver, source }: Feeds & { source: keyof Feeds }) {
   const [first, ...rest] = posts;
   return (
     <>
+      <div className={s.heading}>
+        <h1>블로그</h1>
+        <Link
+          href={tech ? '/blog/write' : '/blog/write?source=naver'}
+          className="button secondary compact"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            stroke="currentColor"
+            fill="none"
+            strokeWidth="2"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4" />
+          </svg>
+          글쓰기
+        </Link>
+      </div>
       <div className={s.sub}>
         <div className={s.tabs} role="group" aria-label="글 출처">
           <button aria-pressed={tech} onClick={() => setSource('velog')}>

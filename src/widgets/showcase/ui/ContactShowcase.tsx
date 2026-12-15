@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 import { FaLinkedin } from 'react-icons/fa6';
 import { SiGithub, SiNaver, SiVelog } from 'react-icons/si';
@@ -26,13 +26,21 @@ const icons: Record<string, typeof SiGithub> = {
 
 export function ContactShowcase({ channels }: { channels: ContactChannel[] }) {
   const [status, setStatus] = useState('');
+  const manual = useRef<HTMLInputElement>(null);
+  const [showManual, setShowManual] = useState(false);
   const email = channels.find((c) => c.id === 'email');
   const copy = async (value: string) => {
     try {
       await navigator.clipboard.writeText(value);
+      setShowManual(false);
       setStatus('이메일 주소를 복사했습니다.');
     } catch {
-      setStatus('복사 권한이 없습니다. 위 이메일 주소를 직접 선택해 복사해 주세요.');
+      setShowManual(true);
+      setStatus('자동 복사가 차단됐습니다. 선택된 주소를 직접 복사해 주세요.');
+      requestAnimationFrame(() => {
+        manual.current?.focus();
+        manual.current?.select();
+      });
     }
   };
   return (
@@ -53,7 +61,20 @@ export function ContactShowcase({ channels }: { channels: ContactChannel[] }) {
               주소 복사
             </button>
           </div>
-          <p role="status" className={s.status}>
+          {showManual && (
+            <input
+              ref={manual}
+              type="text"
+              className={'field ' + s.manual}
+              readOnly
+              aria-label="직접 복사할 이메일 주소"
+              aria-describedby="copy-status"
+              value={email.handle}
+              onFocus={(e) => e.currentTarget.select()}
+              onClick={(e) => e.currentTarget.select()}
+            />
+          )}
+          <p role="status" id="copy-status" className={s.status}>
             {status}
           </p>
         </div>

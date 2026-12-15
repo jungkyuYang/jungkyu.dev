@@ -9,6 +9,7 @@ import { loadPosts } from '@/shared/api/blogPosts';
 import data from '@/shared/constants/data.json';
 import { selectedWork } from '@/shared/constants/work';
 
+import { ArchiveEntry } from './ArchiveEntry';
 import s from './portfolio-showcase.module.css';
 
 const CORE_STACK = [
@@ -161,7 +162,7 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
           <section className={s.block} id="archive">
             <h2 className={s.sectionTitle}>다른 프로젝트</h2>
             {archive.map((p) => (
-              <details key={p.id} className={s.detail}>
+              <ArchiveEntry key={p.id} id={p.id}>
                 <summary>
                   <span>{p.title}</span>
                   <small>{p.techStack[0]}</small>
@@ -182,7 +183,7 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
                 >
                   상세 보기 <FiArrowRight aria-hidden size={17} />
                 </Link>
-              </details>
+              </ArchiveEntry>
             ))}
           </section>
           <section className={s.grid} id="open-source">

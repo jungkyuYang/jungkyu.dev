@@ -763,3 +763,19 @@
 .channelList .channel > div:first-child {
   flex: initial;
 }
+
+.mail .manual {
+  width: min(100%, 26rem);
+  margin-top: 16px;
+}
+.mail .status {
+  max-width: calc(100% - 160px);
+}
+@media (max-width: 800px) {
+  .mail .status {
+    max-width: 100%;
+  }
+}
+.detail {
+  scroll-margin-top: 24px;
+}
