@@ -1,0 +1,283 @@
+.lab {
+  margin: clamp(36px, 6vw, 76px) 0 32px;
+  min-width: 0;
+}
+.head,
+.top,
+.mix,
+.testLine,
+.setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.head {
+  padding-top: 36px;
+  border-top: 1px solid var(--line);
+  margin-bottom: 26px;
+}
+.head h2 {
+  font-weight: 740;
+  letter-spacing: -0.045em;
+  line-height: 1.24;
+  font-size: var(--section-title);
+}
+.modes {
+  display: flex;
+  background: #e7e8e4;
+  border-radius: 12px;
+  padding: 4px;
+  gap: 3px;
+  width: fit-content;
+}
+.modes button {
+  padding: 0 16px;
+  min-height: 42px;
+  border-radius: 9px;
+  font-weight: 650;
+  font-size: 15px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.modes button[aria-pressed='true'] {
+  background: #fff;
+  color: var(--blue);
+  box-shadow: 0 1px 3px #1223441a;
+}
+.modes button:hover {
+  color: var(--blue);
+}
+.pair,
+.single {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(24px, 4vw, 56px);
+}
+.single {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+.copy :is(h2, h3) {
+  letter-spacing: -0.045em;
+  font-size: clamp(24px, 2.3vw, 32px);
+  font-weight: 740;
+  line-height: 1.32;
+  margin: 8px 0;
+  text-wrap: balance;
+}
+.copy p:not(:first-child) {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.72;
+  margin: 10px 0 18px;
+}
+.sound,
+.experiment {
+  border-radius: 22px;
+  padding: clamp(18px, 2.5vw, 32px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  min-height: 340px;
+}
+.sound {
+  background: #132c26;
+  color: #fff7e6;
+}
+.top strong {
+  font-size: 25px;
+  letter-spacing: -0.05em;
+  font-weight: 730;
+}
+.top span,
+.pads span {
+  font:
+    600 12px/1.4 ui-monospace,
+    monospace;
+}
+.pads {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.pads button {
+  background: #f6be91;
+  color: #20251d;
+  min-width: 0;
+  padding: clamp(10px, 1.3vw, 18px);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  justify-content: space-between;
+  cursor: pointer;
+}
+.pads button:nth-child(2) {
+  background: #b9e3ef;
+}
+.pads button:nth-child(3) {
+  background: #d6c4ff;
+}
+.pads strong {
+  text-transform: capitalize;
+  font-size: 18px;
+  letter-spacing: -0.03em;
+}
+.pads svg {
+  width: 100%;
+  height: auto;
+  fill: currentColor;
+}
+.pads span,
+.mix label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pads span svg {
+  width: 12px;
+}
+.pads button:is(:hover, .picked) {
+  box-shadow:
+    inset 0 0 0 3px #172722,
+    inset 0 0 0 5px #fff9;
+}
+.sound :is(button, input):focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+.mix {
+  font-size: 14px;
+  font-weight: 550;
+}
+.mix label {
+  min-height: 34px;
+}
+.mix input {
+  width: 100px;
+  accent-color: var(--sun);
+  cursor: pointer;
+}
+.mix span {
+  min-width: 40px;
+}
+.experiment {
+  background: #e6ecff;
+}
+.editor {
+  position: relative;
+  min-height: 133px;
+  border-radius: 16px;
+  background: white;
+  padding: 16px;
+}
+.setting {
+  font-weight: 680;
+  min-height: 44px;
+  font-size: 16px;
+  flex-wrap: nowrap;
+}
+.setting button {
+  position: relative;
+  flex: none;
+  width: 38px;
+  height: 22px;
+  background: #667085;
+  border-radius: 16px;
+  cursor: pointer;
+}
+.setting button:focus-visible {
+  z-index: 2;
+}
+.setting button span {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: white;
+}
+.setting button[aria-checked='true'] {
+  background: var(--blue);
+}
+.setting button[aria-checked='true'] span {
+  left: 19px;
+}
+.cover,
+.offer {
+  background: #182546;
+  color: white;
+  padding: 16px;
+  font-weight: 700;
+  font-size: 14px;
+  border-radius: 10px;
+  text-align: center;
+}
+.cover {
+  position: absolute;
+  right: 8px;
+  top: 10px;
+  background: #aa2c23;
+}
+.offer {
+  margin-top: 10px;
+}
+.testLine {
+  font-weight: 600;
+  font-size: 14px;
+}
+@media (max-width: 860px) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .copy p:not(:first-child) {
+    font-size: 16px;
+  }
+}
+@media (max-width: 540px) {
+  .sound,
+  .experiment {
+    gap: 16px;
+    padding: 15px;
+    min-height: 300px;
+  }
+  .pads {
+    gap: 6px;
+  }
+  .pads button {
+    padding: 10px 7px;
+    border-radius: 10px;
+    gap: 19px;
+  }
+  .pads strong {
+    font-size: 15px;
+  }
+  .pads span {
+    font-size: 10px;
+    gap: 4px;
+  }
+  .top span {
+    font-size: 10px;
+  }
+  .mix {
+    gap: 5px;
+  }
+  .setting {
+    font-size: 14px;
+  }
+  .head {
+    margin-bottom: 20px;
+  }
+  .testLine {
+    gap: 9px;
+    font-size: 13px;
+  }
+  .modes button {
+    padding: 0 13px;
+  }
+}

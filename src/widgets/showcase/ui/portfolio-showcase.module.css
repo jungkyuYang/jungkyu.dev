@@ -1023,3 +1023,27 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.capture {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  margin-bottom: 14px;
+  border: 1px solid var(--line);
+}
+.evidence {
+  margin: 28px 0 20px;
+}
+.evidence figcaption {
+  margin-top: 9px;
+}
+.studioCase > a {
+  margin: 0 10px 10px 0;
+}
+.studioCase:has(.evidence) {
+  max-width: 900px;
+}
+.studioCase .evidence img {
+  display: block;
+}

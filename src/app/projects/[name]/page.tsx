@@ -10,6 +10,7 @@ import { PdfPreviewWidget } from '@/widgets/pdf-preview/ui/PdfPreviewWidget';
 import { FirstDayChart } from '@/widgets/showcase/ui/FirstDayChart';
 import s from '@/widgets/showcase/ui/portfolio-showcase.module.css';
 import { ProjectImage } from '@/widgets/showcase/ui/ProjectImage';
+import { ProjectLab } from '@/widgets/showcase/ui/ProjectLab';
 
 import { pageMetadata } from '../../siteMetadata';
 
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: Props) {
     item.title,
     'summary' in item ? item.summary : item.customDescription,
     '/projects/' + item.id,
-    'src' in item ? item.src || undefined : undefined,
+    'src' in item ? item.src || undefined : 'screen' in item ? item.screen?.src : undefined,
   );
 }
 
@@ -70,19 +71,34 @@ export default async function Page({ params }: Props) {
               ))}
             </ul>
           )}
+          {item.screen && (
+            <figure className={s.evidence}>
+              <ProjectImage {...item.screen} sizes="(max-width:960px) 91vw,850px" priority />
+              <figcaption className={s.meta}>
+                2026.12.15 공개 {name === 'shortus' ? '프로토타입 비교' : '화면'} · 눌러서 확대
+              </figcaption>
+            </figure>
+          )}
           {item.result && (
             <section className={s.impact}>
               <div>
                 <p className={s.kicker}>
-                  {['career-manager', 'content-check', 'product-hub', 'market-dashboard'].includes(
-                    name,
-                  )
-                    ? '내부 검증'
-                    : name === 'fan-journal'
-                      ? '브라우저 실측'
-                      : name === 'reproweb-agent'
-                        ? '테스트 결과'
-                        : '운영 기록'}{' '}
+                  {name === 'shortus'
+                    ? '프로토타입 실측'
+                    : name === 'softkey'
+                      ? '공개 데모'
+                      : [
+                            'career-manager',
+                            'content-check',
+                            'product-hub',
+                            'market-dashboard',
+                          ].includes(name)
+                        ? '내부 검증'
+                        : name === 'fan-journal'
+                          ? '브라우저 실측'
+                          : name === 'reproweb-agent'
+                            ? '테스트 결과'
+                            : '운영 기록'}{' '}
                   · {item.verified?.replaceAll('-', '.')} 기준
                 </p>
                 <h2>{item.headline}</h2>
@@ -96,6 +112,17 @@ export default async function Page({ params }: Props) {
               사이트 보기 ↗
             </a>
           )}
+          {name === 'shortus' && (
+            <a
+              className="button secondary compact"
+              href={item.url + 'occlusion-demo/wait.html'}
+              target="_blank"
+              rel="noreferrer"
+            >
+              원본 비교 시연 ↗
+            </a>
+          )}
+          {(name === 'shortus' || name === 'softkey') && <ProjectLab project={name} />}
           <ol aria-label="사용 흐름">
             {item.steps.map((step, i) => (
               <li key={step}>

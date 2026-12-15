@@ -11,6 +11,7 @@ import { allWork, archive, groups, selectedWork, spotlight } from '@/shared/cons
 import { ArchiveEntry } from './ArchiveEntry';
 import { FirstDayChart } from './FirstDayChart';
 import s from './portfolio-showcase.module.css';
+import { ProjectLab } from './ProjectLab';
 
 const CORE_STACK = [
   'TypeScript',
@@ -161,6 +162,7 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
           </article>
         ))}
       </div>
+      {preview && <ProjectLab />}
       {(preview
         ? [{ group: '자동화와 서비스', items: groups.map((g) => g.items[0]), anchor: 'studio' }]
         : groups
@@ -177,6 +179,16 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
           {items.map((p) => (
             <article className={s.studioRow} id={'entry-' + p.id} key={p.id}>
               <div>
+                {p.screen && (
+                  <Image
+                    className={s.capture}
+                    src={p.screen.src}
+                    width={p.screen.width}
+                    height={p.screen.height}
+                    sizes="(max-width:800px) 90vw, 320px"
+                    alt=""
+                  />
+                )}
                 <p className={s.kicker}>{p.status}</p>
                 <h3>{p.title}</h3>
                 {!preview && <CommitDate id={p.id} />}
