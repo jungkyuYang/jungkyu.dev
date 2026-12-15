@@ -83,6 +83,7 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
           <div className={s.featureText}>
             <p className={s.kicker}>{flagship.category}</p>
             <ProjectHeading className={s.featureTitle}>{flagship.title}</ProjectHeading>
+            <p className={s.outcome}>{flagship.headline}</p>
             <p className={s.body}>{flagship.summary}</p>
             {!preview && <CommitDate id={flagship.id} />}
             {!preview && (
@@ -120,13 +121,14 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
       )}
       <div className={s.grid}>
         {featured.map((p) => (
-          <article key={p.id} className={s.project}>
+          <article key={p.id} id={p.id} className={s.project}>
             <div>
               <div className={s.thumb}>
                 <Image src={p.src} fill sizes="(max-width:760px) 90vw, 530px" alt="" />
               </div>
-              <p className={s.meta}>{p.category}</p>
+              <p className={s.meta}>팀 프로젝트 · {p.role}</p>
               <ProjectHeading>{p.title}</ProjectHeading>
+              <p className={s.outcome}>{p.headline}</p>
             </div>
             <p className={s.body}>{p.summary}</p>
             {!preview && (
@@ -249,8 +251,8 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
                 perplexityai/perplexity-node · PR #22 ↗
               </a>
               <p className={s.body}>
-                스트리밍 응답 예제의 오류를 TypeScript 타입 정의와 대조해 실제 데이터 경로로
-                수정했습니다.
+                TypeScript 타입 정의를 따라가며 공식 SDK의 응답 예제에서 잘못된 본문 경로를
+                찾았습니다. README 수정안은 2026년 2월 공식 저장소에 병합됐습니다.
               </p>
             </div>
           </section>

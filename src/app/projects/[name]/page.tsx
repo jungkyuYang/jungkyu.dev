@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import data from '@/shared/constants/data.json';
-import { allWork, archive, selectedWork, studioWork } from '@/shared/constants/work';
+import { allWork, selectedWork, studioWork } from '@/shared/constants/work';
 import * as PdfPreviewLayout from '@/widgets/pdf-preview/ui/PdfPreviewLayouts';
 import { PdfPreviewWidget } from '@/widgets/pdf-preview/ui/PdfPreviewWidget';
 import { FirstDayChart } from '@/widgets/showcase/ui/FirstDayChart';
@@ -34,10 +34,24 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function Page({ params }: Props) {
   const { name } = await params;
-  const index = studioWork.findIndex((p) => p.id === name);
-  const item = studioWork[index];
+  const position = allWork.findIndex((p) => p.id === name);
+  if (position < 0) notFound();
+  const next = allWork[(position + 1) % allWork.length];
+  const navigation = (
+    <nav className={s.next} aria-label="프로젝트 이동">
+      <Link className="button secondary compact" href="/projects">
+        ← 전체 프로젝트
+      </Link>
+      <span className={s.meta}>
+        {position + 1} / {allWork.length}
+      </span>
+      <Link href={'/projects/' + next.id} className="button compact">
+        {position + 1 === allWork.length ? '첫 작업' : '다음 작업'} · {next.title} →
+      </Link>
+    </nav>
+  );
+  const item = studioWork.find((p) => p.id === name);
   if (item) {
-    const following = studioWork[(index + 1) % studioWork.length];
     return (
       <main id="main-content" className={'wrap ' + s.page}>
         <Link className="button secondary compact" href={'/projects#entry-' + name}>
@@ -64,7 +78,11 @@ export default async function Page({ params }: Props) {
                     name,
                   )
                     ? '내부 검증'
-                    : '운영 기록'}{' '}
+                    : name === 'fan-journal'
+                      ? '브라우저 실측'
+                      : name === 'reproweb-agent'
+                        ? '테스트 결과'
+                        : '운영 기록'}{' '}
                   · {item.verified?.replaceAll('-', '.')} 기준
                 </p>
                 <h2>{item.headline}</h2>
@@ -91,25 +109,16 @@ export default async function Page({ params }: Props) {
           <h2>{item.result ? '내가 설계한 방식' : '어떻게 구현했나요?'}</h2>
           <p className={s.body}>{item.solution}</p>
         </article>
-        <nav className={s.next} aria-label="프로젝트 이동">
-          <Link className="button secondary compact" href="/projects">
-            ← 전체 프로젝트
-          </Link>
-          <Link className="button compact" href={'/projects/' + following.id}>
-            다음 작업 · {following.title} →
-          </Link>
-        </nav>
+        {navigation}
       </main>
     );
   }
   const current = selectedWork.findIndex((p) => p.id === name);
   const project = selectedWork[current];
-  const next = selectedWork[(current + 1) % selectedWork.length];
   const repro = name === 'reprosnap';
   if (!project) {
     const other = data.projects.find((p) => p.id === name);
     if (!other) notFound();
-    const following = archive[(archive.indexOf(other) + 1) % archive.length];
     return (
       <main id="main-content" className={`wrap ${s.page}`}>
         <Link className="button secondary compact" href={'/projects#work-' + other.id}>
@@ -125,22 +134,16 @@ export default async function Page({ params }: Props) {
             <li key={t}>{t}</li>
           ))}
         </ul>
-        <nav className={s.next} aria-label="프로젝트 이동">
-          <Link href="/projects" className="button secondary compact">
-            ← 전체 프로젝트
-          </Link>
-          {following && (
-            <Link href={'/projects/' + following.id} className="button compact">
-              다음 작업 · {following.title} →
-            </Link>
-          )}
-        </nav>
+        {navigation}
       </main>
     );
   }
   return (
     <main id="main-content" className={`wrap ${s.page}`}>
-      <Link className="button secondary compact" href="/projects">
+      <Link
+        className="button secondary compact"
+        href={repro ? '/projects#selected' : '/projects#' + name}
+      >
         ← 프로젝트 목록
       </Link>
       <div className={s.case}>
@@ -148,6 +151,7 @@ export default async function Page({ params }: Props) {
           <p className={s.kicker}>{project.category}</p>
           <h1 className={s.title}>{project.title}</h1>
           <p className={s.body}>{project.summary}</p>
+          <p className={s.outcome}>{project.role}</p>
           <p className={s.meta}>
             {repro ? '개발 시작 · ' : ''}
             {project.period}
@@ -179,6 +183,20 @@ export default async function Page({ params }: Props) {
           priority
         />
       </div>
+      <section className={s.contribution} aria-label="프로젝트 기여와 성과">
+        <div>
+          <h2>{repro ? '출시와 검증' : '팀 성과'}</h2>
+          <p>{project.result}</p>
+        </div>
+        <div>
+          <h2>해결하려던 문제</h2>
+          <p>{project.problem}</p>
+        </div>
+        <div>
+          <h2>내가 맡은 일</h2>
+          <p>{project.contribution}</p>
+        </div>
+      </section>
       {repro ? (
         <section>
           <h2 className={s.sectionTitle}>오류를 재현하는 과정</h2>
@@ -218,32 +236,19 @@ export default async function Page({ params }: Props) {
                 데모에서 결제 버튼을 누르면 서버 오류가 발생합니다. 기록에는 버튼 클릭과 실패한
                 요청이 순서대로 남고, 인증 토큰은 가려집니다.
               </p>
-              <p className={s.body}>
-                이 과정을 Chrome 확장 프로그램으로 단독 개발해 웹 스토어에 출시했습니다.
-              </p>
             </div>
           </div>
         </section>
-      ) : (
-        <section>
-          <h2 className={s.sectionTitle}>주요 구현</h2>
-          <p className={s.body}>
-            {name === 'toy-project3-team1'
-              ? '영상 등록과 프로필, 댓글 기능을 분리하고 Supabase로 실시간 데이터를 처리했습니다. 영상 목록을 불러오는 동안에는 썸네일과 제목 자리를 미리 표시합니다.'
-              : '팬이 원하는 경기 정보를 쉽게 찾을 수 있도록 화면 구성을 바꾸고, 실시간 경기 데이터를 한눈에 비교할 수 있도록 시각화했습니다.'}
-          </p>
-          {name === 'toy-project3-team1' && (
-            <a
-              className="textLink"
-              href={data.socials.velog + '/20250425'}
-              target="_blank"
-              rel="noreferrer"
-            >
-              관련 글 · Supabase 프로필 이미지 업로드 ↗
-            </a>
-          )}
-        </section>
-      )}
+      ) : name === 'toy-project3-team1' ? (
+        <a
+          className="textLink"
+          href={data.socials.velog + '/20250425'}
+          target="_blank"
+          rel="noreferrer"
+        >
+          관련 글 · Supabase 프로필 이미지 업로드 ↗
+        </a>
+      ) : null}
       <ul className={s.tags}>
         {project.techStack.map((t) => (
           <li key={t}>{t}</li>
@@ -267,14 +272,7 @@ export default async function Page({ params }: Props) {
           </Suspense>
         </section>
       )}
-      <nav className={s.next} aria-label="프로젝트 이동">
-        <Link href="/projects" className="button secondary compact">
-          ← 전체 프로젝트
-        </Link>
-        <Link href={'/projects/' + next.id} className="button compact">
-          다음 작업 · {next.title} →
-        </Link>
-      </nav>
+      {navigation}
     </main>
   );
 }

@@ -113,7 +113,11 @@
     "problem": "오류가 발생한 순간의 화면만으로는 직전에 어떤 동작이 영향을 줬는지 알기 어렵습니다.",
     "solution": "ReproSnap의 브라우저 기록을 바탕으로 오류와 관련된 동작을 좁히고 재실행할 수 있는 테스트 코드를 만듭니다.",
     "steps": ["브라우저 기록", "원인 후보 분석", "테스트 재현"],
-    "url": "https://reproweb-agent.vercel.app/"
+    "url": "https://reproweb-agent.vercel.app/",
+    "headline": "ReproSnap 연동과 입력 제한 검증",
+    "result": "브라우저 기록에서 민감한 정보를 가리고, 크기나 이벤트 수 제한을 넘긴 입력을 거절하는 동작을 확인했습니다. 2026년 12월 검증한 버전에서 Vitest 22건이 모두 통과했습니다.",
+    "stack": ["TypeScript", "MCP", "Vitest", "Playwright"],
+    "verified": "2026-12"
   },
   {
     "id": "subtitle-review-lab",
@@ -176,10 +180,14 @@
     "group": "서비스·프로토타입",
     "status": "웹 서비스",
     "summary": "좋아하는 팀의 일정과 차트를 찾아보고 퀴즈와 응원에 참여합니다.",
-    "problem": "팬 활동에 필요한 공식 일정과 차트 정보가 여러 곳에 흩어져 있습니다.",
-    "solution": "팀별 상세 화면에 일정과 차트 정보를 모으고 한국어와 영어로 퀴즈와 팬 활동에 참여할 수 있도록 구성했습니다.",
+    "problem": "퀴즈의 부가 정보가 늦게 나타나면서 아래 콘텐츠가 밀렸습니다. 사용자가 선택지를 읽는 도중 화면 위치가 바뀌는 문제였습니다.",
+    "solution": "정보가 표시될 자리를 미리 확보했습니다. 기본 최소 높이는 260px로 두고, 한 열로 쌓이는 960px 이하 화면에서는 560px로 늘렸습니다.",
     "steps": ["팀 선택", "일정·차트 탐색", "퀴즈 참여"],
-    "url": "https://kpopquiz.app/"
+    "url": "https://kpopquiz.app/",
+    "headline": "퀴즈 화면의 레이아웃 이동 점수 0.164 → 0.000",
+    "result": "Playwright로 공개 사이트를 점검하며 퀴즈 화면의 누적 레이아웃 이동 점수(CLS)를 비교했습니다. 수정 전 0.164였던 값이 수정 후 0.000으로 낮아졌습니다. 당시 Chromium에서 측정한 결과입니다.",
+    "stack": ["React", "TypeScript", "Cloudflare Workers", "Playwright"],
+    "verified": "2026-12-08"
   },
   {
     "id": "pet-garden",
