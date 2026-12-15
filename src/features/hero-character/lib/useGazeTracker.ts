@@ -8,7 +8,7 @@ import type { CharacterMotionStatus, GazeCellIndex } from '../model/gazeTypes';
 
 export interface UseGazeTrackerResult {
   stageRef: React.RefObject<HTMLElement | null>;
-  figureRef: React.RefObject<HTMLDivElement | null>;
+  figureRef: React.RefObject<HTMLButtonElement | null>;
   cell: GazeCellIndex;
   atlasReady: boolean;
   motionStatus: CharacterMotionStatus;
@@ -16,12 +16,13 @@ export interface UseGazeTrackerResult {
   reducedMotion: boolean;
   isInteractive: boolean;
   toggleUserPaused: () => void;
-  triggerBlink: () => void;
+  reaction: 'neutral' | 'wink' | 'nod';
 }
 
 export function useGazeTracker(atlasSrc: string = GAZE_ASSETS.atlasSrc): UseGazeTrackerResult {
   const stageRef = useRef<HTMLElement | null>(null);
-  const figureRef = useRef<HTMLDivElement | null>(null);
+  const figureRef = useRef<HTMLButtonElement | null>(null);
+  const [reaction, setReaction] = useState<UseGazeTrackerResult['reaction']>('neutral');
   const [cell, setCell] = useState<GazeCellIndex>(GAZE_CENTER_CELL);
   const [atlasReady, setAtlasReady] = useState(false);
   const [atlasFailed, setAtlasFailed] = useState(false);
@@ -76,11 +77,14 @@ export function useGazeTracker(atlasSrc: string = GAZE_ASSETS.atlasSrc): UseGaze
 
   const startTiltLoop = useCallback(() => {
     if (tiltRafRef.current !== null) return;
-    const step = () => {
+    let lastTime = performance.now();
+    const step = (now: number) => {
+      const blend = 1 - Math.exp(-Math.max(0, now - lastTime) / GAZE_TIMINGS.tiltTimeMs);
+      lastTime = now;
       const cur = currentTiltRef.current;
       const tgt = targetTiltRef.current;
-      cur.nx += (tgt.nx - cur.nx) * GAZE_TIMINGS.tiltLerp;
-      cur.ny += (tgt.ny - cur.ny) * GAZE_TIMINGS.tiltLerp;
+      cur.nx += (tgt.nx - cur.nx) * blend;
+      cur.ny += (tgt.ny - cur.ny) * blend;
       applyFigureVars(cur.nx, cur.ny);
 
       if (Math.abs(tgt.nx - cur.nx) < 0.002 && Math.abs(tgt.ny - cur.ny) < 0.002) {
@@ -210,24 +214,41 @@ export function useGazeTracker(atlasSrc: string = GAZE_ASSETS.atlasSrc): UseGaze
     };
 
     const stage = stageRef.current;
-    let reaction: Animation | undefined;
+    let hoverTimer: number | undefined;
+    let nodTimer: number | undefined;
+    let lastWink = -Infinity;
     let activeControl: Element | null = null;
 
     const reactTo = (control: Element | null) => {
       if (control === activeControl) return;
       activeControl = control;
+      window.clearTimeout(hoverTimer);
+      if (nodTimer !== undefined) return;
+      setReaction('neutral');
       if (!control) return;
-      reaction?.cancel();
-      reaction = figureRef.current?.animate(
-        [{ translate: '0 0' }, { translate: '0 -5px', offset: 0.4 }, { translate: '0 0' }],
-        { duration: 420, easing: 'ease-in-out' },
-      );
+      hoverTimer = window.setTimeout(() => {
+        if (performance.now() - lastWink < 850) return;
+        lastWink = performance.now();
+        setReaction('wink');
+      }, 135);
+    };
+
+    const handlePress = (event: Event) => {
+      const target = event.target;
+      if (!(target instanceof Element) || !target.closest('a,button') || nodTimer !== undefined)
+        return;
+      window.clearTimeout(hoverTimer);
+      setReaction('nod');
+      nodTimer = window.setTimeout(() => {
+        nodTimer = undefined;
+        setReaction('neutral');
+      }, 520);
     };
 
     const handlePointerMove = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return;
       const control = e.target instanceof Element ? e.target.closest('a, button') : null;
-      reactTo(stage?.contains(control) ? control : null);
+      reactTo(stage?.contains(control) && control !== figureRef.current ? control : null);
       track(e.clientX, e.clientY);
     };
 
@@ -238,6 +259,7 @@ export function useGazeTracker(atlasSrc: string = GAZE_ASSETS.atlasSrc): UseGaze
         !control.matches('a:focus-visible, button:focus-visible')
       )
         return;
+      if (control === figureRef.current) return;
       const rect = control.getBoundingClientRect();
       reactTo(control);
       track(rect.left + rect.width / 2, rect.top + rect.height / 2);
@@ -256,13 +278,21 @@ export function useGazeTracker(atlasSrc: string = GAZE_ASSETS.atlasSrc): UseGaze
       }, GAZE_TIMINGS.leaveResetDelayMs);
     };
 
+    stage?.addEventListener('click', handlePress);
     stage?.addEventListener('focusin', handleFocus);
     stage?.addEventListener('focusout', handlePointerLeave);
     window.addEventListener('pointermove', handlePointerMove, { passive: true });
     document.documentElement.addEventListener('mouseleave', handlePointerLeave);
 
     return () => {
-      reaction?.cancel();
+      window.clearTimeout(hoverTimer);
+      window.clearTimeout(nodTimer);
+      setReaction('neutral');
+      stage?.removeEventListener('click', handlePress);
+      if (tiltRafRef.current !== null) {
+        window.cancelAnimationFrame(tiltRafRef.current);
+        tiltRafRef.current = null;
+      }
       stage?.removeEventListener('focusin', handleFocus);
       stage?.removeEventListener('focusout', handlePointerLeave);
       window.removeEventListener('pointermove', handlePointerMove);
@@ -317,19 +347,6 @@ export function useGazeTracker(atlasSrc: string = GAZE_ASSETS.atlasSrc): UseGaze
     setUserPaused((prev) => !prev);
   }, []);
 
-  const triggerBlink = useCallback(() => {
-    if (!isActivelyRunning) return;
-    cancelBlink();
-    const restoreCell = cellRef.current === GAZE_BLINK_CELL ? GAZE_CENTER_CELL : cellRef.current;
-    commitCell(GAZE_BLINK_CELL);
-    blinkEndTimerRef.current = window.setTimeout(() => {
-      blinkEndTimerRef.current = null;
-      if (cellRef.current === GAZE_BLINK_CELL) {
-        commitCell(restoreCell);
-      }
-    }, GAZE_TIMINGS.blinkDurationMs + 20);
-  }, [isActivelyRunning, cancelBlink, commitCell]);
-
   return {
     stageRef,
     figureRef,
@@ -340,6 +357,6 @@ export function useGazeTracker(atlasSrc: string = GAZE_ASSETS.atlasSrc): UseGaze
     reducedMotion,
     isInteractive,
     toggleUserPaused,
-    triggerBlink,
+    reaction: isActivelyRunning ? reaction : 'neutral',
   };
 }

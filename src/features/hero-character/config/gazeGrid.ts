@@ -15,12 +15,12 @@ export const GAZE_THRESHOLDS = {
 } as const;
 
 export const GAZE_TIMINGS = {
-  leaveResetDelayMs: 600,
+  leaveResetDelayMs: 300,
   blinkDurationMs: 130,
   blinkMinIntervalMs: 5200,
   blinkMaxIntervalMs: 8400,
   tiltMaxDeg: 3.4,
-  tiltLerp: 0.14,
+  tiltTimeMs: 134,
 } as const;
 
 export const GAZE_ASSETS = {

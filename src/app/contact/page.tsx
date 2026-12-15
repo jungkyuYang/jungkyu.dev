@@ -2,6 +2,8 @@ import data from '@/shared/constants/data.json';
 import { ContactShowcase } from '@/widgets/showcase';
 import type { ContactChannel } from '@/widgets/showcase';
 
+export const metadata = { title: '연락처' };
+
 export default async function ContactPage() {
   const channels: ContactChannel[] = [
     {
@@ -31,9 +33,9 @@ export default async function ContactPage() {
     },
     {
       id: 'blog',
-      label: '기술 블로그',
+      label: '트렌드 비하인드',
       handle: 'Naver Blog',
-      description: '개발하면서 만난 문제와 해결 과정을 기록합니다.',
+      description: 'AI 도구와 업무 환경을 직접 비교한 글을 씁니다.',
       href: data.socials.blog,
       actionText: '블로그 보기 ↗',
     },

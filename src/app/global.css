@@ -86,6 +86,9 @@ body {
   --line: #dbddd9;
   --blue: #274edb;
   --sun: #ffdb75;
+  --blue-pressed: #132d8c;
+  --surface: #fff;
+  --radius: 10px;
   color: var(--ink);
   background: var(--paper);
   font-family: var(--font-inter), Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
@@ -114,7 +117,7 @@ body {
   font-size: 16px;
   font-weight: 650;
   line-height: 1.4;
-  border-radius: 10px;
+  border-radius: var(--radius);
   background: var(--blue);
   color: white;
   cursor: pointer;
@@ -155,5 +158,31 @@ body {
     padding: 12px 16px;
     font-size: 15px;
     gap: 9px;
+  }
+}
+
+.portfolio .button:active {
+  background: var(--blue-pressed);
+  color: white;
+}
+.portfolio .secondary:active {
+  background: #e1e6f8;
+  color: var(--ink);
+}
+.portfolio .button:disabled {
+  background: #e9e9e6;
+  color: #606677;
+  cursor: not-allowed;
+  border-color: transparent;
+}
+.portfolio .textLink:active {
+  color: var(--blue-pressed);
+}
+.portfolio summary:focus-visible {
+  border-radius: 4px;
+}
+@media (forced-colors: active) {
+  .portfolio .button {
+    border: 1px solid ButtonText;
   }
 }

@@ -1,0 +1,261 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+
+import Link from 'next/link';
+
+import data from '@/shared/constants/data.json';
+
+import s from './editor.module.css';
+
+type Draft = { id: string; title: string; body: string; updated: number };
+const prefix = 'jungkyu.blog.draft.v1.';
+const empty: Draft = { id: '', title: '', body: '', updated: 0 };
+const failure = '저장할 수 없습니다. 다른 화면으로 이동하기 전에 파일로 내려받아 주세요.';
+
+export function BlogEditor() {
+  const [draft, setDraft] = useState(empty);
+  const [drafts, setDrafts] = useState<Draft[]>([]);
+  const [preview, setPreview] = useState(false);
+  const [status, setStatus] = useState('불러오는 중…');
+  const [feedback, setFeedback] = useState('');
+  const [ready, setReady] = useState(false);
+  const [unsaved, setUnsaved] = useState(false);
+  useEffect(() => {
+    try {
+      const items: Draft[] = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (!key?.startsWith(prefix)) continue;
+        try {
+          const item = JSON.parse(localStorage.getItem(key) ?? 'null');
+          if (
+            item &&
+            prefix + item.id === key &&
+            typeof item.title === 'string' &&
+            typeof item.body === 'string' &&
+            typeof item.updated === 'number'
+          )
+            items.push(item);
+        } catch {
+          continue;
+        }
+      }
+      items.sort((a, b) => b.updated - a.updated);
+      setDrafts(items);
+      setDraft(items[0] ?? empty);
+      setStatus(items.length ? '저장된 초안' : '새 초안');
+    } catch {
+      setStatus(failure);
+    }
+    setReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!unsaved) return;
+    const warn = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = true;
+    };
+    const guard = (event: MouseEvent) => {
+      if (!(event.target instanceof Element)) return;
+      const link = event.target.closest('a');
+      if (
+        !link ||
+        link.target === '_blank' ||
+        link.hasAttribute('download') ||
+        event.ctrlKey ||
+        event.metaKey
+      )
+        return;
+      if (!window.confirm('아직 저장되지 않은 내용이 있습니다. 이 페이지를 나갈까요?')) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    };
+    document.addEventListener('click', guard, true);
+    window.addEventListener('beforeunload', warn);
+    return () => {
+      document.removeEventListener('click', guard, true);
+      window.removeEventListener('beforeunload', warn);
+    };
+  }, [unsaved]);
+
+  function change(values: Partial<Pick<Draft, 'title' | 'body'>>) {
+    const updated = Date.now();
+    const next = { ...draft, ...values, id: draft.id || crypto.randomUUID(), updated };
+    setFeedback('');
+    try {
+      const key = prefix + next.id;
+      const previous = localStorage.getItem(key);
+      if (previous && JSON.parse(previous).updated !== draft.updated) next.id = crypto.randomUUID();
+      localStorage.setItem(prefix + next.id, JSON.stringify(next));
+      setStatus(
+        next.id !== draft.id && draft.id
+          ? '다른 탭의 변경을 보존하고 새 초안으로 저장했습니다.'
+          : '이 브라우저에 저장됨',
+      );
+      setDrafts((items) => [next, ...items.filter((item) => item.id !== next.id)]);
+      setUnsaved(false);
+    } catch {
+      setStatus(failure);
+      setUnsaved(true);
+    }
+    setDraft(next);
+  }
+  function open(item: Draft) {
+    if (unsaved && !window.confirm('저장되지 않은 내용이 사라집니다. 계속할까요?')) return;
+    setDraft(item);
+    setPreview(false);
+    setFeedback('');
+    setUnsaved(false);
+    setStatus(item.id ? '저장된 초안' : '새 초안');
+  }
+  const text = [draft.title, draft.body].filter(Boolean).join('\n\n');
+  const hasText = !!text.trim();
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(text);
+      setFeedback('제목과 본문을 복사했습니다.');
+    } catch {
+      setFeedback('복사 권한이 없습니다. 파일로 내려받아 주세요.');
+    }
+  }
+
+  function removeDraft() {
+    if (
+      !draft.id ||
+      unsaved ||
+      !window.confirm('현재 초안을 이 브라우저에서 삭제할까요? 삭제한 글은 복구할 수 없습니다.')
+    )
+      return;
+    try {
+      const key = prefix + draft.id;
+      const latest = localStorage.getItem(key);
+      if (latest && JSON.parse(latest).updated !== draft.updated) {
+        setStatus('다른 탭에서 변경된 글입니다. 새로고침한 뒤 다시 확인해 주세요.');
+        return;
+      }
+      localStorage.removeItem(key);
+      const remaining = drafts.filter((item) => item.id !== draft.id);
+      setDrafts(remaining);
+      open(remaining[0] || empty);
+      setFeedback('초안을 삭제했습니다.');
+    } catch {
+      setFeedback('초안을 삭제하지 못했습니다. 브라우저 저장 권한을 확인해 주세요.');
+    }
+  }
+
+  function download() {
+    const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download =
+      (draft.title
+        .trim()
+        .replace(/[^가-힣a-z0-9 _-]/gi, '')
+        .slice(0, 60) || 'blog-draft') + '.txt';
+    a.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  return (
+    <main className={`wrap ${s.page}`}>
+      <Link href="/blog" className="textLink">
+        ← 블로그 목록
+      </Link>
+      <div className={s.row}>
+        <h1>글쓰기</h1>
+        <button
+          className="button secondary"
+          disabled={!ready || !draft.id}
+          onClick={() => open(empty)}
+        >
+          ＋ 새 글
+        </button>
+      </div>
+      <p className={s.note}>
+        초안은 이 브라우저에만 저장됩니다. 발행하려면 글을 복사해 네이버 글쓰기에서 직접 게시하세요.
+      </p>
+      <div className={s.grid}>
+        <section aria-label="초안 편집">
+          <div className={s.tools}>
+            <span role="status">{status}</span>
+            <button className="textLink" onClick={() => setPreview(!preview)} disabled={!ready}>
+              {preview ? '편집하기' : '미리보기'}
+            </button>
+          </div>
+          <div className={s.paper}>
+            {preview ? (
+              <article>
+                <h2>{draft.title || '제목 없음'}</h2>
+                <p>{draft.body || '본문이 비어 있습니다.'}</p>
+              </article>
+            ) : (
+              <>
+                <input
+                  aria-label="글 제목"
+                  placeholder="제목을 입력하세요"
+                  value={draft.title}
+                  disabled={!ready}
+                  onChange={(e) => change({ title: e.target.value })}
+                />
+                <textarea
+                  aria-label="본문"
+                  placeholder="어떤 문제를 만났고, 어떻게 해결했나요?"
+                  value={draft.body}
+                  disabled={!ready}
+                  onChange={(e) => change({ body: e.target.value })}
+                />
+              </>
+            )}
+            <span className={s.count}>본문 {draft.body.length.toLocaleString('ko-KR')}자</span>
+          </div>
+          <div className={s.actions}>
+            <button className="button" disabled={!hasText} onClick={copy}>
+              글 복사
+            </button>
+            <button className="button secondary" disabled={!hasText} onClick={download}>
+              파일 저장
+            </button>
+            <a
+              className="textLink"
+              href={data.socials.blog + '/postwrite'}
+              target="_blank"
+              rel="noreferrer"
+            >
+              네이버 글쓰기 ↗
+            </a>
+          </div>
+          {draft.id && !unsaved && (
+            <button className={s.remove} onClick={removeDraft}>
+              현재 초안 삭제
+            </button>
+          )}
+          <p role="status" className={s.note}>
+            {feedback}
+          </p>
+        </section>
+        <aside className={s.list}>
+          <h2>내 초안 · {drafts.length}</h2>
+          {ready && !drafts.length && <p className={s.note}>첫 글을 쓰면 여기에 표시됩니다.</p>}
+          {drafts.map((item) => (
+            <button
+              key={item.id}
+              aria-current={item.id === draft.id ? 'true' : undefined}
+              onClick={() => open(item)}
+            >
+              {item.title.trim() || '제목 없음'}
+              <small>
+                {new Date(item.updated).toLocaleString('ko-KR', {
+                  dateStyle: 'short',
+                  timeStyle: 'short',
+                })}
+              </small>
+            </button>
+          ))}
+        </aside>
+      </div>
+    </main>
+  );
+}

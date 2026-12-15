@@ -6,6 +6,8 @@ import { WidgetErrorBoundary } from '@/shared/ui/WidgetErrorBoundary';
 import { FixedProjectsWidget, FixedProjectsSkeleton } from '@/widgets/fixed-projects';
 import { PortfolioShowcase } from '@/widgets/showcase';
 
+export const metadata = { title: '프로젝트' };
+
 export default async function ProjectsPage({ searchParams }) {
   const { username } = await searchParams;
   const isJungkyu = !username || username === data.githubUsername;

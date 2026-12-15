@@ -42,7 +42,7 @@ export function HeroCharacter({
     reducedMotion,
     isInteractive,
     toggleUserPaused,
-    triggerBlink,
+    reaction,
   } = useGazeTracker(atlasSrc);
 
   useEffect(() => {
@@ -51,20 +51,17 @@ export function HeroCharacter({
       prevCellRef.current = cell;
       setFadingCell(prev);
       setFadeKey((k) => k + 1);
-      const timer = window.setTimeout(() => setFadingCell(null), 70);
+      const timer = window.setTimeout(() => setFadingCell(null), 110);
       return () => window.clearTimeout(timer);
     }
     prevCellRef.current = cell;
+    setFadingCell(null);
     return undefined;
   }, [cell, isInteractive, reducedMotion]);
 
   const offset = getAtlasCellOffset(cell);
   const fadingOffset = fadingCell !== null ? getAtlasCellOffset(fadingCell) : null;
   const showAtlas = isInteractive && atlasReady && !posterFailed;
-
-  const handlePointerDown = () => {
-    triggerBlink();
-  };
 
   return (
     <section
@@ -93,17 +90,18 @@ export function HeroCharacter({
             />
           </svg>
           <div className={styles.figureLayer}>
-            <div
+            <button
+              type="button"
               ref={figureRef}
               className={styles.figureBox}
-              role="img"
-              aria-label={alt}
-              onPointerDown={handlePointerDown}
+              disabled={!showAtlas}
+              aria-label={showAtlas ? '양정규 캐릭터에게 인사하기' : alt}
+              data-reaction={reaction}
             >
               {posterFailed ? (
-                <div className={styles.monogramFallback} aria-hidden="true">
+                <span className={styles.monogramFallback} aria-hidden="true">
                   JY
-                </div>
+                </span>
               ) : (
                 <>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -121,7 +119,7 @@ export function HeroCharacter({
                     onError={() => setPosterFailed(true)}
                   />
                   {showAtlas && fadingOffset && (
-                    <div
+                    <span
                       key={fadeKey}
                       className={styles.atlasPrev}
                       aria-hidden="true"
@@ -132,7 +130,7 @@ export function HeroCharacter({
                     />
                   )}
                   {showAtlas && (
-                    <div
+                    <span
                       className={`${styles.atlas} ${styles.atlasVisible}`}
                       aria-hidden="true"
                       style={{
@@ -141,9 +139,19 @@ export function HeroCharacter({
                       }}
                     />
                   )}
+                  {showAtlas && (
+                    <>
+                      <span aria-hidden="true" className={styles.cheeks} />
+                      <span
+                        aria-hidden="true"
+                        className={styles.lids}
+                        style={{ backgroundImage: 'url(' + atlasSrc + ')' }}
+                      />
+                    </>
+                  )}
                 </>
               )}
-            </div>
+            </button>
           </div>
 
           {!reducedMotion && !posterFailed && (
