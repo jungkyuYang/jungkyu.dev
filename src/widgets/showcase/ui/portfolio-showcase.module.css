@@ -170,6 +170,12 @@
   font-size: clamp(21px, 2.1vw, 27px);
   margin-top: 6px;
 }
+.project h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  text-wrap: balance;
+}
 .project a:hover h3,
 .detail summary:hover {
   color: var(--blue);
