@@ -1,175 +1,48 @@
-.shell {
-  width: 100%;
-  min-height: 100svh;
-  font-family: var(--font-inter), 'Malgun Gothic', sans-serif;
-  letter-spacing: -0.035em;
-  word-break: keep-all;
-}
-
-.skipLink {
+.skip {
   position: absolute;
   left: -9999px;
-  top: 12px;
-  z-index: 50;
-  padding: 10px 16px;
-  border-radius: 999px;
-  background: #ffffff;
-  color: #151b2a;
-  font-size: 14px;
-  font-weight: 700;
 }
-
-.skipLink:focus {
-  left: 16px;
-  outline: 3px solid #ffb347;
-  outline-offset: 2px;
-}
-
-.heroStage {
-  min-height: 100svh !important;
-  height: 100svh;
-}
-
-/* Floating 3D Clay Typography — sculpted to match the 3D character's studio lighting & depth */
-.clayTextGroup {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 14px;
-}
-
-.clayTag {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 16px;
-  border-radius: 999px;
-  background: rgba(20, 39, 121, 0.62);
-  color: #ffffff;
-  font-size: 11.5px;
-  font-weight: 800;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-}
-
-.clayTagDot {
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  background: rgba(20, 39, 121, 0.62);
-}
-
-.clayHeadline {
-  margin: 0;
-  font-size: clamp(36px, 4.4vw, 62px);
-  font-weight: 900;
-  letter-spacing: -0.045em;
-  line-height: 1.14;
-  color: #ffffff;
-  text-wrap: balance;
-  /* Multi-layer sculpted 3D vinyl/clay extrusion + grounded ambient shadow */
-  text-shadow:
-    0 1px 0 #f2f6ff,
-    0 2px 0 #e2ebff,
-    0 3px 0 #cddbfa,
-    0 4px 0 #b8caf5,
-    0 5px 0 #9eb6ee,
-    0 6px 0 #829fe4,
-    0 7px 1px rgba(24, 41, 118, 0.42),
-    0 14px 24px rgba(10, 18, 56, 0.45),
-    0 26px 42px rgba(10, 18, 56, 0.34);
-  -webkit-text-stroke: 0.6px rgba(255, 255, 255, 0.5);
-}
-
-.clayHeadlineAccent {
-  display: inline-block;
-  color: #fffdf7;
-  text-shadow:
-    0 1px 0 #fff7e2,
-    0 2px 0 #f4e6c8,
-    0 3px 0 #decda9,
-    0 4px 0 #c6b289,
-    0 5px 0 #a9956c,
-    0 6px 0 #8b7852,
-    0 7px 1px rgba(24, 41, 118, 0.42),
-    0 14px 24px rgba(10, 18, 56, 0.45),
-    0 26px 42px rgba(10, 18, 56, 0.34);
-}
-
-.heroActionBlock {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.claySpeechCard {
-  padding: 15px 18px;
-  border-radius: 22px;
-  background: rgba(20, 39, 121, 0.62);
-
-  border: 1px solid rgba(214, 226, 255, 0.24);
-  color: rgba(255, 255, 255, 0.94);
-  font-size: clamp(14px, 1.1vw, 15.5px);
-  line-height: 1.62;
-}
-
-.heroCtaRow {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.clayPillPrimary,
-.clayPillCobalt {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 14px 24px;
-  border-radius: 999px;
-  font-size: 14.5px;
-  font-weight: 750;
-}
-.clayPillPrimary {
+.skip:focus {
+  left: 10px;
+  top: 10px;
+  z-index: 10;
   background: white;
-  color: #162350;
+  padding: 12px;
 }
-.clayPillPrimary:hover {
-  background: #dce7ff;
+.title {
+  font-weight: 760;
+  font-size: clamp(36px, 4.85vw, 65px);
+  line-height: 1.2;
+  letter-spacing: -0.055em;
+  margin: 17px 0 21px;
 }
-.clayPillCobalt {
-  border: 1px solid #bdcdff;
-  color: white;
-  background: #223caa;
+.title strong,
+.title span {
+  font-weight: inherit;
+  color: var(--blue);
 }
-.clayPillCobalt:hover {
-  background: #3455d3;
+.desc {
+  font-size: clamp(16px, 1.5vw, 20px);
+  color: var(--muted);
+  line-height: 1.65;
 }
-.shell :focus-visible {
-  outline: 3px solid #ffb347;
-  outline-offset: 4px;
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 30px;
+  flex-wrap: wrap;
 }
-
-@media (max-width: 768px) {
-  .heroStage {
-    height: auto;
-    min-height: 100svh !important;
+@media (max-width: 760px) {
+  .title {
+    font-size: clamp(31px, 9vw, 49px);
+    margin: 10px 0 14px;
   }
-
-  .clayHeadline {
-    font-size: clamp(30px, 8.2vw, 42px);
-    text-shadow:
-      0 1px 0 #f2f6ff,
-      0 2px 0 #dce6ff,
-      0 3px 0 #bfd0f7,
-      0 4px 0 #9eb6ee,
-      0 10px 20px rgba(10, 18, 56, 0.45);
+  .desc {
+    font-size: clamp(14px, 4vw, 17px);
   }
-
-  .clayPillPrimary,
-  .clayPillCobalt {
-    padding: 12px 19px;
-    font-size: 14px;
+  .actions {
+    margin-top: 20px;
+    justify-content: center;
+    gap: 9px;
   }
 }

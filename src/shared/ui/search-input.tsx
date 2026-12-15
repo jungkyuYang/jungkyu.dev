@@ -1,92 +1,74 @@
 'use client';
+import { useState } from 'react';
 
-import React, { useState } from 'react';
-
-import { GoSearch } from 'react-icons/go';
-
-const UserSearch = ({ user }) => {
-  const [username, setUsername] = useState(user);
-  const [userExists, setUserExists] = useState<number>(-1);
-  const [loading, setLoading] = useState(false);
-
-  const handleUsernameChange = (e) => {
-    setUsername(e.target.value);
-    // Hacky way to reset userExists when username is changed.
-    setUserExists(-1);
-  };
-
-  const handleSearch = async () => {
-    setLoading(true);
-    setUserExists(0);
-    if (!username) {
-      setLoading(false);
-      return;
-    }
-    const response = await fetch(`api/users/${username}`);
-    const data = await response.json();
-    setUserExists(data.id);
-    setLoading(false);
-  };
-
-  const newUsername = username !== user && username;
-
+import Link from 'next/link';
+export default function UserSearch({ user }: { user: string }) {
+  const [username, setUsername] = useState(user || '');
+  const [state, setState] = useState<
+    'idle' | 'loading' | 'success' | 'error' | 'missing' | 'invalid'
+  >('idle');
+  const name = username.trim();
+  const loading = state === 'loading';
   return (
-    <div className="w-96">
-      <div className="relative flex-auto p-6">
-        <label
-          className="mb-1 block text-sm font-bold text-black dark:text-white"
-          htmlFor="username"
-        >
-          GitHub username
-        </label>
-        <div className="relative flex items-center justify-end">
-          <input
-            placeholder="Search GitHub"
-            type="text"
-            className="w-full rounded-lg border border-gray-600 bg-gray-800 p-4 text-black placeholder-gray-300 focus:ring-2 focus:ring-blue-500 focus:outline-none dark:text-white"
-            value={username}
-            onChange={handleUsernameChange}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter') {
-                handleSearch();
-              }
-            }}
-          />
-          <span className="absolute mr-2 w-10 cursor-pointer" onClick={handleSearch}>
-            {loading ? '...' : <GoSearch size={32} />}
-          </span>
-        </div>
+    <form
+      className="mt-8 max-w-xl"
+      onSubmit={async (e) => {
+        e.preventDefault();
+        if (loading) return;
+        if (!/^[a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?$/i.test(name)) {
+          setState('invalid');
+          return;
+        }
+        setState('loading');
+        try {
+          const response = await fetch('/api/users/' + encodeURIComponent(name), {
+            signal: AbortSignal.timeout(12000),
+          });
+          const result = await response.json();
+          setState(
+            response.ok && result.id ? 'success' : response.status === 404 ? 'missing' : 'error',
+          );
+        } catch {
+          setState('error');
+        }
+      }}
+    >
+      <label htmlFor="username" className="font-semibold">
+        GitHub 사용자 이름
+      </label>
+      <div className="mt-2 flex gap-2">
+        <input
+          className="min-w-0 flex-1 rounded-lg border border-slate-400 bg-white px-3"
+          type="text"
+          id="username"
+          placeholder="예: octocat"
+          value={username}
+          readOnly={loading}
+          autoCapitalize="none"
+          onChange={(e) => {
+            setUsername(e.target.value);
+            setState('idle');
+          }}
+        />
+        <button className="button" disabled={loading} type="submit">
+          조회
+        </button>
       </div>
-
-      {loading ? null : (
-        <>
-          {userExists > 1 ? (
-            <span className="bg-linear-to-r from-purple-400 to-blue-500 bg-clip-text px-6 text-transparent hover:from-pink-500 hover:to-yellow-500">
-              <a href={`/?username=${username}`}>
-                Preview user: <span className="font-bold">{username}</span>
-              </a>
-            </span>
-          ) : (
-            <span className="px-6">
-              {userExists !== -1 && newUsername && newUsername !== user ? (
-                <span className="text-red-500">
-                  User <strong>{newUsername}</strong> not found.
-                </span>
-              ) : (
-                <span className="inline-flex items-baseline text-zinc-500">
-                  <span className="pe-2">Click</span>
-                  <GoSearch size={16} />
-                  <span className="ps-2">
-                    or pres <kbd>Enter</kbd> to search GitHub.
-                  </span>
-                </span>
-              )}
-            </span>
-          )}
-        </>
-      )}
-    </div>
+      <div role="status" className="mt-4">
+        {state === 'success' ? (
+          <Link className="textLink" href={`/?username=${encodeURIComponent(name)}`}>
+            {name}님의 공개 활동 보기 →
+          </Link>
+        ) : (
+          {
+            idle: '',
+            invalid: '사용자 이름을 확인해 주세요. 영문, 숫자, 하이픈을 사용할 수 있습니다.',
+            loading: '조회 중입니다.',
+            missing: '해당 계정을 찾지 못했습니다. 이름을 확인해 주세요.',
+            error: '지금은 조회할 수 없습니다. 잠시 후 다시 시도해 주세요.',
+          }[state]
+        )}
+      </div>
+    </form>
   );
-};
-
-export default UserSearch;
+}

@@ -11,60 +11,60 @@ export default async function Page({ params }) {
   const { name: projectId } = await params;
   const project = data.projects.find((p) => p.id === projectId);
 
-  const title = project?.title || projectId;
-  const description =
-    project?.fullDescription || project?.description || '상세 정보를 불러올 수 없습니다.';
-  const pdfUrl = project?.src ? `/pdfs/${project.id}.pdf` : null;
-
+  if (!project)
+    return (
+      <main className={`wrap ${s.page}`}>
+        <h1 className={s.title}>프로젝트를 찾을 수 없습니다.</h1>
+        <Link className="textLink" href="/projects">
+          ← 프로젝트 목록
+        </Link>
+      </main>
+    );
   return (
-    <div className={s.wrapper}>
-      <div className={s.inner}>
-        <section className={s.pageBanner}>
-          <Link
-            href="/projects"
-            className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3.5 py-1.5 text-xs font-bold text-white transition hover:bg-white/25"
-          >
-            ← Projects 목록으로
-          </Link>
-          <h1 className={s.bannerTitle}>{title}</h1>
-          {project?.period && (
-            <p className="mt-2 text-xs font-semibold tracking-wider text-white/75">
-              {project.period}
-            </p>
-          )}
-          <p className={s.bannerDesc}>{description}</p>
-          {(project?.deployUrl || project?.githubUrl) && (
-            <div className={s.actionRow}>
-              {project.deployUrl && (
-                <a
-                  className={s.claySecondary}
-                  href={project.deployUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Live 보기 ↗
-                </a>
-              )}
-              {project.githubUrl && (
-                <a
-                  className={s.clayPrimary}
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  GitHub ↗
-                </a>
-              )}
-            </div>
-          )}
-        </section>
-
-        <section className="overflow-hidden rounded-[24px] border border-[#e3eaf7] bg-[#f8fafe] p-4 shadow-sm sm:p-6">
+    <main className={`wrap ${s.page}`}>
+      <Link className="textLink" href="/projects">
+        ← 프로젝트 목록
+      </Link>
+      <h1 className={s.title}>{project.title}</h1>
+      <p className={s.meta}>{project.period || project.customCreatedAt}</p>
+      <p className={s.body}>
+        {project.fullDescription || project.customDescription || project.description}
+      </p>
+      <ul className={s.tags}>
+        {project.techStack.map((t) => (
+          <li key={t}>{t}</li>
+        ))}
+      </ul>
+      <div className={s.actions}>
+        {project.deployUrl && (
+          <a className="button" href={project.deployUrl} target="_blank" rel="noreferrer">
+            서비스 보기 ↗
+          </a>
+        )}
+        {project.githubUrl && (
+          <a className="button secondary" href={project.githubUrl} target="_blank" rel="noreferrer">
+            소스 코드 ↗
+          </a>
+        )}
+      </div>
+      {project.src && (
+        <section className={s.pdf}>
+          <div className={s.sectionHead}>
+            <h2 className={s.sectionTitle}>프로젝트 자료</h2>
+            <a
+              className="textLink"
+              target="_blank"
+              rel="noreferrer"
+              href={`/pdfs/${project.id}.pdf`}
+            >
+              PDF 새 창에서 보기 ↗
+            </a>
+          </div>
           <Suspense fallback={<PdfPreviewLayout.PdfPreviewSkeleton />}>
-            <PdfPreviewWidget pdfUrl={pdfUrl} />
+            <PdfPreviewWidget pdfUrl={`/pdfs/${project.id}.pdf`} />
           </Suspense>
         </section>
-      </div>
-    </div>
+      )}
+    </main>
   );
 }

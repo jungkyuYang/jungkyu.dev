@@ -7,6 +7,7 @@ import { HomeHero } from '@/widgets/hero';
 import { SiteFooter, SiteHeader } from '@/widgets/layout/ui/SiteHeader';
 import { Profile } from '@/widgets/profile/ui/Profile';
 import { ProfileActivity } from '@/widgets/profile-activity/ui/ProfileActivity';
+import { PortfolioShowcase } from '@/widgets/showcase';
 
 const DynamicBentoSection = dynamic(() =>
   import('@/widgets/bento-grid/ui/BentoSection').then((mod) => mod.BentoSection),
@@ -24,7 +25,7 @@ export default async function Page({ searchParams }) {
       <div className="flex min-h-screen flex-col bg-white text-[#151b2a]">
         <SiteHeader variant="surface" />
         <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-6 py-12 lg:px-8">
-          <main className="animate-fade-in flex w-full flex-1 flex-col items-center gap-4">
+          <main className="flex w-full flex-1 flex-col items-center gap-4">
             <header className="w-full">
               <Profile username={username} user={user} />
             </header>
@@ -41,5 +42,13 @@ export default async function Page({ searchParams }) {
     );
   }
 
-  return <HomeHero />;
+  return (
+    <>
+      <main>
+        <HomeHero />
+        <PortfolioShowcase preview />
+      </main>
+      <SiteFooter />
+    </>
+  );
 }

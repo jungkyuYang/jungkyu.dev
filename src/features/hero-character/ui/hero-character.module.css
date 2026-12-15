@@ -1,67 +1,50 @@
 .stage {
-  position: relative;
   width: 100%;
-  min-height: clamp(640px, 95svh, 860px);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  overflow: hidden;
-  background:
-    radial-gradient(
-      70% 72% at 50% 42%,
-      rgba(122, 152, 255, 0.42) 0%,
-      rgba(62, 95, 240, 0.14) 48%,
-      rgba(17, 29, 84, 0) 76%
-    ),
-    radial-gradient(ellipse 85% 80% at 50% 42%, #4768f2 0%, #2a43bc 54%, #152260 100%);
-  color: #ffffff;
-  isolation: isolate;
-  user-select: none;
 }
-
-.stage::after {
-  content: '';
+.content {
+  width: min(1120px, 89%);
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 4%;
+  padding: clamp(48px, 5vw, 74px) 0;
+}
+.copy {
+  min-width: 0;
+}
+.portrait {
+  position: relative;
+  width: 94%;
+  max-width: 432px;
+  aspect-ratio: 1;
+  justify-self: center;
+}
+.spark {
   position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background: linear-gradient(
-    to top,
-    rgba(13, 22, 66, 0.78) 0%,
-    rgba(13, 22, 66, 0.28) 26%,
-    rgba(13, 22, 66, 0) 52%
-  );
-}
-
-.topBarSlot {
-  position: relative;
-  z-index: 4;
   width: 100%;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
 }
-
 .figureLayer {
   position: absolute;
-  /* Keep the character cropped at the bottom through tilt and lift. */
-  inset: 0 0 -12px;
-  z-index: 1;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  pointer-events: none;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--sun);
   perspective: 1100px;
 }
-
 .figureBox {
-  position: relative;
-  width: clamp(440px, 49vw, 640px);
-  aspect-ratio: 1 / 1;
+  position: absolute;
+  width: 110%;
+  left: -5%;
+  bottom: -4%;
+  aspect-ratio: 1;
   transform: translate3d(calc(var(--gaze-nx, 0) * 5px), calc(var(--gaze-ny, 0) * 3px), 0)
     rotateX(calc(var(--gaze-rx, 0deg) * 0.65)) rotateY(calc(var(--gaze-ry, 0deg) * 0.65));
   will-change: transform;
-  filter: drop-shadow(0 28px 46px rgba(10, 18, 56, 0.44));
-  pointer-events: auto;
 }
-
 .poster {
   display: block;
   width: 100%;
@@ -106,169 +89,65 @@
   opacity: 1;
 }
 
-.bottomGrid {
-  position: relative;
-  z-index: 4;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
-  align-items: end;
-  gap: 24px 48px;
-  width: 100%;
-  padding: 0 max(4vw, calc(50% - 620px)) clamp(28px, 4.2vw, 48px);
-}
-
-.headlineSlot {
-  max-width: 520px;
-}
-
-.actionsSlot {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 16px;
-}
-
-.controlsRow {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
 .motionToggle {
-  position: relative;
-  display: inline-flex;
+  position: absolute;
+  bottom: -8px;
+  right: -5%;
+  display: flex;
   align-items: center;
-  gap: 7px;
-  padding: 8px 14px;
-  border-radius: 999px;
-  border: 1px solid rgba(186, 206, 255, 0.28);
-  background: #172969;
-
-  color: rgba(255, 255, 255, 0.95);
-  font-size: 12px;
-  font-weight: 650;
-  letter-spacing: -0.015em;
-  line-height: 1;
+  gap: 5px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 0 13px;
+  min-height: 44px;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+  border-radius: 24px;
   cursor: pointer;
 }
-.motionToggle::after {
-  content: '';
-  position: absolute;
-  inset: -6px -4px;
-}
-
 .motionToggle:hover {
-  background: #2844ae;
+  color: var(--blue);
+  border-color: currentColor;
 }
-.motionToggle:focus-visible {
-  outline: 3px solid #ffb347;
-  outline-offset: 3px;
-}
-
-.motionDot {
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  background: #6ee7b7;
-  flex-shrink: 0;
-}
-
-.motionDotStatic {
-  background: rgba(255, 255, 255, 0.55);
-}
-
 .monogramFallback {
   display: grid;
   place-items: center;
-  width: 100%;
   height: 100%;
-  color: rgba(255, 255, 255, 0.9);
-  font:
-    700 96px/1 var(--font-calsans),
-    sans-serif;
+  font: 100px var(--font-calsans);
 }
-
+@media (max-width: 760px) {
+  .content {
+    display: flex;
+    flex-direction: column-reverse;
+    text-align: center;
+    gap: 28px;
+    padding: 30px 0 42px;
+  }
+  .portrait {
+    width: min(60vw, 275px);
+  }
+  .motionToggle {
+    right: -15%;
+    font-size: 12px;
+    padding: 0 10px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .figureBox {
-    transform: none !important;
+    transform: none;
   }
-
-  .atlas {
-    transition: none;
-  }
-}
-
-@media (max-width: 1024px) {
-  .figureBox {
-    width: clamp(360px, 50vw, 480px);
-  }
-
-  .bottomGrid {
-    grid-template-columns: minmax(0, 1fr) minmax(240px, 300px);
-    gap: 20px 28px;
+  .atlasPrev {
+    display: none;
   }
 }
-
-@media (max-width: 768px) {
-  .stage {
-    min-height: 100svh;
-    justify-content: flex-start;
-  }
-
-  .figureLayer {
-    position: relative;
-    inset: auto;
-    flex: 1 1 auto;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    margin-bottom: -14px;
-    padding-top: 12px;
-  }
-
-  .figureBox {
-    width: clamp(256px, 74vw, 440px);
-  }
-
-  .bottomGrid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-    padding-top: 12px;
-    padding-bottom: 28px;
-  }
-
-  .headlineSlot {
-    max-width: none;
-  }
-
-  .actionsSlot {
-    gap: 14px;
-  }
-}
-
 @media print {
-  .stage {
-    min-height: 0;
-    background: #f3f6fc;
-    color: #151b2a;
-    padding-bottom: 24px;
-  }
-
-  .stage::after,
+  .motionToggle,
   .atlas,
-  .motionToggle {
-    display: none !important;
+  .atlasPrev {
+    display: none;
   }
-
-  .figureLayer {
-    position: relative;
-    margin: 12px auto 0;
-  }
-
-  .figureBox {
-    width: 220px;
-    transform: none !important;
-    filter: none;
+  .posterHidden {
+    opacity: 1;
   }
 }

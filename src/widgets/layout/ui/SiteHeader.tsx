@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 import data from '@/shared/constants/data.json';
-import { SeoulClock } from '@/widgets/hero/ui/SeoulClock';
 
 import s from './site-header.module.css';
 
@@ -13,9 +12,9 @@ export interface SiteHeaderProps {
 }
 
 const NAV_ITEMS = [
-  { label: 'Home', href: '/' },
-  { label: 'Projects', href: '/projects' },
-  { label: 'Contact', href: '/contact' },
+  { label: '홈', href: '/' },
+  { label: '프로젝트', href: '/projects' },
+  { label: '연락처', href: '/contact' },
 ] as const;
 
 export function SiteHeader({ variant = 'surface' }: SiteHeaderProps) {
@@ -26,38 +25,31 @@ export function SiteHeader({ variant = 'surface' }: SiteHeaderProps) {
     <header className={`${s.header} ${isHero ? s.headerHero : s.headerSurface}`}>
       <div className={s.inner}>
         <Link className={s.brand} href="/">
-          <span className={s.brandMark} aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 36 36">
-              <path
-                d="M8 19v2a5 5 0 0 0 10 0V9m10 0L18 18l10 9"
-                stroke="white"
-                strokeWidth="4"
-                fill="none"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </span>
-          <span>JUNGKYU.DEV</span>
+          <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+            <path
+              d="M16 1v30M1 16h30M5.4 5.4l21.2 21.2m0-21.2L5.4 26.6"
+              stroke="var(--blue)"
+              strokeWidth="5"
+            />
+          </svg>
+          jungkyu.dev
         </Link>
 
-        <div className={s.centerGroup}>
-          <SeoulClock className={s.clock} />
-          <nav className={s.nav} aria-label="주요 메뉴">
-            {NAV_ITEMS.map((item) => {
-              const active = item.href === '/' ? pathname === '/' : pathname?.startsWith(item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={active ? `${s.navLink} ${s.navLinkActive}` : s.navLink}
-                  aria-current={active ? 'page' : undefined}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
-        </div>
+        <nav className={s.nav} aria-label="주요 메뉴">
+          {NAV_ITEMS.map((item) => {
+            const active = item.href === '/' ? pathname === '/' : pathname?.startsWith(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={active ? `${s.navLink} ${s.navLinkActive}` : s.navLink}
+                aria-current={active ? 'page' : undefined}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
 
         <a className={s.githubPill} href={data.socials.github} target="_blank" rel="noreferrer">
           GitHub ↗
@@ -78,11 +70,11 @@ export function SiteFooter() {
         <a href={data.socials.linkedin} target="_blank" rel="noreferrer">
           LinkedIn ↗
         </a>
-        <Link href="/projects">Projects</Link>
-        <Link href="/contact">Contact</Link>
+        <Link href="/projects">프로젝트</Link>
+        <Link href="/contact">연락처</Link>
         <Link href="/search">GitHub 조회</Link>
         <Link className={s.footerRight} href="/">
-          Home ↑
+          홈으로
         </Link>
       </div>
     </footer>

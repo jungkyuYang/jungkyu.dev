@@ -74,81 +74,96 @@ export function HeroCharacter({
       data-gaze-cell={String(cell)}
       aria-label="포트폴리오 메인 히어로"
     >
-      {topBar && <div className={styles.topBarSlot}>{topBar}</div>}
+      {topBar}
 
-      <div className={styles.figureLayer}>
-        <div
-          ref={figureRef}
-          className={styles.figureBox}
-          role="img"
-          aria-label={alt}
-          onPointerDown={handlePointerDown}
-        >
-          {posterFailed ? (
-            <div className={styles.monogramFallback} aria-hidden="true">
-              JY
-            </div>
-          ) : (
-            <>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                className={showAtlas ? `${styles.poster} ${styles.posterHidden}` : styles.poster}
-                src={posterSrc}
-                alt=""
-                width={768}
-                height={768}
-                fetchPriority="high"
-                decoding="async"
-                draggable={false}
-                onError={() => setPosterFailed(true)}
-              />
-              {showAtlas && fadingOffset && (
-                <div
-                  key={fadeKey}
-                  className={styles.atlasPrev}
-                  aria-hidden="true"
-                  style={{
-                    backgroundImage: `url(${atlasSrc})`,
-                    backgroundPosition: `${fadingOffset.backgroundPositionX} ${fadingOffset.backgroundPositionY}`,
-                  }}
-                />
-              )}
-              {showAtlas && (
-                <div
-                  className={`${styles.atlas} ${styles.atlasVisible}`}
-                  aria-hidden="true"
-                  style={{
-                    backgroundImage: `url(${atlasSrc})`,
-                    backgroundPosition: `${offset.backgroundPositionX} ${offset.backgroundPositionY}`,
-                  }}
-                />
-              )}
-            </>
-          )}
-        </div>
-      </div>
-
-      <div className={styles.bottomGrid}>
-        <div className={styles.headlineSlot}>{headline}</div>
-        <div className={styles.actionsSlot}>
+      <div className={styles.content}>
+        <div className={styles.copy}>
+          {headline}
           {actions}
-          {!reducedMotion && !posterFailed && (
-            <div className={styles.controlsRow}>
-              <button
-                type="button"
-                className={styles.motionToggle}
-                aria-pressed={userPaused}
-                onClick={toggleUserPaused}
-              >
-                <span
-                  className={
-                    showAtlas ? styles.motionDot : `${styles.motionDot} ${styles.motionDotStatic}`
-                  }
-                  aria-hidden="true"
-                />
-                {userPaused ? '움직임 켜기' : '움직임 끄기'}
-              </button>
+        </div>
+        <div className={styles.portrait}>
+          <svg viewBox="0 0 400 400" className={styles.spark} aria-hidden="true">
+            <path d="M41 49Q44 83 72 84Q44 87 41 117Q37 87 10 84Q37 81 41 49" fill="var(--blue)" />
+            <path d="M74 27Q76 44 90 45Q76 47 74 63Q72 47 58 45Q72 44 74 27" fill="var(--ink)" />
+            <path
+              d="M349 80l16-24m-4 39 28-11m-23 28 21 4"
+              stroke="var(--ink)"
+              strokeWidth="5"
+              strokeLinecap="round"
+            />
+          </svg>
+          <div className={styles.figureLayer}>
+            <div
+              ref={figureRef}
+              className={styles.figureBox}
+              role="img"
+              aria-label={alt}
+              onPointerDown={handlePointerDown}
+            >
+              {posterFailed ? (
+                <div className={styles.monogramFallback} aria-hidden="true">
+                  JY
+                </div>
+              ) : (
+                <>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    className={
+                      showAtlas ? `${styles.poster} ${styles.posterHidden}` : styles.poster
+                    }
+                    src={posterSrc}
+                    alt=""
+                    width={768}
+                    height={768}
+                    fetchPriority="high"
+                    decoding="async"
+                    draggable={false}
+                    onError={() => setPosterFailed(true)}
+                  />
+                  {showAtlas && fadingOffset && (
+                    <div
+                      key={fadeKey}
+                      className={styles.atlasPrev}
+                      aria-hidden="true"
+                      style={{
+                        backgroundImage: `url(${atlasSrc})`,
+                        backgroundPosition: `${fadingOffset.backgroundPositionX} ${fadingOffset.backgroundPositionY}`,
+                      }}
+                    />
+                  )}
+                  {showAtlas && (
+                    <div
+                      className={`${styles.atlas} ${styles.atlasVisible}`}
+                      aria-hidden="true"
+                      style={{
+                        backgroundImage: `url(${atlasSrc})`,
+                        backgroundPosition: `${offset.backgroundPositionX} ${offset.backgroundPositionY}`,
+                      }}
+                    />
+                  )}
+                </>
+              )}
             </div>
+          </div>
+
+          {!reducedMotion && !posterFailed && (
+            <button
+              type="button"
+              className={styles.motionToggle}
+              aria-pressed={userPaused}
+              onClick={toggleUserPaused}
+            >
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 16 16"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d={userPaused ? 'M4 2v12l10-6z' : 'M3 2h4v12H3zM10 2h4v12h-4z'} />
+              </svg>
+              {userPaused ? '움직임 켜기' : '움직임 끄기'}
+            </button>
           )}
         </div>
       </div>

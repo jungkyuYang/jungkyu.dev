@@ -4,7 +4,7 @@ import { cn } from '@/shared/lib/utils';
 import { usePdfPreviewContext } from '@/widgets/pdf-preview/model/PdfPreviewContext';
 
 const LABELS = {
-  PREVIEW_MODE: 'PDF Preview Mode',
+  PREVIEW_MODE: 'PDF 미리보기',
   DOWNLOAD: '파일 다운로드',
 };
 
@@ -16,7 +16,7 @@ export const PdfActions = ({ className = '' }: { className?: string }) => {
       구체적인 패딩이나 배경색은 부모인 Layout.PdfBottomBar가 결정합니다.
     */
     <div className={cn('flex w-full items-center justify-between', className)}>
-      <span className="text-xs font-medium text-zinc-400">{LABELS.PREVIEW_MODE}</span>
+      <span className="text-xs font-medium text-zinc-600">{LABELS.PREVIEW_MODE}</span>
 
       <a
         href={pdfUrl}
@@ -24,7 +24,6 @@ export const PdfActions = ({ className = '' }: { className?: string }) => {
         className={cn(
           'text-xs font-semibold text-zinc-600 transition-colors',
           'hover:text-blue-500 active:opacity-70',
-          'dark:text-zinc-300 dark:hover:text-blue-400',
         )}
       >
         {LABELS.DOWNLOAD}

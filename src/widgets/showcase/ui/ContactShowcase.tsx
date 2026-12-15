@@ -15,60 +15,54 @@ export interface ContactChannel {
 }
 
 export function ContactShowcase({ channels }: { channels: ContactChannel[] }) {
-  const [copiedId, setCopiedId] = useState<string | null>(null);
-
-  const handleCopy = async (id: string, value: string) => {
+  const [status, setStatus] = useState('');
+  const email = channels.find((c) => c.id === 'email');
+  const copy = async (value: string) => {
     try {
       await navigator.clipboard.writeText(value);
-      setCopiedId(id);
-      window.setTimeout(() => setCopiedId((prev) => (prev === id ? null : prev)), 2000);
+      setStatus('이메일 주소를 복사했습니다.');
     } catch {
-      // Clipboard blocked in non-HTTPS contexts
+      setStatus('복사 권한이 없습니다. 위 이메일 주소를 직접 선택해 복사해 주세요.');
     }
   };
-
   return (
-    <div className={s.wrapper}>
-      <div className={s.inner}>
-        <section className={s.pageBanner} aria-labelledby="contact-page-title">
-          <span className={s.bannerTag}>Open for Collaboration & Frontend Roles</span>
-          <h1 className={s.bannerTitle} id="contact-page-title">
-            Contact
-          </h1>
-          <p className={s.bannerDesc}>
-            채용 제안, 협업, 프로젝트 관련 문의는 이메일이나 아래 채널로 편하게 연락해 주세요.
+    <main className={`wrap ${s.page}`}>
+      <p className="eyebrow">Contact</p>
+      <h1 className={s.title}>연락처</h1>
+      <p className={s.body}>채용이나 협업 제안, 프로젝트에 관한 질문은 이메일로 보내주세요.</p>
+      {email && (
+        <>
+          <a href={email.href} className={s.email}>
+            {email.handle}
+          </a>
+          <div className={s.actions}>
+            <a className="button" href={email.href}>
+              이메일 보내기 ↗
+            </a>
+            <button type="button" className="button secondary" onClick={() => copy(email.handle)}>
+              주소 복사
+            </button>
+          </div>
+          <p role="status" className={s.status}>
+            {status}
           </p>
-        </section>
-
-        <main className={s.projectGrid}>
-          {channels.map((item) => (
-            <article className={s.infoBox} key={item.id}>
-              <span className={s.cardMeta}>{item.label}</span>
-              <h2 className={s.cardTitle}>{item.handle}</h2>
-              <p className={s.ossDesc}>{item.description}</p>
-              <div className={s.actionRow}>
-                <a
-                  className={s.clayPrimary}
-                  href={item.href}
-                  target={item.href.startsWith('mailto:') ? undefined : '_blank'}
-                  rel={item.href.startsWith('mailto:') ? undefined : 'noreferrer'}
-                >
-                  {item.actionText}
-                </a>
-                {item.copyValue && (
-                  <button
-                    type="button"
-                    className={s.claySecondary}
-                    onClick={() => handleCopy(item.id, item.copyValue!)}
-                  >
-                    {copiedId === item.id ? '복사됨 ✓' : '주소 복사'}
-                  </button>
-                )}
+        </>
+      )}
+      <div className={s.channelList}>
+        {channels
+          .filter((c) => c !== email)
+          .map((c) => (
+            <section key={c.id} className={s.channel}>
+              <div>
+                <h2>{c.label}</h2>
+                <p className={s.body}>{c.description}</p>
               </div>
-            </article>
+              <a className="textLink" href={c.href} rel="noreferrer" target="_blank">
+                {c.actionText}
+              </a>
+            </section>
           ))}
-        </main>
       </div>
-    </div>
+    </main>
   );
 }

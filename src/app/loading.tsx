@@ -1,9 +1,7 @@
-import { LoadingSpinner } from '@/shared/ui/LoadingSpinner';
-
 export default function Loading() {
   return (
-    <div className="flex h-screen w-full items-center justify-center">
-      <LoadingSpinner size="lg" />
-    </div>
+    <p role="status" className="wrap py-16">
+      페이지를 불러오는 중입니다.
+    </p>
   );
 }

@@ -8,11 +8,11 @@ export const LayoutContainer = ({ children }) => {
   const pathname = usePathname();
 
   if (pathname === '/') {
-    return <div className="flex min-h-screen flex-col">{children}</div>;
+    return <div className="portfolio">{children}</div>;
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-[#151b2a]">
+    <div className="portfolio">
       <SiteHeader variant="surface" />
       <div className="flex flex-1 flex-col">{children}</div>
       <SiteFooter />

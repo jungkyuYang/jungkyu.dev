@@ -7,42 +7,38 @@ import s from './home-hero.module.css';
 
 export function HomeHero() {
   return (
-    <div className={s.shell} id="top">
-      <a className={s.skipLink} href="#hero-actions">
-        주요 메뉴로 바로가기
+    <>
+      <a className={s.skip} href="#work">
+        대표 작업으로 바로가기
       </a>
       <HeroCharacter
-        className={s.heroStage}
         topBar={<SiteHeader variant="hero" />}
         headline={
-          <div className={s.clayTextGroup}>
-            <span className={s.clayTag}>
-              <span className={s.clayTagDot} aria-hidden="true" />
-              Frontend Engineer
-            </span>
-            <h1 className={s.clayHeadline}>
+          <>
+            <p className="eyebrow">Frontend Developer</p>
+            <h1 className={s.title}>
               프론트엔드 개발자
               <br />
-              <span className={s.clayHeadlineAccent}>양정규</span>입니다.
+              <strong>양정규</strong>입니다<span>.</span>
             </h1>
-          </div>
+            <p className={s.desc}>
+              브라우저 오류를 재현하는 도구를 만들고,
+              <br />
+              복잡한 화면을 사용하기 쉽게 설계합니다.
+            </p>
+          </>
         }
         actions={
-          <div className={s.heroActionBlock} id="hero-actions">
-            <p className={s.claySpeechCard}>
-              브라우저 오류를 재현하는 ReproSnap을 만들고, 유지보수 가능한 UI 아키텍처를 설계합니다.
-            </p>
-            <div className={s.heroCtaRow}>
-              <Link className={s.clayPillPrimary} href="/projects">
-                Projects 보기 →
-              </Link>
-              <Link className={s.clayPillCobalt} href="/contact">
-                Contact
-              </Link>
-            </div>
+          <div className={s.actions}>
+            <Link href="/projects" className="button">
+              프로젝트 보기 <span aria-hidden="true">→</span>
+            </Link>
+            <Link href="/contact" className="button secondary">
+              연락하기
+            </Link>
           </div>
         }
       />
-    </div>
+    </>
   );
 }
