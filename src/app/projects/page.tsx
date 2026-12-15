@@ -1,7 +1,13 @@
 import data from '@/shared/constants/data.json';
 import { PortfolioShowcase, PublicProfile } from '@/widgets/showcase';
 
-export const metadata = { title: '프로젝트' };
+import { pageMetadata } from '../siteMetadata';
+
+export const metadata = pageMetadata(
+  '프로젝트',
+  'ReproSnap, REPLAY, KT wiz 웹사이트 리뉴얼의 구현 과정과 사용 기술, 프로젝트 자료를 살펴보세요.',
+  '/projects',
+);
 export default async function ProjectsPage({
   searchParams,
 }: {

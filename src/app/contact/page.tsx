@@ -2,7 +2,13 @@ import data from '@/shared/constants/data.json';
 import { ContactShowcase } from '@/widgets/showcase';
 import type { ContactChannel } from '@/widgets/showcase';
 
-export const metadata = { title: '연락처' };
+import { pageMetadata } from '../siteMetadata';
+
+export const metadata = pageMetadata(
+  '연락처',
+  '양정규에게 채용과 협업을 제안하거나 프로젝트에 관한 질문을 보낼 수 있는 연락처입니다.',
+  '/contact',
+);
 
 export default async function ContactPage() {
   const channels: ContactChannel[] = [

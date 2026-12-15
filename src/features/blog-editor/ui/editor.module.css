@@ -157,3 +157,30 @@
   color: var(--blue);
   border-color: var(--blue);
 }
+
+.recovery {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  border-left: 4px solid var(--danger);
+  padding: 16px;
+  background: #fff1e8;
+  border-radius: var(--radius);
+}
+.recovery p {
+  width: 100%;
+  color: var(--danger);
+  font-weight: 650;
+}
+.excerpt {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 450;
+  margin: 5px 0;
+}

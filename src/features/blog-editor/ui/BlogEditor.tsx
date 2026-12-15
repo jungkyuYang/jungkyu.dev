@@ -13,6 +13,32 @@ const prefix = 'jungkyu.blog.draft.v1.';
 const empty: Draft = { id: '', title: '', body: '', updated: 0 };
 const failure = '저장할 수 없습니다. 다른 화면으로 이동하기 전에 파일로 내려받아 주세요.';
 
+function readDrafts() {
+  const items: Draft[] = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    if (!key?.startsWith(prefix)) continue;
+    try {
+      const item = JSON.parse(localStorage.getItem(key) ?? 'null');
+      if (
+        item &&
+        prefix + item.id === key &&
+        typeof item.id === 'string' &&
+        item.id.length > 0 &&
+        typeof item.title === 'string' &&
+        typeof item.body === 'string' &&
+        typeof item.updated === 'number'
+      )
+        items.push(item);
+    } catch {
+      continue;
+    }
+  }
+  items.sort((a, b) => b.updated - a.updated);
+
+  return items;
+}
+
 export function BlogEditor({ source = 'velog' }: { source?: 'naver' | 'velog' }) {
   const [draft, setDraft] = useState(empty);
   const [drafts, setDrafts] = useState<Draft[]>([]);
@@ -21,27 +47,10 @@ export function BlogEditor({ source = 'velog' }: { source?: 'naver' | 'velog' })
   const [feedback, setFeedback] = useState('');
   const [ready, setReady] = useState(false);
   const [unsaved, setUnsaved] = useState(false);
+
   useEffect(() => {
     try {
-      const items: Draft[] = [];
-      for (let i = 0; i < localStorage.length; i++) {
-        const key = localStorage.key(i);
-        if (!key?.startsWith(prefix)) continue;
-        try {
-          const item = JSON.parse(localStorage.getItem(key) ?? 'null');
-          if (
-            item &&
-            prefix + item.id === key &&
-            typeof item.title === 'string' &&
-            typeof item.body === 'string' &&
-            typeof item.updated === 'number'
-          )
-            items.push(item);
-        } catch {
-          continue;
-        }
-      }
-      items.sort((a, b) => b.updated - a.updated);
+      const items = readDrafts();
       setDrafts(items);
       setDraft(items[0] ?? empty);
       setStatus(items.length ? '저장된 초안' : '새 초안');
@@ -50,6 +59,29 @@ export function BlogEditor({ source = 'velog' }: { source?: 'naver' | 'velog' })
     }
     setReady(true);
   }, []);
+
+  useEffect(() => {
+    function sync(event: StorageEvent) {
+      if (event.key !== null && !event.key.startsWith(prefix)) return;
+      try {
+        const items = readDrafts();
+        setDrafts(items);
+        if (!draft.id) return;
+        const latest = items.find((item) => item.id === draft.id);
+        if (!latest || latest.updated !== draft.updated) {
+          setStatus(
+            latest
+              ? '다른 탭에서 수정했습니다. 지금 내용을 편집하면 새 초안으로 저장됩니다.'
+              : '다른 탭에서 삭제했습니다. 편집하면 새 초안으로 저장됩니다.',
+          );
+        }
+      } catch {
+        setStatus(failure);
+      }
+    }
+    window.addEventListener('storage', sync);
+    return () => window.removeEventListener('storage', sync);
+  }, [draft.id, draft.updated]);
 
   useEffect(() => {
     if (!unsaved) return;
@@ -82,13 +114,16 @@ export function BlogEditor({ source = 'velog' }: { source?: 'naver' | 'velog' })
   }, [unsaved]);
 
   function change(values: Partial<Pick<Draft, 'title' | 'body'>>) {
-    const updated = Date.now();
+    const updated = Math.max(Date.now(), draft.updated + 1);
     const next = { ...draft, ...values, id: draft.id || crypto.randomUUID(), updated };
     setFeedback('');
     try {
       const key = prefix + next.id;
       const previous = localStorage.getItem(key);
-      if (previous && JSON.parse(previous).updated !== draft.updated) next.id = crypto.randomUUID();
+
+      if (previous ? JSON.parse(previous).updated !== draft.updated : draft.updated !== 0) {
+        next.id = crypto.randomUUID();
+      }
       localStorage.setItem(prefix + next.id, JSON.stringify(next));
       setStatus(
         next.id !== draft.id && draft.id
@@ -99,6 +134,8 @@ export function BlogEditor({ source = 'velog' }: { source?: 'naver' | 'velog' })
       setUnsaved(false);
     } catch {
       setStatus(failure);
+      // Keep the last persisted revision as the conflict baseline until a write succeeds.
+      next.updated = next.id === draft.id ? draft.updated : 0;
       setUnsaved(true);
     }
     setDraft(next);
@@ -133,7 +170,7 @@ export function BlogEditor({ source = 'velog' }: { source?: 'naver' | 'velog' })
       const key = prefix + draft.id;
       const latest = localStorage.getItem(key);
       if (latest && JSON.parse(latest).updated !== draft.updated) {
-        setStatus('다른 탭에서 변경된 글입니다. 새로고침한 뒤 다시 확인해 주세요.');
+        setStatus('다른 탭에서 변경된 글입니다. 내 초안에서 최신 글을 열어 주세요.');
         return;
       }
       localStorage.removeItem(key);
@@ -193,6 +230,22 @@ export function BlogEditor({ source = 'velog' }: { source?: 'naver' | 'velog' })
               {preview ? '편집하기' : '미리보기'}
             </button>
           </div>
+          {unsaved && (
+            <div className={s.recovery}>
+              <p role="alert">아직 저장되지 않은 변경 사항이 있습니다.</p>
+              <button type="button" className="button compact" onClick={() => change({})}>
+                다시 저장
+              </button>
+              <button
+                type="button"
+                className="button secondary compact"
+                onClick={download}
+                disabled={!hasText}
+              >
+                파일로 백업
+              </button>
+            </div>
+          )}
           <div className={s.paper}>
             {preview ? (
               <article>
@@ -253,10 +306,15 @@ export function BlogEditor({ source = 'velog' }: { source?: 'naver' | 'velog' })
           {drafts.map((item) => (
             <button
               key={item.id}
-              aria-current={item.id === draft.id ? 'true' : undefined}
+              aria-current={
+                item.id === draft.id && item.updated === draft.updated ? 'true' : undefined
+              }
               onClick={() => open(item)}
             >
-              {item.title.trim() || '제목 없음'}
+              {item.title.trim() || item.body.trim().slice(0, 32) || '제목 없음'}
+              {item.title.trim() && item.body.trim() && (
+                <span className={s.excerpt}>{item.body.trim().slice(0, 80)}</span>
+              )}
               <small>
                 {new Date(item.updated).toLocaleString('ko-KR', {
                   dateStyle: 'short',

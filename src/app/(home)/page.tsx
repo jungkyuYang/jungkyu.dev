@@ -3,6 +3,13 @@ import { HomeHero } from '@/widgets/hero';
 import { SiteFooter, SiteHeader } from '@/widgets/layout/ui/SiteHeader';
 import { PortfolioShowcase, PublicProfile } from '@/widgets/showcase';
 
+import { pageMetadata } from '../siteMetadata';
+
+export const metadata = pageMetadata(
+  '프론트엔드 개발자',
+  '양정규의 프론트엔드 프로젝트와 기술 블로그입니다. 브라우저 오류 재현 도구 ReproSnap과 팀 프로젝트를 소개합니다.',
+  '/',
+);
 export default async function Page({
   searchParams,
 }: {

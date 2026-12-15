@@ -10,6 +10,8 @@ import { PdfPreviewWidget } from '@/widgets/pdf-preview/ui/PdfPreviewWidget';
 import s from '@/widgets/showcase/ui/portfolio-showcase.module.css';
 import { ProjectImage } from '@/widgets/showcase/ui/ProjectImage';
 
+import { pageMetadata } from '../../siteMetadata';
+
 export const dynamicParams = false;
 const archive = data.projects.filter((p) => !p.src);
 export function generateStaticParams() {
@@ -20,7 +22,13 @@ type Props = { params: Promise<{ name: string }> };
 export async function generateMetadata({ params }: Props) {
   const { name } = await params;
   const item = selectedWork.find((p) => p.id === name) ?? data.projects.find((p) => p.id === name);
-  return { title: item?.title ?? '프로젝트' };
+  if (!item) notFound();
+  return pageMetadata(
+    item.title,
+    'summary' in item ? item.summary : item.customDescription,
+    '/projects/' + item.id,
+    item.src || undefined,
+  );
 }
 
 export default async function Page({ params }: Props) {
