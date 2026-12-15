@@ -175,7 +175,7 @@ export function BlogEditor() {
         </button>
       </div>
       <p className={s.note}>
-        초안은 이 브라우저에만 저장됩니다. 발행하려면 글을 복사해 네이버 글쓰기에서 직접 게시하세요.
+        초안은 이 브라우저에만 저장됩니다. 글을 복사한 뒤 Velog나 네이버에서 직접 발행하세요.
       </p>
       <div className={s.grid}>
         <section aria-label="초안 편집">
@@ -218,6 +218,9 @@ export function BlogEditor() {
             <button className="button secondary" disabled={!hasText} onClick={download}>
               파일 저장
             </button>
+            <a className="textLink" href="https://velog.io/write" target="_blank" rel="noreferrer">
+              Velog 글쓰기 ↗
+            </a>
             <a
               className="textLink"
               href={data.socials.blog + '/postwrite'}

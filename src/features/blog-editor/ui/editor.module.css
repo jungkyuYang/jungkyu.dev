@@ -78,7 +78,7 @@
   justify-content: flex-start;
   margin: 18px 0 10px;
 }
-.actions a {
+.actions a:first-of-type {
   margin-left: auto;
 }
 .list h2 {
@@ -119,7 +119,7 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
   }
-  .actions a {
+  .actions a:first-of-type {
     margin-left: 0;
   }
   .tools {

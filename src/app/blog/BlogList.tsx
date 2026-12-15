@@ -1,0 +1,89 @@
+'use client';
+import { useState } from 'react';
+
+import type { Feed } from '@/shared/api/blogPosts';
+import data from '@/shared/constants/data.json';
+
+import s from './blog.module.css';
+
+export function BlogList({ velog, naver }: { velog: Feed; naver: Feed }) {
+  const [source, setSource] = useState<'velog' | 'naver'>('velog');
+  const tech = source === 'velog';
+  const { posts, unavailable } = tech ? velog : naver;
+  const [first, ...rest] = posts;
+  return (
+    <>
+      <div className={s.sub}>
+        <div className={s.tabs} role="group" aria-label="글 출처">
+          <button aria-pressed={tech} onClick={() => setSource('velog')}>
+            기술 · Velog
+          </button>
+          <button aria-pressed={!tech} onClick={() => setSource('naver')}>
+            도구와 일상 · 네이버
+          </button>
+        </div>
+        <a
+          className="textLink"
+          href={tech ? data.socials.velog + '/posts' : data.socials.blog}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {tech ? 'Velog' : '네이버'} 전체 보기 ↗
+        </a>
+      </div>
+      <section aria-label={tech ? 'Velog 기술 글' : '네이버 블로그 글'}>
+        {first ? (
+          <>
+            <a className={s.lead} href={first.href} target="_blank" rel="noreferrer">
+              <div>
+                <p className="eyebrow">
+                  {tech ? 'Velog' : 'Naver Blog'} &nbsp; / &nbsp;{' '}
+                  <time dateTime={first.date}>{first.date.replaceAll('-', '.')}</time>
+                </p>
+                <h2>{first.title}</h2>
+                <span>최신 글 읽기 ↗</span>
+              </div>
+              <svg aria-hidden="true" viewBox="0 0 220 160" fill="none">
+                <circle cx="110" cy="80" r="72" fill="var(--sun)" />
+                <g
+                  stroke="var(--blue)"
+                  strokeWidth="12"
+                  strokeLinejoin="round"
+                  strokeLinecap="round"
+                >
+                  {tech ? (
+                    <path d="m66 51-32 29 32 29m86-58 32 29-32 29M125 30l-30 100" />
+                  ) : (
+                    <path d="M56 112V42h41l11 14h58v56zM85 84h48" />
+                  )}
+                </g>
+                <path
+                  d="M184 15v32m-16-16h32M21 117v24M9 129h24"
+                  stroke="var(--ink)"
+                  strokeWidth="5"
+                />
+              </svg>
+            </a>
+            <ul>
+              {rest.map((p) => (
+                <li key={p.href}>
+                  <a className={s.post} href={p.href} target="_blank" rel="noreferrer">
+                    <time dateTime={p.date}>{p.date.replaceAll('-', '.')}</time>
+                    <span>{p.title}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : (
+          <p role="status" className={s.intro}>
+            {unavailable
+              ? '글 목록을 불러오지 못했습니다. 위의 전체 보기에서 원문을 확인해 주세요.'
+              : '아직 공개된 글이 없습니다.'}
+          </p>
+        )}
+      </section>
+    </>
+  );
+}

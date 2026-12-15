@@ -32,6 +32,14 @@ export default async function ContactPage() {
       actionText: 'LinkedIn 열기 ↗',
     },
     {
+      id: 'velog',
+      label: 'Velog',
+      handle: '@jungkyu_lol',
+      description: '프론트엔드 설계와 문제 해결 과정을 기록합니다.',
+      href: data.socials.velog + '/posts',
+      actionText: '기술 글 읽기 ↗',
+    },
+    {
       id: 'blog',
       label: '트렌드 비하인드',
       handle: 'Naver Blog',

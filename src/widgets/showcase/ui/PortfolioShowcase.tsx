@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import data from '@/shared/constants/data.json';
+import { selectedWork } from '@/shared/constants/work';
 
 import s from './portfolio-showcase.module.css';
 
@@ -17,13 +18,13 @@ const CORE_STACK = [
 ] as const;
 
 export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
-  const flagship = data.personal.find((p) => p.id === 'reprosnap');
-  const featured = data.projects.filter((p) => p.src);
+  const [flagship, ...featured] = selectedWork;
   const archive = data.projects.filter((p) => !p.src);
   const Heading = preview ? 'h2' : 'h1';
   const Container = preview ? 'section' : 'main';
   return (
     <Container className={`wrap ${s.work}`} id="work" aria-labelledby="work-title">
+      {!preview && <p className="eyebrow">Projects</p>}
       <div className={s.sectionHead}>
         <Heading className={preview ? s.sectionTitle : s.title} id="work-title">
           {preview ? '대표 프로젝트' : '프로젝트'}
@@ -36,51 +37,55 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
           <span className={s.meta}>{data.personal.length + data.projects.length}개 작업</span>
         )}
       </div>
+
+      {!preview && (
+        <nav className={s.jump} aria-label="프로젝트 섹션">
+          <a href="#selected">
+            대표 작업 <b>{selectedWork.length}</b>
+          </a>
+          <a href="#archive">
+            다른 작업 <b>{archive.length}</b>
+          </a>
+          <a href="#open-source">기술과 오픈소스 ↓</a>
+        </nav>
+      )}
       {flagship && (
-        <article className={s.feature}>
-          <div className={s.visual} aria-hidden="true">
-            <div className={s.browser}>
-              <div className={s.bar}>
-                <i />
-                <i />
-                <i /> <b>ReproSnap</b>
-              </div>
-              <div className={s.report}>
-                <small>예시 기록</small>
-                <strong>버그 재현 보고서</strong>
-                <p>
-                  <b>01</b> ‘저장’ 버튼 클릭
-                </p>
-                <p>
-                  <b>02</b> <code>POST /save</code> <em>500</em>
-                </p>
-                <p>
-                  <b>03</b> <code>replay.spec.ts</code>
-                </p>
-              </div>
-            </div>
-          </div>
+        <article className={s.feature} id="selected">
+          <Link
+            className={s.visual}
+            href={'/projects/' + flagship.id}
+            aria-label="ReproSnap 상세 보기"
+          >
+            <Image
+              src={flagship.src}
+              fill
+              sizes="(max-width:760px) 89vw, 540px"
+              alt={flagship.alt || flagship.title}
+              priority={!preview}
+            />
+          </Link>
           <div className={s.featureText}>
-            <p className="eyebrow">Chrome Extension</p>
-            <h2 className={s.featureTitle}>ReproSnap</h2>
-            <p className={s.body}>
-              {preview
-                ? '오류가 나기 전의 클릭 순서와 네트워크 기록을 모아 버그 보고서와 Playwright 테스트 코드로 내보내는 확장 프로그램입니다.'
-                : flagship.customDescription}
-            </p>
+            <p className={s.kicker}>{flagship.category}</p>
+            <h2 className={s.featureTitle}>
+              <Link href={'/projects/' + flagship.id}>{flagship.title}</Link>
+            </h2>
+            <p className={s.body}>{flagship.summary}</p>
             {!preview && (
               <ul className={s.tags}>
-                {flagship.techStack.map((t) => (
+                {flagship.techStack.slice(0, 3).map((t) => (
                   <li key={t}>{t}</li>
                 ))}
               </ul>
             )}
             <div className={s.links}>
-              <a className="textLink" href={flagship.liveUrl} target="_blank" rel="noreferrer">
+              <Link className="button" href={'/projects/' + flagship.id}>
+                상세 보기 →
+              </Link>
+              <a className="textLink" href={flagship.deployUrl} target="_blank" rel="noreferrer">
                 Chrome 웹 스토어 ↗
               </a>
               <a className="textLink" href={flagship.githubUrl} target="_blank" rel="noreferrer">
-                소스 코드 ↗
+                GitHub ↗
               </a>
             </div>
           </div>
@@ -91,18 +96,19 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
           <article key={p.id} className={s.project}>
             <Link href={`/projects/${p.id}`}>
               <div className={s.thumb}>
-                <Image src={p.src!} fill sizes="(max-width:760px) 90vw, 530px" alt="" />
+                <Image src={p.src} fill sizes="(max-width:760px) 90vw, 530px" alt="" />
               </div>
-              <p className={s.meta}>팀 프로젝트 · {p.period}</p>
+              <p className={s.meta}>{p.category}</p>
               <h3>
                 {p.title} <span aria-hidden="true">→</span>
               </h3>
             </Link>
+            <p className={s.body}>{p.summary}</p>
             {!preview && (
               <>
-                <p className={s.body}>{p.fullDescription}</p>
+                <p className={s.meta}>{p.period}</p>
                 <ul className={s.tags}>
-                  {p.techStack.slice(0, 5).map((t) => (
+                  {p.techStack.slice(0, 3).map((t) => (
                     <li key={t}>{t}</li>
                   ))}
                 </ul>
@@ -135,11 +141,14 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
         </div>
       ) : (
         <>
-          <section className={s.block}>
+          <section className={s.block} id="archive">
             <h2 className={s.sectionTitle}>다른 프로젝트</h2>
             {archive.map((p) => (
               <details key={p.id} className={s.detail}>
-                <summary>{p.title}</summary>
+                <summary>
+                  <span>{p.title}</span>
+                  <small>{p.techStack[0]}</small>
+                </summary>
                 <p className={s.meta}>
                   {p.customCreatedAt} {p.customUpdatedAt && '– ' + p.customUpdatedAt}
                 </p>
@@ -152,7 +161,7 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
               </details>
             ))}
           </section>
-          <section className={s.grid}>
+          <section className={s.grid} id="open-source">
             <div>
               <h2 className={s.sectionTitle}>기술 스택</h2>
               <ul className={s.tags}>

@@ -2,6 +2,9 @@
 
 import { useState } from 'react';
 
+import { FaLinkedin } from 'react-icons/fa6';
+import { SiGithub, SiNaver, SiVelog } from 'react-icons/si';
+
 import s from './portfolio-showcase.module.css';
 
 export interface ContactChannel {
@@ -13,6 +16,13 @@ export interface ContactChannel {
   actionText: string;
   copyValue?: string;
 }
+
+const icons: Record<string, typeof SiGithub> = {
+  github: SiGithub,
+  linkedin: FaLinkedin,
+  velog: SiVelog,
+  blog: SiNaver,
+};
 
 export function ContactShowcase({ channels }: { channels: ContactChannel[] }) {
   const [status, setStatus] = useState('');
@@ -31,7 +41,7 @@ export function ContactShowcase({ channels }: { channels: ContactChannel[] }) {
       <h1 className={s.title}>연락처</h1>
       <p className={s.body}>채용이나 협업 제안, 프로젝트에 관한 질문은 이메일로 보내주세요.</p>
       {email && (
-        <>
+        <div className={s.mail}>
           <a href={email.href} className={s.email}>
             {email.handle}
           </a>
@@ -46,22 +56,27 @@ export function ContactShowcase({ channels }: { channels: ContactChannel[] }) {
           <p role="status" className={s.status}>
             {status}
           </p>
-        </>
+        </div>
       )}
       <div className={s.channelList}>
         {channels
           .filter((c) => c !== email)
-          .map((c) => (
-            <section key={c.id} className={s.channel}>
-              <div>
-                <h2>{c.label}</h2>
-                <p className={s.body}>{c.description}</p>
-              </div>
-              <a className="textLink" href={c.href} rel="noreferrer" target="_blank">
-                {c.actionText}
-              </a>
-            </section>
-          ))}
+          .map((c) => {
+            const Icon = icons[c.id];
+            return (
+              <section key={c.id} className={s.channel}>
+                <div>
+                  <h2>
+                    {Icon && <Icon aria-hidden="true" size={23} />} {c.label}
+                  </h2>
+                  <p className={s.body}>{c.description}</p>
+                </div>
+                <a className="textLink" href={c.href} rel="noreferrer" target="_blank">
+                  {c.actionText}
+                </a>
+              </section>
+            );
+          })}
       </div>
     </main>
   );

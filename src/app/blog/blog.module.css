@@ -24,7 +24,7 @@
   line-height: 1.7;
 }
 .sub {
-  margin: 54px 0 12px;
+  margin: 30px 0 22px;
 }
 .sub h2 {
   font-size: 24px;
@@ -35,7 +35,7 @@
   grid-template-columns: 116px 1fr auto;
   align-items: center;
   gap: 20px;
-  padding: 26px 0;
+  padding: 22px 0;
   border-top: 1px solid var(--line);
   font-size: clamp(18px, 1.65vw, 22px);
   font-weight: 650;
@@ -78,5 +78,91 @@
   }
   .intro {
     font-size: 16px;
+  }
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.tabs button {
+  min-height: 44px;
+  padding: 8px 15px;
+  font-weight: 650;
+  border-radius: 10px;
+  color: var(--muted);
+  cursor: pointer;
+}
+.tabs button:hover {
+  background: #ebece8;
+}
+.tabs button[aria-pressed='true'] {
+  color: white;
+  background: var(--blue);
+}
+.lead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+  background: #e9eeff;
+  border-radius: 22px;
+  padding: clamp(24px, 4vw, 48px);
+  margin-bottom: 28px;
+}
+.lead h2 {
+  max-width: 730px;
+  font-size: clamp(25px, 2.7vw, 37px);
+  line-height: 1.35;
+  letter-spacing: -0.045em;
+  font-weight: 740;
+  margin: 16px 0 24px;
+  text-wrap: balance;
+}
+.lead svg {
+  width: 22%;
+  max-width: 220px;
+  flex: none;
+}
+.lead span {
+  color: var(--blue);
+  font-weight: 650;
+}
+.lead:hover span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.intro {
+  padding: 24px;
+  background: #e9eeff;
+  border-radius: 12px;
+}
+@media (max-width: 710px) {
+  .tabs button {
+    font-size: 14px;
+    padding-inline: 12px;
+  }
+  .lead {
+    position: relative;
+  }
+  .lead svg {
+    position: absolute;
+    right: 18px;
+    bottom: 14px;
+    width: 58px;
+  }
+  .sub {
+    gap: 2px;
+    margin: 18px 0 12px;
+  }
+  .lead {
+    padding: 22px;
+  }
+  .lead h2 {
+    font-size: 23px;
+  }
+  .lead span {
+    font-size: 15px;
   }
 }
