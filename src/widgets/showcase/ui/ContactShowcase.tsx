@@ -71,7 +71,12 @@ export function ContactShowcase({ channels }: { channels: ContactChannel[] }) {
                   </h2>
                   <p className={s.body}>{c.description}</p>
                 </div>
-                <a className="textLink" href={c.href} rel="noreferrer" target="_blank">
+                <a
+                  className="button secondary compact"
+                  href={c.href}
+                  rel="noreferrer"
+                  target="_blank"
+                >
                   {c.actionText}
                 </a>
               </section>

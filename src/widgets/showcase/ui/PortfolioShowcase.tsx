@@ -3,7 +3,7 @@ import { Suspense } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { FiArrowUpRight, FiMail } from 'react-icons/fi';
+import { FiArrowRight, FiArrowUpRight, FiMail } from 'react-icons/fi';
 
 import { loadPosts } from '@/shared/api/blogPosts';
 import data from '@/shared/constants/data.json';
@@ -35,8 +35,12 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
           {preview ? '대표 프로젝트' : '프로젝트'}
         </Heading>
         {preview ? (
-          <Link className="textLink" href="/projects">
-            전체 보기 →
+          <Link
+            className="button secondary compact"
+            href="/projects"
+            aria-label="프로젝트 전체 보기"
+          >
+            전체 보기 <FiArrowRight aria-hidden size={17} />
           </Link>
         ) : (
           <span className={s.meta}>{data.personal.length + data.projects.length}개 작업</span>
@@ -83,9 +87,7 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
               </ul>
             )}
             <div className={s.links}>
-              <Link className="button" href={'/projects/' + flagship.id}>
-                상세 보기 →
-              </Link>
+              <DetailsLink project={flagship} />
               <a className="textLink" href={flagship.deployUrl} target="_blank" rel="noreferrer">
                 Chrome 웹 스토어 ↗
               </a>
@@ -104,9 +106,7 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
                 <Image src={p.src} fill sizes="(max-width:760px) 90vw, 530px" alt="" />
               </div>
               <p className={s.meta}>{p.category}</p>
-              <h3>
-                {p.title} <span aria-hidden="true">→</span>
-              </h3>
+              <h3>{p.title}</h3>
             </Link>
             <p className={s.body}>{p.summary}</p>
             {!preview && (
@@ -117,10 +117,12 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
                     <li key={t}>{t}</li>
                   ))}
                 </ul>
-                <div className={s.links}>
-                  <Link className="textLink" href={`/projects/${p.id}`}>
-                    상세 보기 →
-                  </Link>
+              </>
+            )}
+            <div className={s.links}>
+              <DetailsLink project={p} />
+              {!preview && (
+                <>
                   {p.deployUrl && (
                     <a className="textLink" target="_blank" rel="noreferrer" href={p.deployUrl}>
                       서비스 ↗
@@ -131,18 +133,17 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
                       GitHub ↗
                     </a>
                   )}
-                </div>
-              </>
-            )}
+                </>
+              )}
+            </div>
           </article>
         ))}
       </div>
       {preview ? (
         <>
-          {' '}
           <Suspense fallback={null}>
             <LatestWriting />
-          </Suspense>{' '}
+          </Suspense>
           <div className={s.invite}>
             <h2 className={s.sectionTitle}>함께 이야기해요.</h2>
             <Link className="button" href="/contact">
@@ -211,8 +212,8 @@ async function LatestWriting() {
       <div>
         <p className="eyebrow">Velog</p>
         <h2 className={s.sectionTitle}>최근 기술 글</h2>
-        <Link href="/blog" className="textLink">
-          블로그 전체 보기 →
+        <Link className="button secondary compact" href="/blog" aria-label="블로그 전체 보기">
+          전체 보기 <FiArrowRight aria-hidden size={17} />
         </Link>
       </div>
       <ul>
@@ -227,5 +228,17 @@ async function LatestWriting() {
         ))}
       </ul>
     </section>
+  );
+}
+
+function DetailsLink({ project }: { project: { id: string; title: string } }) {
+  return (
+    <Link
+      className="button compact"
+      href={'/projects/' + project.id}
+      aria-label={project.title + ' 상세 보기'}
+    >
+      상세 보기 <FiArrowRight aria-hidden size={17} />
+    </Link>
   );
 }

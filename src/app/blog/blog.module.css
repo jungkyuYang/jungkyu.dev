@@ -125,13 +125,8 @@
   max-width: 220px;
   flex: none;
 }
-.lead span {
-  color: var(--blue);
-  font-weight: 650;
-}
-.lead:hover span {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.lead:hover span[class] {
+  background: #1839ae;
 }
 .intro {
   padding: 24px;
@@ -153,7 +148,7 @@
     width: 58px;
   }
   .sub {
-    gap: 2px;
+    gap: 12px;
     margin: 18px 0 12px;
   }
   .lead {
@@ -161,8 +156,5 @@
   }
   .lead h2 {
     font-size: 23px;
-  }
-  .lead span {
-    font-size: 15px;
   }
 }

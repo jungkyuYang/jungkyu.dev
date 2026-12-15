@@ -288,8 +288,9 @@
   flex-direction: column;
 }
 .project .links {
-  padding-top: 16px;
+  padding-top: 8px;
   margin-top: auto;
+  gap: 8px 16px;
 }
 .project .tags {
   margin-bottom: 6px;
@@ -376,9 +377,7 @@
   border-top: 1px solid var(--line);
   flex-wrap: wrap;
 }
-.next a {
-  font-size: 18px;
-}
+
 @media (max-width: 760px) {
   .jump {
     gap: 4px 14px;
@@ -506,12 +505,14 @@
   .jump a {
     font-size: 13px;
   }
-  .feature .links {
+  .feature .links,
+  .project .links:has(a + a) {
     display: grid;
     grid-template-columns: auto 1fr;
     column-gap: 16px;
   }
-  .feature .links a:first-child {
+  .feature .links a:first-child,
+  .project .links a:first-child {
     grid-column: 1/-1;
   }
   .case .actions {
@@ -681,6 +682,25 @@
     width: 100%;
   }
   .writing > div a {
+    font-size: 14px;
+  }
+}
+
+.project .links a:not(:first-child) {
+  font-size: 15px;
+}
+.channelList .channel a:last-child {
+  margin-top: auto;
+}
+.channel .body {
+  margin-bottom: 12px;
+}
+@media (max-width: 600px) {
+  .next {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .project .links a:not(:first-child) {
     font-size: 14px;
   }
 }

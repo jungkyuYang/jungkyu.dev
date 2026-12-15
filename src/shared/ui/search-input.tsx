@@ -56,7 +56,10 @@ export default function UserSearch({ user }: { user: string }) {
       </div>
       <div role="status" className="mt-4">
         {state === 'success' ? (
-          <Link className="textLink" href={`/?username=${encodeURIComponent(name)}`}>
+          <Link
+            className="button secondary compact"
+            href={`/?username=${encodeURIComponent(name)}`}
+          >
             {name}님의 공개 활동 보기 →
           </Link>
         ) : (

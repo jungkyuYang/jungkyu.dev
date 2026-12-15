@@ -47,7 +47,7 @@ function Posts({ velog, naver, source }: Feeds & { source: keyof Feeds }) {
           </button>
         </div>
         <a
-          className="textLink"
+          className="button secondary compact"
           href={tech ? data.socials.velog + '/posts' : data.socials.blog}
           target="_blank"
           rel="noreferrer"
@@ -65,7 +65,7 @@ function Posts({ velog, naver, source }: Feeds & { source: keyof Feeds }) {
                   <time dateTime={first.date}>{first.date.replaceAll('-', '.')}</time>
                 </p>
                 <h2>{first.title}</h2>
-                <span>최신 글 읽기 ↗</span>
+                <span className="button compact">최신 글 읽기 ↗</span>
               </div>
               <svg aria-hidden="true" viewBox="0 0 220 160" fill="none">
                 <circle cx="110" cy="80" r="72" fill="var(--sun)" />

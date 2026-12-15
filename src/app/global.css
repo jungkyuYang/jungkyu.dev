@@ -186,3 +186,27 @@ body {
     border: 1px solid ButtonText;
   }
 }
+
+.portfolio .button.compact {
+  min-height: 44px;
+  padding: 10px 16px;
+  gap: 8px;
+  font-size: 15px;
+  text-align: center;
+}
+.portfolio .button.compact svg {
+  flex: none;
+}
+.portfolio .secondary:hover,
+.portfolio .secondary:focus-visible {
+  background: #eef2ff;
+  border-color: var(--blue);
+  color: var(--blue);
+}
+@media (max-width: 600px) {
+  .portfolio .button.compact {
+    padding: 9px 12px;
+    font-size: 14px;
+    gap: 6px;
+  }
+}

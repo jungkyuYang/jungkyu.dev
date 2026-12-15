@@ -27,7 +27,7 @@ export default async function Page({ params }: Props) {
     const other = data.projects.find((p) => p.id === name);
     return (
       <main className={`wrap ${s.page}`}>
-        <Link className="textLink" href="/projects#archive">
+        <Link className="button secondary compact" href="/projects#archive">
           ← 다른 프로젝트
         </Link>
         <h1 className={s.title}>{other?.title ?? '프로젝트를 찾을 수 없습니다.'}</h1>
@@ -46,7 +46,7 @@ export default async function Page({ params }: Props) {
   }
   return (
     <main className={`wrap ${s.page}`}>
-      <Link className="textLink" href="/projects">
+      <Link className="button secondary compact" href="/projects">
         ← 프로젝트 목록
       </Link>
       <div className={s.case}>
@@ -159,7 +159,12 @@ export default async function Page({ params }: Props) {
         <section className={s.pdf}>
           <div className={s.sectionHead}>
             <h2 className={s.sectionTitle}>프로젝트 자료</h2>
-            <a className="textLink" target="_blank" rel="noreferrer" href={project.pdf}>
+            <a
+              className="button secondary compact"
+              target="_blank"
+              rel="noreferrer"
+              href={project.pdf}
+            >
               PDF 새 창에서 보기 ↗
             </a>
           </div>
@@ -169,10 +174,10 @@ export default async function Page({ params }: Props) {
         </section>
       )}
       <nav className={s.next} aria-label="프로젝트 이동">
-        <Link href="/projects" className="textLink">
+        <Link href="/projects" className="button secondary compact">
           ← 전체 프로젝트
         </Link>
-        <Link href={'/projects/' + next.id} className="textLink">
+        <Link href={'/projects/' + next.id} className="button compact">
           다음 작업 · {next.title} →
         </Link>
       </nav>

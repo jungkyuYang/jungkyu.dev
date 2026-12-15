@@ -13,7 +13,7 @@ export default async function Blog() {
       <p className="eyebrow">Blog</p>
       <div className={s.heading}>
         <h1>블로그</h1>
-        <Link href="/blog/write" className="button">
+        <Link href="/blog/write" className="button secondary compact">
           <svg
             viewBox="0 0 24 24"
             width="18"
