@@ -46,3 +46,19 @@
     gap: 9px;
   }
 }
+
+.title strong {
+  position: relative;
+  isolation: isolate;
+  white-space: nowrap;
+}
+.title strong::before {
+  content: '';
+  position: absolute;
+  inset: auto -2% 4%;
+  height: 0.18em;
+  z-index: -1;
+  background: var(--sun);
+  border-radius: 55% 42% 54% 35%;
+  transform: rotate(-2deg);
+}

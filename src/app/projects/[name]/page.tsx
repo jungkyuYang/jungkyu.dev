@@ -1,6 +1,5 @@
 import { Suspense } from 'react';
 
-import Image from 'next/image';
 import Link from 'next/link';
 
 import data from '@/shared/constants/data.json';
@@ -8,6 +7,7 @@ import { selectedWork } from '@/shared/constants/work';
 import * as PdfPreviewLayout from '@/widgets/pdf-preview/ui/PdfPreviewLayouts';
 import { PdfPreviewWidget } from '@/widgets/pdf-preview/ui/PdfPreviewWidget';
 import s from '@/widgets/showcase/ui/portfolio-showcase.module.css';
+import { ProjectImage } from '@/widgets/showcase/ui/ProjectImage';
 
 type Props = { params: Promise<{ name: string }> };
 
@@ -76,7 +76,7 @@ export default async function Page({ params }: Props) {
             )}
           </div>
         </div>
-        <Image
+        <ProjectImage
           src={project.src}
           width={1280}
           height={repro ? 800 : 720}
@@ -111,8 +111,7 @@ export default async function Page({ params }: Props) {
             ))}
           </ol>
           <div className={s.story}>
-            <Image
-              className={s.demo}
+            <ProjectImage
               src="/images/reprosnap-demo.png"
               alt="데모 결제 오류에서 생성된 보고서와 요청 기록"
               width={1280}

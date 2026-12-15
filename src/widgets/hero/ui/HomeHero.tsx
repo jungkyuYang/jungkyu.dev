@@ -1,5 +1,7 @@
 import Link from 'next/link';
 
+import { FiArrowRight, FiMail } from 'react-icons/fi';
+
 import { HeroCharacter } from '@/features/hero-character';
 import { SiteHeader } from '@/widgets/layout/ui/SiteHeader';
 
@@ -31,10 +33,10 @@ export function HomeHero() {
         actions={
           <div className={s.actions}>
             <Link href="/projects" className="button">
-              프로젝트 보기 <span aria-hidden="true">→</span>
+              프로젝트 보기 <FiArrowRight aria-hidden size={19} />
             </Link>
             <Link href="/contact" className="button secondary">
-              연락하기
+              <FiMail aria-hidden size={17} /> 연락하기
             </Link>
           </div>
         }

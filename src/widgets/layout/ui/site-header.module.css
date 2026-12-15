@@ -49,6 +49,7 @@
   text-decoration-thickness: 2px;
 }
 .githubPill {
+  gap: 6px;
   border-left: 1px solid var(--line);
   padding-left: 32px;
 }
@@ -69,10 +70,7 @@
 .footerInner a {
   font-size: 14px;
 }
-.footerInner a:first-child {
-  margin-right: auto;
-  color: var(--ink);
-}
+
 .footerRight {
   color: var(--blue);
 }
@@ -83,9 +81,6 @@
   }
   .githubPill {
     padding-left: 16px;
-  }
-  .footerInner a:first-child {
-    width: 100%;
   }
 }
 @media (max-width: 710px) {
@@ -117,5 +112,58 @@
   .footerInner {
     gap: 0 18px;
     padding: 18px 0;
+  }
+}
+
+.footerInner {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  gap: 12px 4vw;
+}
+.footerInner nav,
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+}
+.identity {
+  display: grid;
+  justify-items: start;
+}
+.footerInner .brand {
+  font-size: 22px;
+  color: var(--ink);
+  min-height: 30px;
+}
+.footerRight {
+  gap: 6px;
+  justify-self: end;
+}
+@media (max-width: 1040px) {
+  .footerInner {
+    grid-template-columns: 1fr auto;
+    gap: 0 10px;
+  }
+  .footerRight {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .footerInner nav {
+    grid-row: 2;
+  }
+}
+@media (max-width: 710px) {
+  .footerInner nav,
+  .socials {
+    grid-column: 1/-1;
+    gap: 0 clamp(10px, 4vw, 20px);
+  }
+  .footerInner nav {
+    border-top: 1px solid var(--line);
+    margin-top: 10px;
+    padding-top: 8px;
+  }
+  .nav {
+    justify-content: space-between;
   }
 }

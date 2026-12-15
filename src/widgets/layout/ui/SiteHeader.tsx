@@ -3,6 +3,9 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
+import { FaGithub } from 'react-icons/fa6';
+import { FiArrowUp, FiArrowUpRight } from 'react-icons/fi';
+
 import data from '@/shared/constants/data.json';
 
 import s from './site-header.module.css';
@@ -23,7 +26,7 @@ export function SiteHeader({ variant = 'surface' }: SiteHeaderProps) {
   const isHero = variant === 'hero';
 
   return (
-    <header className={`${s.header} ${isHero ? s.headerHero : s.headerSurface}`}>
+    <header id="top" className={`${s.header} ${isHero ? s.headerHero : s.headerSurface}`}>
       <div className={s.inner}>
         <Link className={s.brand} href="/" aria-label="jungkyu.dev 홈">
           <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
@@ -56,7 +59,7 @@ export function SiteHeader({ variant = 'surface' }: SiteHeaderProps) {
         </nav>
 
         <a className={s.githubPill} href={data.socials.github} target="_blank" rel="noreferrer">
-          GitHub ↗
+          <FaGithub aria-hidden size={19} /> GitHub <FiArrowUpRight aria-hidden />
         </a>
       </div>
     </header>
@@ -67,20 +70,31 @@ export function SiteFooter() {
   return (
     <footer className={s.footer}>
       <div className={s.footerInner}>
-        <a href={`mailto:${data.email}`}>{data.email} ↗</a>
-        <a href={data.socials.github} target="_blank" rel="noreferrer">
-          GitHub ↗
+        <div className={s.identity}>
+          <Link className={s.brand} href="/">
+            jungkyu.dev
+          </Link>
+          <a href={'mailto:' + data.email}>{data.email}</a>
+        </div>
+        <nav aria-label="사이트 하단">
+          {NAV_ITEMS.slice(1).map((item) => (
+            <Link key={item.href} href={item.href}>
+              {item.label}
+            </Link>
+          ))}
+          <Link href="/search">GitHub 조회</Link>
+        </nav>
+        <div className={s.socials}>
+          <a href={data.socials.github} target="_blank" rel="noreferrer">
+            GitHub ↗
+          </a>
+          <a href={data.socials.linkedin} target="_blank" rel="noreferrer">
+            LinkedIn ↗
+          </a>
+        </div>
+        <a className={s.footerRight} href="#top">
+          맨 위로 <FiArrowUp aria-hidden />
         </a>
-        <a href={data.socials.linkedin} target="_blank" rel="noreferrer">
-          LinkedIn ↗
-        </a>
-        <Link href="/projects">프로젝트</Link>
-        <Link href="/blog">블로그</Link>
-        <Link href="/contact">연락처</Link>
-        <Link href="/search">GitHub 조회</Link>
-        <Link className={s.footerRight} href="/">
-          홈으로
-        </Link>
       </div>
     </footer>
   );

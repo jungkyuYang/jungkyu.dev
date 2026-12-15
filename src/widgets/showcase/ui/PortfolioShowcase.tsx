@@ -1,6 +1,11 @@
+import { Suspense } from 'react';
+
 import Image from 'next/image';
 import Link from 'next/link';
 
+import { FiArrowUpRight, FiMail } from 'react-icons/fi';
+
+import { loadPosts } from '@/shared/api/blogPosts';
 import data from '@/shared/constants/data.json';
 import { selectedWork } from '@/shared/constants/work';
 
@@ -133,12 +138,18 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
         ))}
       </div>
       {preview ? (
-        <div className={s.invite}>
-          <h2 className={s.sectionTitle}>함께 이야기해요.</h2>
-          <Link className="button" href="/contact">
-            연락하기 →
-          </Link>
-        </div>
+        <>
+          {' '}
+          <Suspense fallback={null}>
+            <LatestWriting />
+          </Suspense>{' '}
+          <div className={s.invite}>
+            <h2 className={s.sectionTitle}>함께 이야기해요.</h2>
+            <Link className="button" href="/contact">
+              <FiMail aria-hidden size={18} /> 연락하기
+            </Link>
+          </div>
+        </>
       ) : (
         <>
           <section className={s.block} id="archive">
@@ -189,5 +200,32 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
         </>
       )}
     </Container>
+  );
+}
+
+async function LatestWriting() {
+  const { posts } = await loadPosts('velog');
+  if (!posts.length) return null;
+  return (
+    <section className={s.writing} aria-label="최근 기술 글">
+      <div>
+        <p className="eyebrow">Velog</p>
+        <h2 className={s.sectionTitle}>최근 기술 글</h2>
+        <Link href="/blog" className="textLink">
+          블로그 전체 보기 →
+        </Link>
+      </div>
+      <ul>
+        {posts.slice(0, 3).map((post) => (
+          <li key={post.href}>
+            <a href={post.href} target="_blank" rel="noreferrer">
+              <time dateTime={post.date}>{post.date.replaceAll('-', '.')}</time>
+              <span>{post.title}</span>
+              <FiArrowUpRight aria-hidden size={22} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

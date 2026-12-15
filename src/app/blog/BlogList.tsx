@@ -1,5 +1,7 @@
 'use client';
-import { useState } from 'react';
+import { Suspense } from 'react';
+
+import { useSearchParams } from 'next/navigation';
 
 import type { Feed } from '@/shared/api/blogPosts';
 import data from '@/shared/constants/data.json';
@@ -7,7 +9,29 @@ import data from '@/shared/constants/data.json';
 import s from './blog.module.css';
 
 export function BlogList({ velog, naver }: { velog: Feed; naver: Feed }) {
-  const [source, setSource] = useState<'velog' | 'naver'>('velog');
+  const feeds = { velog, naver };
+  return (
+    <Suspense fallback={<Posts {...feeds} source="velog" />}>
+      <SelectedPosts {...feeds} />
+    </Suspense>
+  );
+}
+
+type Feeds = { velog: Feed; naver: Feed };
+function SelectedPosts(feeds: Feeds) {
+  const params = useSearchParams();
+  return <Posts {...feeds} source={params?.get('source') === 'naver' ? 'naver' : 'velog'} />;
+}
+
+function Posts({ velog, naver, source }: Feeds & { source: keyof Feeds }) {
+  function setSource(next: keyof Feeds) {
+    if (next === source) return;
+    const url = new URL(window.location.href);
+    if (next === 'naver') url.searchParams.set('source', next);
+    else url.searchParams.delete('source');
+    window.history.pushState(null, '', url);
+  }
+
   const tech = source === 'velog';
   const { posts, unavailable } = tech ? velog : naver;
   const [first, ...rest] = posts;
