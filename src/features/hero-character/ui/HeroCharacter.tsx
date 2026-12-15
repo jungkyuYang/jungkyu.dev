@@ -1,11 +1,12 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import styles from './hero-character.module.css';
 import { GAZE_ASSETS, getAtlasCellOffset } from '../config/gazeGrid';
 import { useGazeTracker } from '../lib/useGazeTracker';
+import type { GazeCellIndex } from '../model/gazeTypes';
 
 export interface HeroCharacterProps {
   posterSrc?: string;
@@ -27,6 +28,10 @@ export function HeroCharacter({
   actions,
 }: HeroCharacterProps) {
   const [posterFailed, setPosterFailed] = useState(false);
+  const [fadingCell, setFadingCell] = useState<GazeCellIndex | null>(null);
+  const [fadeKey, setFadeKey] = useState(0);
+  const prevCellRef = useRef<GazeCellIndex>(4);
+
   const {
     stageRef,
     figureRef,
@@ -40,7 +45,21 @@ export function HeroCharacter({
     triggerBlink,
   } = useGazeTracker(atlasSrc);
 
+  useEffect(() => {
+    const prev = prevCellRef.current;
+    if (prev !== cell && isInteractive && !reducedMotion) {
+      prevCellRef.current = cell;
+      setFadingCell(prev);
+      setFadeKey((k) => k + 1);
+      const timer = window.setTimeout(() => setFadingCell(null), 70);
+      return () => window.clearTimeout(timer);
+    }
+    prevCellRef.current = cell;
+    return undefined;
+  }, [cell, isInteractive, reducedMotion]);
+
   const offset = getAtlasCellOffset(cell);
+  const fadingOffset = fadingCell !== null ? getAtlasCellOffset(fadingCell) : null;
   const showAtlas = isInteractive && atlasReady && !posterFailed;
 
   const handlePointerDown = () => {
@@ -76,13 +95,24 @@ export function HeroCharacter({
                 className={showAtlas ? `${styles.poster} ${styles.posterHidden}` : styles.poster}
                 src={posterSrc}
                 alt=""
-                width={640}
-                height={640}
+                width={768}
+                height={768}
                 fetchPriority="high"
                 decoding="async"
                 draggable={false}
                 onError={() => setPosterFailed(true)}
               />
+              {showAtlas && fadingOffset && (
+                <div
+                  key={fadeKey}
+                  className={styles.atlasPrev}
+                  aria-hidden="true"
+                  style={{
+                    backgroundImage: `url(${atlasSrc})`,
+                    backgroundPosition: `${fadingOffset.backgroundPositionX} ${fadingOffset.backgroundPositionY}`,
+                  }}
+                />
+              )}
               {showAtlas && (
                 <div
                   className={`${styles.atlas} ${styles.atlasVisible}`}
@@ -116,7 +146,7 @@ export function HeroCharacter({
                   }
                   aria-hidden="true"
                 />
-                {userPaused ? '캐릭터 움직임 켜기' : '캐릭터 움직임 끄기'}
+                {userPaused ? '움직임 켜기' : '움직임 끄기'}
               </button>
             </div>
           )}

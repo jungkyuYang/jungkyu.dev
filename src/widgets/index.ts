@@ -7,6 +7,7 @@ export * from './pdf-preview';
 export * from './personal-projects';
 export * from './profile';
 export * from './profile-activity';
+export * from './showcase';
 export * from './social-card-grid';
 export * from './team-projects';
 export * from './ThreeDLogo';
