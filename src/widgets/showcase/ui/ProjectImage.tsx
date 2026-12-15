@@ -17,6 +17,7 @@ type Props = {
 };
 
 export function ProjectImage(props: Props) {
+  const trigger = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const [zoom, setZoom] = useState(false);
@@ -26,6 +27,7 @@ export function ProjectImage(props: Props) {
       <button
         type="button"
         aria-label={alt + ' 크게 보기'}
+        ref={trigger}
         aria-haspopup="dialog"
         className={s.enlarge}
         onClick={() => {
@@ -45,6 +47,7 @@ export function ProjectImage(props: Props) {
         onClose={() => {
           setOpen(false);
           setZoom(false);
+          trigger.current?.focus({ preventScroll: true });
         }}
         onClick={(e) => {
           if (e.target === e.currentTarget) e.currentTarget.close();

@@ -5,13 +5,15 @@ import { useEffect, useRef, useState } from 'react';
 import { follow, resolveGaze } from './gazeMotion';
 import type { CharacterReaction, GazePoint } from '../model/gazeTypes';
 
+const pauseKey = 'jungkyu.character.paused';
 export function useGazeTracker(ready: boolean) {
   const stageRef = useRef<HTMLElement | null>(null);
   const figureRef = useRef<HTMLButtonElement | null>(null);
   const [userPaused, setPaused] = useState(false);
   const [reducedMotion, setReduced] = useState(false);
   const [reaction, setReaction] = useState<CharacterReaction>('neutral');
-  const isInteractive = ready && !reducedMotion && !userPaused;
+  const [initialized, setInitialized] = useState(false);
+  const isInteractive = initialized && ready && !reducedMotion && !userPaused;
   const motionStatus = reducedMotion
     ? 'reduced-motion'
     : userPaused
@@ -21,6 +23,12 @@ export function useGazeTracker(ready: boolean) {
         : 'static-poster';
 
   useEffect(() => {
+    try {
+      setPaused(sessionStorage.getItem(pauseKey) === '1');
+    } catch {
+      /* Storage may be blocked. */
+    }
+    setInitialized(true);
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
     const sync = () => setReduced(media.matches);
     sync();
@@ -32,6 +40,8 @@ export function useGazeTracker(ready: boolean) {
     const stage = stageRef.current;
     const figure = figureRef.current;
     if (!stage || !figure || !isInteractive) return;
+    const header = document.querySelector<HTMLElement>('[data-character-controls]');
+    const areas = header ? [stage, header] : [stage];
     const eyes = figure.querySelectorAll('[data-iris]');
     const rest = { x: 0, y: 0 };
     let pointer: GazePoint | null = null;
@@ -104,7 +114,7 @@ export function useGazeTracker(ready: boolean) {
     const move = (event: PointerEvent) => {
       if (!running() || event.pointerType === 'touch') return;
       const control = event.target instanceof Element ? event.target.closest('a,button') : null;
-      hover(stage.contains(control) ? control : null);
+      hover(areas.some((area) => area.contains(control)) ? control : null);
       aim({ x: event.clientX, y: event.clientY });
     };
     const focus = (event: FocusEvent) => {
@@ -166,9 +176,11 @@ export function useGazeTracker(ready: boolean) {
     window.addEventListener('resize', refresh);
     document.documentElement.addEventListener('mouseleave', leave);
     document.addEventListener('visibilitychange', sync);
-    stage.addEventListener('focusin', focus);
-    stage.addEventListener('focusout', leave);
-    stage.addEventListener('click', press);
+    for (const area of areas) {
+      area.addEventListener('focusin', focus);
+      area.addEventListener('focusout', leave);
+      area.addEventListener('click', press);
+    }
     return () => {
       observer.disconnect();
       reset();
@@ -178,9 +190,11 @@ export function useGazeTracker(ready: boolean) {
       window.removeEventListener('resize', refresh);
       document.documentElement.removeEventListener('mouseleave', leave);
       document.removeEventListener('visibilitychange', sync);
-      stage.removeEventListener('focusin', focus);
-      stage.removeEventListener('focusout', leave);
-      stage.removeEventListener('click', press);
+      for (const area of areas) {
+        area.removeEventListener('focusin', focus);
+        area.removeEventListener('focusout', leave);
+        area.removeEventListener('click', press);
+      }
     };
   }, [isInteractive]);
   return {
@@ -191,6 +205,13 @@ export function useGazeTracker(ready: boolean) {
     reducedMotion,
     isInteractive,
     reaction,
-    toggleUserPaused: () => setPaused((value) => !value),
+    toggleUserPaused: () => {
+      setPaused(!userPaused);
+      try {
+        sessionStorage.setItem(pauseKey, userPaused ? '0' : '1');
+      } catch {
+        /* Keep the in-memory setting. */
+      }
+    },
   };
 }

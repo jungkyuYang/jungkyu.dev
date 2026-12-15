@@ -16,7 +16,8 @@
   align-items: center;
 }
 .inner {
-  height: 84px;
+  min-height: 84px;
+  flex-wrap: wrap;
   gap: clamp(20px, 3vw, 42px);
 }
 .brand {
@@ -29,7 +30,8 @@
   letter-spacing: -0.025em;
 }
 .nav {
-  gap: clamp(19px, 2.4vw, 34px);
+  flex-wrap: wrap;
+  gap: 0 clamp(19px, 2.4vw, 34px);
 }
 .navLink,
 .githubPill,
@@ -86,7 +88,7 @@
 }
 @media (max-width: 710px) {
   .inner {
-    height: auto;
+    min-height: 0;
     flex-wrap: wrap;
     gap: 0;
     padding: 10px 0 2px;
@@ -100,7 +102,7 @@
   .nav {
     order: 3;
     width: 100%;
-    gap: clamp(18px, 6vw, 28px);
+    gap: 0 clamp(18px, 6vw, 28px);
   }
   .navLink,
   .githubPill {
@@ -166,5 +168,16 @@
   }
   .nav {
     justify-content: space-between;
+  }
+}
+
+.navLink,
+.githubPill {
+  white-space: nowrap;
+}
+@media (max-width: 710px) {
+  .navLink {
+    justify-content: center;
+    min-width: 32px;
   }
 }

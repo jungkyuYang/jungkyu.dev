@@ -66,11 +66,7 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
       )}
       {flagship && (
         <article className={s.feature} id="selected">
-          <Link
-            className={s.visual}
-            href={'/projects/' + flagship.id}
-            aria-label="ReproSnap 상세 보기"
-          >
+          <div className={s.visual}>
             <Image
               src={flagship.src}
               fill
@@ -78,12 +74,10 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
               alt={flagship.alt || flagship.title}
               priority={!preview}
             />
-          </Link>
+          </div>
           <div className={s.featureText}>
             <p className={s.kicker}>{flagship.category}</p>
-            <ProjectHeading className={s.featureTitle}>
-              <Link href={'/projects/' + flagship.id}>{flagship.title}</Link>
-            </ProjectHeading>
+            <ProjectHeading className={s.featureTitle}>{flagship.title}</ProjectHeading>
             <p className={s.body}>{flagship.summary}</p>
             {!preview && (
               <ul className={s.tags}>
@@ -107,13 +101,13 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
       <div className={s.grid}>
         {featured.map((p) => (
           <article key={p.id} className={s.project}>
-            <Link href={`/projects/${p.id}`}>
+            <div>
               <div className={s.thumb}>
                 <Image src={p.src} fill sizes="(max-width:760px) 90vw, 530px" alt="" />
               </div>
               <p className={s.meta}>{p.category}</p>
               <ProjectHeading>{p.title}</ProjectHeading>
-            </Link>
+            </div>
             <p className={s.body}>{p.summary}</p>
             {!preview && (
               <>
@@ -247,7 +241,7 @@ async function LatestWriting() {
 function DetailsLink({ project }: { project: { id: string; title: string } }) {
   return (
     <Link
-      className="button compact"
+      className={'button compact ' + s.detailsLink}
       href={'/projects/' + project.id}
       aria-label={project.title + ' 상세 보기'}
     >

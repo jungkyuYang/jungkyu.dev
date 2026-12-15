@@ -27,7 +27,8 @@ export default async function Page({
   }
   return (
     <>
-      <main>
+      <SiteHeader variant="hero" />
+      <main id="main-content">
         <HomeHero />
         <PortfolioShowcase preview />
       </main>

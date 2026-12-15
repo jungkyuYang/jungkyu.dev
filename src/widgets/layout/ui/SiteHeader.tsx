@@ -26,8 +26,16 @@ export function SiteHeader({ variant = 'surface' }: SiteHeaderProps) {
   const isHero = variant === 'hero';
 
   return (
-    <header id="top" className={`${s.header} ${isHero ? s.headerHero : s.headerSurface}`}>
-      {!isHero && (
+    <header
+      data-character-controls={isHero || undefined}
+      id="top"
+      className={`${s.header} ${isHero ? s.headerHero : s.headerSurface}`}
+    >
+      {isHero ? (
+        <a className="skipToContent" href="#work">
+          대표 작업으로 바로가기
+        </a>
+      ) : (
         <a href="#main-content" className="skipToContent">
           본문 바로가기
         </a>

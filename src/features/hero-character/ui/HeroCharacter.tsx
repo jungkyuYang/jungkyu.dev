@@ -13,7 +13,7 @@ export interface HeroCharacterProps {
   atlasSrc?: string;
   alt?: string;
   className?: string;
-  topBar?: ReactNode;
+
   headline?: ReactNode;
   actions?: ReactNode;
 }
@@ -23,7 +23,7 @@ export function HeroCharacter({
   atlasSrc = GAZE_ASSETS.atlasSrc,
   alt = GAZE_ASSETS.alt,
   className,
-  topBar,
+
   headline,
   actions,
 }: HeroCharacterProps) {
@@ -52,10 +52,8 @@ export function HeroCharacter({
       ref={stageRef}
       className={className ? `${styles.stage} ${className}` : styles.stage}
       data-motion-status={motionStatus}
-      aria-label="포트폴리오 메인 히어로"
+      aria-label="개발자 소개"
     >
-      {topBar}
-
       <div className={styles.content}>
         <div className={styles.copy}>
           {headline}
@@ -118,12 +116,7 @@ export function HeroCharacter({
           </div>
 
           {!reducedMotion && !posterFailed && (
-            <button
-              type="button"
-              className={styles.motionToggle}
-              aria-pressed={userPaused}
-              onClick={toggleUserPaused}
-            >
+            <button type="button" className={styles.motionToggle} onClick={toggleUserPaused}>
               <svg
                 width="15"
                 height="15"
