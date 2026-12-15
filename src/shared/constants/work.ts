@@ -1,5 +1,12 @@
 import data from './data.json';
+import studio from './studio.json';
 
+export const studioWork = studio;
+export const groups = [...new Set(studio.map((p) => p.group))].map((group) => {
+  const items = studio.filter((p) => p.group === group);
+  return { group, items, anchor: 'group-' + items[0].id };
+});
+export const archive = data.projects.filter((p) => !p.src);
 const extension = data.personal.find((project) => project.id === 'reprosnap');
 export const selectedWork = [
   ...(extension
@@ -39,3 +46,28 @@ export const selectedWork = [
       : [],
   ),
 ];
+
+export const allWork = [...selectedWork, ...studioWork, ...archive];
+
+const ids = new Set(allWork.map((item) => item.id));
+if (
+  ids.size !== allWork.length ||
+  [...data.personal, ...data.projects].some((item) => !ids.has(item.id)) ||
+  studioWork.some(
+    (item) =>
+      !/^[a-z0-9-]+$/.test(item.id) ||
+      item.steps.length !== 3 ||
+      [
+        item.title,
+        item.group,
+        item.summary,
+        item.problem,
+        item.solution,
+        item.status,
+        ...item.steps,
+      ].some((value) => !value?.trim()) ||
+      (item.url && new URL(item.url).protocol !== 'https:'),
+  )
+) {
+  throw new Error('프로젝트 ID 중복, 누락 또는 잘못된 소개 자료를 확인하세요.');
+}

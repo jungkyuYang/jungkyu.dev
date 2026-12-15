@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import data from '@/shared/constants/data.json';
-import { selectedWork } from '@/shared/constants/work';
+import { allWork, archive, selectedWork, studioWork } from '@/shared/constants/work';
 import * as PdfPreviewLayout from '@/widgets/pdf-preview/ui/PdfPreviewLayouts';
 import { PdfPreviewWidget } from '@/widgets/pdf-preview/ui/PdfPreviewWidget';
 import s from '@/widgets/showcase/ui/portfolio-showcase.module.css';
@@ -13,26 +13,70 @@ import { ProjectImage } from '@/widgets/showcase/ui/ProjectImage';
 import { pageMetadata } from '../../siteMetadata';
 
 export const dynamicParams = false;
-const archive = data.projects.filter((p) => !p.src);
+
 export function generateStaticParams() {
-  return [...selectedWork, ...archive].map(({ id }) => ({ name: id }));
+  return allWork.map(({ id }) => ({ name: id }));
 }
 type Props = { params: Promise<{ name: string }> };
 
 export async function generateMetadata({ params }: Props) {
   const { name } = await params;
-  const item = selectedWork.find((p) => p.id === name) ?? data.projects.find((p) => p.id === name);
+  const item = allWork.find((p) => p.id === name);
   if (!item) notFound();
   return pageMetadata(
     item.title,
     'summary' in item ? item.summary : item.customDescription,
     '/projects/' + item.id,
-    item.src || undefined,
+    'src' in item ? item.src || undefined : undefined,
   );
 }
 
 export default async function Page({ params }: Props) {
   const { name } = await params;
+  const index = studioWork.findIndex((p) => p.id === name);
+  const item = studioWork[index];
+  if (item) {
+    const following = studioWork[(index + 1) % studioWork.length];
+    return (
+      <main id="main-content" className={'wrap ' + s.page}>
+        <Link className="button secondary compact" href={'/projects#entry-' + name}>
+          ← 프로젝트 목록
+        </Link>
+        <article className={s.studioCase}>
+          <p className={s.kicker}>
+            {item.group} · {item.status}
+          </p>
+          <h1 className={s.title}>{item.title}</h1>
+          <p className={s.body}>{item.summary}</p>
+          {item.url && (
+            <a className="button compact" href={item.url} target="_blank" rel="noreferrer">
+              사이트 보기 ↗
+            </a>
+          )}
+          <ol aria-label="사용 흐름">
+            {item.steps.map((step, i) => (
+              <li key={step}>
+                <b>0{i + 1}</b>
+                {step}
+              </li>
+            ))}
+          </ol>
+          <h2>어떤 불편이 있었나요?</h2>
+          <p className={s.body}>{item.problem}</p>
+          <h2>어떻게 구현했나요?</h2>
+          <p className={s.body}>{item.solution}</p>
+        </article>
+        <nav className={s.next} aria-label="프로젝트 이동">
+          <Link className="button secondary compact" href="/projects">
+            ← 전체 프로젝트
+          </Link>
+          <Link className="button compact" href={'/projects/' + following.id}>
+            다음 작업 · {following.title} →
+          </Link>
+        </nav>
+      </main>
+    );
+  }
   const current = selectedWork.findIndex((p) => p.id === name);
   const project = selectedWork[current];
   const next = selectedWork[(current + 1) % selectedWork.length];

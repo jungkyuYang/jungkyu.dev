@@ -6,8 +6,7 @@ import Link from 'next/link';
 import { FiArrowRight, FiArrowUpRight, FiMail } from 'react-icons/fi';
 
 import { loadPosts } from '@/shared/api/blogPosts';
-import data from '@/shared/constants/data.json';
-import { selectedWork } from '@/shared/constants/work';
+import { allWork, archive, groups, selectedWork } from '@/shared/constants/work';
 
 import { ArchiveEntry } from './ArchiveEntry';
 import s from './portfolio-showcase.module.css';
@@ -25,7 +24,7 @@ const CORE_STACK = [
 
 export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
   const [flagship, ...featured] = selectedWork;
-  const archive = data.projects.filter((p) => !p.src);
+
   const Heading = preview ? 'h2' : 'h1';
   const ProjectHeading = preview ? 'h3' : 'h2';
   const Container = preview ? 'section' : 'main';
@@ -49,7 +48,7 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
             전체 보기 <FiArrowRight aria-hidden size={17} />
           </Link>
         ) : (
-          <span className={s.meta}>{data.personal.length + data.projects.length}개 작업</span>
+          <span className={s.meta}>{allWork.length}개 작업</span>
         )}
       </div>
 
@@ -58,6 +57,11 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
           <a href="#selected">
             대표 작업 <b>{selectedWork.length}</b>
           </a>
+          {groups.map(({ group, items, anchor }) => (
+            <a key={group} href={'#' + anchor}>
+              {group} <b>{items.length}</b>
+            </a>
+          ))}
           <a href="#archive">
             다른 작업 <b>{archive.length}</b>
           </a>
@@ -79,6 +83,7 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
             <p className={s.kicker}>{flagship.category}</p>
             <ProjectHeading className={s.featureTitle}>{flagship.title}</ProjectHeading>
             <p className={s.body}>{flagship.summary}</p>
+            {!preview && <CommitDate id={flagship.id} />}
             {!preview && (
               <ul className={s.tags}>
                 {flagship.techStack.slice(0, 3).map((t) => (
@@ -139,6 +144,32 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
           </article>
         ))}
       </div>
+      {(preview
+        ? [{ group: '자동화와 서비스', items: groups.map((g) => g.items[0]), anchor: 'studio' }]
+        : groups
+      ).map(({ group, items, anchor }) => (
+        <section key={group} className={s.block} id={anchor}>
+          <div className={s.sectionHead}>
+            <h2 className={s.sectionTitle}>{group}</h2>
+            {preview && (
+              <Link className="button secondary compact" href={'/projects#' + groups[0].anchor}>
+                전체 보기 <FiArrowRight aria-hidden size={17} />
+              </Link>
+            )}
+          </div>
+          {items.map((p) => (
+            <article className={s.studioRow} id={'entry-' + p.id} key={p.id}>
+              <div>
+                <p className={s.kicker}>{p.status}</p>
+                <h3>{p.title}</h3>
+                {!preview && <CommitDate id={p.id} />}
+              </div>
+              <p className={s.body}>{p.summary}</p>
+              <DetailsLink project={p} />
+            </article>
+          ))}
+        </section>
+      ))}
       {preview ? (
         <>
           <Suspense fallback={null}>
@@ -248,4 +279,33 @@ function DetailsLink({ project }: { project: { id: string; title: string } }) {
       상세 보기 <FiArrowRight aria-hidden size={17} />
     </Link>
   );
+}
+
+const publicRepositories = new Map([
+  ['reprosnap', 'reprosnap'],
+  ['reproweb-agent', 'reproweb-agent'],
+  ['shortus', 'shortus-product-prototype'],
+]);
+
+async function CommitDate({ id }: { id: string }) {
+  const repo = publicRepositories.get(id);
+  if (!repo) return null;
+  try {
+    const response = await fetch(
+      `https://api.github.com/repos/jungkyuYang/${repo}/commits?per_page=1`,
+      { next: { revalidate: 21600 }, signal: AbortSignal.timeout(3500) },
+    );
+    if (!response.ok) return null;
+    const value = (await response.json())?.[0]?.commit?.committer?.date;
+    if (typeof value !== 'string') return null;
+    const date = new Date(value).toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' });
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+    return (
+      <p className={s.meta}>
+        최근 커밋 <time dateTime={date}>{date.replaceAll('-', '.')}</time>
+      </p>
+    );
+  } catch {
+    return null;
+  }
 }

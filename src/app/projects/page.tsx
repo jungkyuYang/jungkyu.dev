@@ -5,7 +5,7 @@ import { pageMetadata } from '../siteMetadata';
 
 export const metadata = pageMetadata(
   '프로젝트',
-  'ReproSnap, REPLAY, KT wiz 웹사이트 리뉴얼의 구현 과정과 사용 기술, 프로젝트 자료를 살펴보세요.',
+  'ReproSnap부터 운영 자동화, 영상 제작 도구, 웹 서비스까지 각 프로젝트의 문제와 구현 과정을 살펴보세요.',
   '/projects',
 );
 export default async function ProjectsPage({

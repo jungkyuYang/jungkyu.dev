@@ -797,3 +797,67 @@
   outline: 3px solid var(--blue);
   outline-offset: 3px;
 }
+
+.sectionHead .sectionTitle {
+  margin-bottom: 0;
+}
+.studioRow {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) 2fr auto;
+  align-items: center;
+  gap: 28px;
+  position: relative;
+  isolation: isolate;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 28px;
+}
+.studioRow h3,
+.studioCase h2 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  margin-top: 6px;
+}
+.studioRow .kicker {
+  font-size: 13px;
+}
+.studioRow .body {
+  margin: 0;
+}
+.studioRow:has(a:is(:hover, :focus-visible)) h3 {
+  color: var(--blue);
+}
+.studioCase {
+  margin: 40px 0;
+  max-width: 850px;
+}
+.studioCase h2 {
+  margin-top: 30px;
+}
+.studioCase ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: #ebece8;
+  border-radius: 16px;
+  padding: 24px;
+  gap: 18px;
+  margin: 32px 0;
+  font-weight: 650;
+}
+.studioCase b {
+  color: var(--blue);
+  margin-right: 10px;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 800px) {
+  .studioRow,
+  .studioCase ol {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    justify-items: start;
+  }
+  .studioRow a {
+    justify-self: start;
+  }
+}
