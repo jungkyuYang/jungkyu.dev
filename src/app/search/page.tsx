@@ -1,8 +1,8 @@
 import React from 'react';
 
 import UserSearch from '@/shared/ui/search-input';
+import s from '@/widgets/showcase/ui/portfolio-showcase.module.css';
 
-// TODO: make it edge once Turbopack supports it.
 export const runtime = 'nodejs';
 
 export default async function SearchPage(props) {
@@ -11,24 +11,25 @@ export default async function SearchPage(props) {
   const username = customUsername || process.env.GITHUB_USERNAME;
 
   return (
-    <article className="animate-fade-in flex w-full flex-1 flex-col items-center justify-center">
-      {/* 장식용 라인 */}
-      <div className="animate-glow animate-fade-left hidden h-px w-full bg-linear-to-r from-zinc-300/0 via-zinc-300/50 to-zinc-300/0 md:block" />
+    <div className={s.wrapper}>
+      <div className={s.inner}>
+        <section className={s.pageBanner} aria-labelledby="search-page-title">
+          <span className={s.bannerTag}>GitHub Portfolio Viewer</span>
+          <h1 className={s.bannerTitle} id="search-page-title">
+            GitHub 조회
+          </h1>
+          <p className={s.bannerDesc}>
+            GitHub 사용자명을 입력하면 해당 계정의 공개 활동과 프로젝트를 포트폴리오 레이아웃으로
+            미리 볼 수 있습니다.
+          </p>
+        </section>
 
-      {/* 검색 섹션 */}
-      <section className="z-10 flex w-full justify-center py-10">
-        <UserSearch user={username} />
-      </section>
-
-      <div className="animate-glow animate-fade-right hidden h-px w-full bg-linear-to-r from-zinc-300/0 via-zinc-300/50 to-zinc-300/0 md:block" />
-
-      <p className="mt-4 text-sm text-zinc-500">Type a GitHub username to see their portfolio</p>
-
-      {/* [핵심: 시각적 보정을 위한 Spacer]
-        상단 Header의 높이만큼 아래에서 밀어줍니다. 
-        이렇게 하면 z-index 없이도 네비게이션을 덮지 않고 중앙을 맞춥니다.
-      */}
-      <div className="h-32 w-full" aria-hidden="true" />
-    </article>
+        <section className={s.infoBox}>
+          <div className="flex flex-col items-center py-6">
+            <UserSearch user={username} />
+          </div>
+        </section>
+      </div>
+    </div>
   );
 }

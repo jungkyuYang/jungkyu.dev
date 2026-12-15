@@ -1,32 +1,43 @@
-import { parseContacts } from '@/entities/user/lib/parse-contacts'; // 경로는 나중에 entities나 shared로 옮겨도 좋습니다.
-import { getUser, getSocialAccounts } from '@/shared/api/data';
 import data from '@/shared/constants/data.json';
-import { PageHeader } from '@/shared/ui/PageHeader';
-import { SocialCardGridWidget } from '@/widgets/social-card-grid/ui/SocialCardGridWidget';
+import { ContactShowcase } from '@/widgets/showcase';
+import type { ContactChannel } from '@/widgets/showcase';
 
-export default async function Page({ searchParams }) {
-  const { username } = await searchParams;
-  const targetUsername = username || process.env.GITHUB_USERNAME || data.githubUsername;
+export default async function ContactPage() {
+  const channels: ContactChannel[] = [
+    {
+      id: 'email',
+      label: 'Direct Email',
+      handle: data.email,
+      description: '가장 빠르게 답변드릴 수 있는 공식 연락 창구입니다.',
+      href: `mailto:${data.email}`,
+      actionText: '이메일 보내기 ↗',
+      copyValue: data.email,
+    },
+    {
+      id: 'github',
+      label: 'GitHub',
+      handle: `@${data.githubUsername}`,
+      description: 'ReproSnap, FSD 프론트엔드 프로젝트 및 오픈소스 PR 이력을 확인할 수 있습니다.',
+      href: data.socials.github,
+      actionText: 'GitHub 열기 ↗',
+    },
+    {
+      id: 'linkedin',
+      label: 'LinkedIn',
+      handle: 'Jungkyu Yang',
+      description: '경력 요약 및 커리어 관련 메시지를 주고받을 수 있습니다.',
+      href: data.socials.linkedin,
+      actionText: 'LinkedIn 열기 ↗',
+    },
+    {
+      id: 'blog',
+      label: 'Tech Blog',
+      handle: 'Naver Blog',
+      description: '개발 기록과 문제 해결 아카이브를 정리하고 있습니다.',
+      href: data.socials.blog,
+      actionText: '블로그 보기 ↗',
+    },
+  ];
 
-  // 1. 데이터 병렬 패칭
-  const [user, githubSocials] = await Promise.all([
-    getUser(targetUsername),
-    getSocialAccounts(targetUsername),
-  ]);
-
-  // 2. 가공 로직 실행
-  const parsedItems = parseContacts(targetUsername, user.email, githubSocials);
-
-  return (
-    <article className="animate-fade-in flex w-full flex-1 flex-col items-center">
-      <PageHeader
-        title="Contact"
-        description="이메일이나 SNS를 통해 언제든 편하게 연락해 주세요."
-      />
-
-      <section className="w-full">
-        <SocialCardGridWidget items={parsedItems} />
-      </section>
-    </article>
-  );
+  return <ContactShowcase channels={channels} />;
 }

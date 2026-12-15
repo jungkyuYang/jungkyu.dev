@@ -37,7 +37,6 @@
   position: relative;
   z-index: 4;
   width: 100%;
-  padding: 0 max(4vw, calc(50% - 620px));
 }
 
 .figureLayer {
@@ -53,7 +52,7 @@
 
 .figureBox {
   position: relative;
-  width: clamp(420px, 47vw, 620px);
+  width: clamp(440px, 49vw, 640px);
   aspect-ratio: 1 / 1;
   transform: translate3d(calc(var(--gaze-nx, 0) * 10px), calc(var(--gaze-ny, 0) * 6px), 0)
     rotateX(calc(var(--gaze-rx, 0deg) * 0.65)) rotateY(calc(var(--gaze-ry, 0deg) * 0.65));

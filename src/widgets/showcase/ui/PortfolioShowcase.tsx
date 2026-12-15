@@ -18,20 +18,32 @@ const CORE_STACK = [
 
 export function PortfolioShowcase() {
   const flagship = data.personal.find((p) => p.id === 'reprosnap') ?? data.personal[0];
-  const selectedProjects = data.projects.slice(0, 2);
+  const featuredProjects = data.projects.filter((p) => Boolean(p.src));
+  const archiveProjects = data.projects.filter((p) => !p.src);
 
   return (
     <div className={s.wrapper}>
       <div className={s.inner}>
+        <section className={s.pageBanner} aria-labelledby="projects-page-title">
+          <span className={s.bannerTag}>Selected Work · 2023 – 2026</span>
+          <h1 className={s.bannerTitle} id="projects-page-title">
+            Projects
+          </h1>
+          <p className={s.bannerDesc}>
+            실제 문제를 해결한 Chrome 웹 스토어 출시작부터 팀 협업 프로젝트, 오픈소스 기여까지
+            검증된 작업물을 정리했습니다.
+          </p>
+        </section>
+
         <main>
           <section className={s.section} id="work" aria-labelledby="work-heading">
             <div className={s.sectionHeader}>
               <h2 className={s.sectionTitle} id="work-heading">
                 대표 프로젝트
               </h2>
-              <Link className={s.sectionLink} href="/projects">
-                전체 프로젝트 보기 →
-              </Link>
+              <span className={s.sectionMeta}>
+                총 {data.personal.length + data.projects.length}개 프로젝트
+              </span>
             </div>
 
             {flagship && (
@@ -91,7 +103,7 @@ export function PortfolioShowcase() {
             )}
 
             <div className={s.projectGrid}>
-              {selectedProjects.map((project) => (
+              {featuredProjects.map((project) => (
                 <article className={s.projectCard} key={project.id}>
                   {project.src && (
                     <div className={s.thumbWrap}>
@@ -108,8 +120,15 @@ export function PortfolioShowcase() {
                     <span className={s.cardMeta}>팀 프로젝트 · {project.period}</span>
                     <h3 className={s.cardTitle}>{project.title}</h3>
                     <p className={s.cardDesc}>{project.fullDescription || project.description}</p>
+                    <div className={s.tagRow}>
+                      {project.techStack.slice(0, 5).map((tech) => (
+                        <span className={s.tag} key={tech}>
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
                     <div className={s.cardLinks}>
-                      <Link href={`/projects/${project.id}`}>상세 보기 →</Link>
+                      <Link href={`/projects/${project.id}`}>PDF 상세 보기 →</Link>
                       {project.deployUrl && (
                         <a href={project.deployUrl} target="_blank" rel="noreferrer">
                           Live ↗
@@ -126,6 +145,37 @@ export function PortfolioShowcase() {
               ))}
             </div>
           </section>
+
+          {archiveProjects.length > 0 && (
+            <section className={s.archiveSection} aria-labelledby="archive-heading">
+              <div className={s.sectionHeader}>
+                <h2 className={s.sectionTitle} id="archive-heading">
+                  추가 구현 아카이브
+                </h2>
+                <span className={s.sectionMeta}>프론트엔드 패턴·아키텍처 실습</span>
+              </div>
+              <div className={s.archiveGrid}>
+                {archiveProjects.map((project) => (
+                  <article className={s.archiveCard} key={project.id}>
+                    <span className={s.cardMeta}>
+                      {project.customCreatedAt
+                        ? `${project.customCreatedAt}${project.customUpdatedAt ? ` – ${project.customUpdatedAt}` : ''}`
+                        : 'Frontend Archive'}
+                    </span>
+                    <h3 className={s.archiveTitle}>{project.title}</h3>
+                    <p className={s.archiveDesc}>{project.customDescription}</p>
+                    <div className={s.tagRow}>
+                      {project.techStack.map((tech) => (
+                        <span className={s.tag} key={tech}>
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
 
           <section className={s.infoGrid} aria-label="핵심 기술 및 오픈소스">
             <div className={s.infoBox}>
@@ -156,22 +206,6 @@ export function PortfolioShowcase() {
             </div>
           </section>
         </main>
-
-        <footer className={s.footer} id="contact">
-          <a href={`mailto:${data.email}`}>{data.email} ↗</a>
-          <a href={data.socials.github} target="_blank" rel="noreferrer">
-            GitHub ↗
-          </a>
-          <a href={data.socials.linkedin} target="_blank" rel="noreferrer">
-            LinkedIn ↗
-          </a>
-          <Link href="/projects">Projects</Link>
-          <Link href="/contact">Contact</Link>
-          <Link href="/search">GitHub 조회</Link>
-          <a className={s.footerTop} href="#top">
-            맨 위로 ↑
-          </a>
-        </footer>
       </div>
     </div>
   );

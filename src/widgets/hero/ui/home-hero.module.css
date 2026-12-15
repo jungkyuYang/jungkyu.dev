@@ -1,5 +1,6 @@
 .shell {
   width: 100%;
+  min-height: 100svh;
   font-family: var(--font-inter), 'Malgun Gothic', sans-serif;
   letter-spacing: -0.035em;
   word-break: keep-all;
@@ -25,217 +26,106 @@
   outline-offset: 2px;
 }
 
-.heroHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  height: 82px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+.heroStage {
+  min-height: 100svh !important;
+  height: 100svh;
 }
 
-.heroBrand {
+/* Floating 3D Clay Typography — sculpted to match the 3D character's studio lighting & depth */
+.clayTextGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  transform: translate3d(calc(var(--gaze-nx, 0) * -6px), calc(var(--gaze-ny, 0) * -4px), 0);
+  will-change: transform;
+}
+
+.clayTag {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  color: #ffffff;
-  font:
-    700 17px/1 var(--font-calsans),
-    sans-serif;
-  letter-spacing: 0.03em;
-}
-
-.heroBrandMark {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 11px;
-  background: linear-gradient(180deg, #6182ff 0%, #3959e3 100%);
-  box-shadow:
-    inset 0 2px 2px rgba(210, 224, 255, 0.55),
-    inset 0 -3px 4px rgba(15, 27, 86, 0.45),
-    0 4px 10px rgba(10, 18, 56, 0.32);
-}
-
-.heroCenterGroup {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-}
-
-.heroMeta {
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  font-variant-numeric: tabular-nums;
-}
-
-.heroNav {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  font-size: 14px;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.92);
-}
-
-.heroNav a:hover {
-  color: #ffffff;
-  text-decoration: underline;
-  text-underline-offset: 5px;
-}
-
-/* 3D Sculpted Clay Pill — matches character studio lighting */
-.clayPillPrimary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 13px 24px;
+  gap: 7px;
+  padding: 8px 16px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #ffffff 0%, #f1f5ff 58%, #dce6ff 100%);
-  color: #162350;
-  font-size: 14.5px;
-  font-weight: 750;
-  letter-spacing: -0.02em;
-  box-shadow:
-    inset 0 2.5px 3px rgba(255, 255, 255, 0.98),
-    inset 0 -4px 6px rgba(48, 79, 237, 0.22),
-    0 5px 0 #b7c8f4,
-    0 15px 26px -6px rgba(10, 18, 56, 0.48);
-  transition:
-    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 150ms ease;
-}
-
-.clayPillPrimary:hover {
-  transform: translateY(-2px);
-  box-shadow:
-    inset 0 2.5px 3px rgba(255, 255, 255, 1),
-    inset 0 -4px 6px rgba(48, 79, 237, 0.2),
-    0 7px 0 #b7c8f4,
-    0 20px 30px -6px rgba(10, 18, 56, 0.52);
-  filter: brightness(1.02);
-}
-
-.clayPillPrimary:active {
-  transform: translateY(3px);
-  box-shadow:
-    inset 0 2px 3px rgba(255, 255, 255, 0.9),
-    inset 0 -2px 4px rgba(48, 79, 237, 0.25),
-    0 2px 0 #b7c8f4,
-    0 6px 14px -4px rgba(10, 18, 56, 0.4);
-}
-
-.clayPillSmall {
-  padding: 9px 17px;
-  font-size: 13px;
-  box-shadow:
-    inset 0 2px 2.5px rgba(255, 255, 255, 0.98),
-    inset 0 -3px 5px rgba(48, 79, 237, 0.22),
-    0 4px 0 #b7c8f4,
-    0 10px 20px -4px rgba(10, 18, 56, 0.42);
-}
-
-.clayPillSmall:hover {
-  box-shadow:
-    inset 0 2px 2.5px rgba(255, 255, 255, 1),
-    inset 0 -3px 5px rgba(48, 79, 237, 0.2),
-    0 6px 0 #b7c8f4,
-    0 14px 24px -4px rgba(10, 18, 56, 0.46);
-}
-
-.clayPillSmall:active {
-  transform: translateY(2px);
-  box-shadow:
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.9),
-    inset 0 -2px 3px rgba(48, 79, 237, 0.24),
-    0 2px 0 #b7c8f4,
-    0 5px 10px -3px rgba(10, 18, 56, 0.36);
-}
-
-.clayPillCobalt {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 13px 20px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #5e7fff 0%, #3d5de8 58%, #2b47c7 100%);
+  background: linear-gradient(180deg, #7492ff 0%, #4b6bf2 60%, #3755d6 100%);
   color: #ffffff;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  box-shadow:
-    inset 0 2.5px 3px rgba(196, 214, 255, 0.55),
-    inset 0 -4px 6px rgba(14, 24, 78, 0.44),
-    0 5px 0 #1b2f8e,
-    0 15px 24px -6px rgba(10, 18, 56, 0.48);
-  transition:
-    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 150ms ease;
-}
-
-.clayPillCobalt:hover {
-  transform: translateY(-2px);
-  box-shadow:
-    inset 0 2.5px 3px rgba(210, 224, 255, 0.65),
-    inset 0 -4px 6px rgba(14, 24, 78, 0.4),
-    0 7px 0 #1b2f8e,
-    0 20px 28px -6px rgba(10, 18, 56, 0.52);
-  filter: brightness(1.05);
-}
-
-.clayPillCobalt:active {
-  transform: translateY(3px);
-  box-shadow:
-    inset 0 2px 2px rgba(196, 214, 255, 0.45),
-    inset 0 -2px 4px rgba(14, 24, 78, 0.45),
-    0 2px 0 #1b2f8e,
-    0 6px 12px -4px rgba(10, 18, 56, 0.4);
-}
-
-.heroHeader :focus-visible,
-.heroHeadline :focus-visible,
-.heroActionBlock :focus-visible {
-  outline: 3px solid #ffb347;
-  outline-offset: 4px;
-}
-
-.heroEyebrow {
-  display: inline-block;
-  margin-bottom: 12px;
-  color: rgba(218, 229, 255, 0.88);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.heroTitle {
-  color: #ffffff;
-  font-size: clamp(36px, 4.4vw, 62px);
+  font-size: 11.5px;
   font-weight: 800;
-  letter-spacing: -0.055em;
-  line-height: 1.1;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  box-shadow:
+    inset 0 2px 2.5px rgba(220, 232, 255, 0.65),
+    inset 0 -3px 5px rgba(15, 27, 86, 0.42),
+    0 4px 0 #1e3294,
+    0 12px 22px -6px rgba(10, 18, 56, 0.48);
+}
+
+.clayTagDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffffff 0%, #c8dcff 100%);
+  box-shadow: 0 1px 3px rgba(10, 18, 56, 0.4);
+}
+
+.clayHeadline {
+  margin: 0;
+  font-size: clamp(36px, 4.4vw, 62px);
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 1.14;
+  color: #ffffff;
   text-wrap: balance;
-  text-shadow: 0 8px 28px rgba(10, 18, 56, 0.34);
+  /* Multi-layer sculpted 3D vinyl/clay extrusion + grounded ambient shadow */
+  text-shadow:
+    0 1px 0 #f2f6ff,
+    0 2px 0 #e2ebff,
+    0 3px 0 #cddbfa,
+    0 4px 0 #b8caf5,
+    0 5px 0 #9eb6ee,
+    0 6px 0 #829fe4,
+    0 7px 1px rgba(24, 41, 118, 0.42),
+    0 14px 24px rgba(10, 18, 56, 0.45),
+    0 26px 42px rgba(10, 18, 56, 0.34);
+  -webkit-text-stroke: 0.6px rgba(255, 255, 255, 0.5);
+}
+
+.clayHeadlineAccent {
+  display: inline-block;
+  color: #fffdf7;
+  text-shadow:
+    0 1px 0 #fff7e2,
+    0 2px 0 #f4e6c8,
+    0 3px 0 #decda9,
+    0 4px 0 #c6b289,
+    0 5px 0 #a9956c,
+    0 6px 0 #8b7852,
+    0 7px 1px rgba(24, 41, 118, 0.42),
+    0 14px 24px rgba(10, 18, 56, 0.45),
+    0 26px 42px rgba(10, 18, 56, 0.34);
 }
 
 .heroActionBlock {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
+  transform: translate3d(calc(var(--gaze-nx, 0) * -4px), calc(var(--gaze-ny, 0) * -3px), 0);
+  will-change: transform;
 }
 
-.heroLead {
-  color: rgba(255, 255, 255, 0.9);
-  font-size: clamp(14.5px, 1.15vw, 16px);
-  line-height: 1.65;
+.claySpeechCard {
+  padding: 15px 18px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(106, 134, 255, 0.34) 0%, rgba(36, 56, 152, 0.48) 100%);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(214, 226, 255, 0.24);
+  color: rgba(255, 255, 255, 0.94);
+  font-size: clamp(14px, 1.1vw, 15.5px);
+  line-height: 1.62;
+  box-shadow:
+    inset 0 2px 2px rgba(226, 236, 255, 0.28),
+    inset 0 -3px 6px rgba(10, 18, 56, 0.32),
+    0 14px 26px -10px rgba(10, 18, 56, 0.44);
 }
 
 .heroCtaRow {
@@ -245,7 +135,102 @@
   gap: 12px;
 }
 
+/* Sculpted 3D Clay Action Pills */
+.clayPillPrimary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5ff 56%, #d9e4ff 100%);
+  color: #162350;
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  box-shadow:
+    inset 0 2.5px 3px rgba(255, 255, 255, 1),
+    inset 0 -4px 6px rgba(48, 79, 237, 0.24),
+    0 6px 0 #b2c5f4,
+    0 18px 28px -6px rgba(10, 18, 56, 0.5);
+  transition:
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 150ms ease;
+}
+
+.clayPillPrimary:hover {
+  transform: translateY(-2.5px);
+  box-shadow:
+    inset 0 2.5px 3px rgba(255, 255, 255, 1),
+    inset 0 -4px 6px rgba(48, 79, 237, 0.2),
+    0 8px 0 #b2c5f4,
+    0 22px 32px -6px rgba(10, 18, 56, 0.54);
+  filter: brightness(1.02);
+}
+
+.clayPillPrimary:active {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.9),
+    inset 0 -2px 4px rgba(48, 79, 237, 0.25),
+    0 2px 0 #b2c5f4,
+    0 7px 14px -4px rgba(10, 18, 56, 0.42);
+}
+
+.clayPillCobalt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px 22px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #6586ff 0%, #4061ec 56%, #2c48c9 100%);
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 750;
+  letter-spacing: -0.015em;
+  box-shadow:
+    inset 0 2.5px 3px rgba(204, 220, 255, 0.6),
+    inset 0 -4px 6px rgba(14, 24, 78, 0.45),
+    0 6px 0 #1a2d8a,
+    0 18px 26px -6px rgba(10, 18, 56, 0.48);
+  transition:
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 150ms ease;
+}
+
+.clayPillCobalt:hover {
+  transform: translateY(-2.5px);
+  box-shadow:
+    inset 0 2.5px 3px rgba(218, 230, 255, 0.7),
+    inset 0 -4px 6px rgba(14, 24, 78, 0.4),
+    0 8px 0 #1a2d8a,
+    0 22px 30px -6px rgba(10, 18, 56, 0.54);
+  filter: brightness(1.06);
+}
+
+.clayPillCobalt:active {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 2px 2px rgba(200, 218, 255, 0.45),
+    inset 0 -2px 4px rgba(14, 24, 78, 0.45),
+    0 2px 0 #1a2d8a,
+    0 7px 14px -4px rgba(10, 18, 56, 0.4);
+}
+
+.shell :focus-visible {
+  outline: 3px solid #ffb347;
+  outline-offset: 4px;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .clayTextGroup,
+  .heroActionBlock {
+    transform: none !important;
+  }
+
   .clayPillPrimary,
   .clayPillCobalt {
     transition: none;
@@ -259,50 +244,25 @@
   }
 }
 
-@media (max-width: 900px) {
-  .heroMeta {
-    display: none;
-  }
-
-  .heroCenterGroup {
-    gap: 16px;
-  }
-}
-
 @media (max-width: 768px) {
-  .heroHeader {
+  .heroStage {
     height: auto;
-    flex-wrap: wrap;
-    padding: 16px 0 12px;
-    gap: 12px;
+    min-height: 100svh !important;
   }
 
-  .heroCenterGroup {
-    order: 3;
-    width: 100%;
-    padding-top: 8px;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-  }
-
-  .heroNav {
-    width: 100%;
-    justify-content: flex-start;
-    gap: 24px;
-    font-size: 14px;
-  }
-
-  .heroTitle {
-    font-size: clamp(30px, 8.2vw, 40px);
+  .clayHeadline {
+    font-size: clamp(30px, 8.2vw, 42px);
+    text-shadow:
+      0 1px 0 #f2f6ff,
+      0 2px 0 #dce6ff,
+      0 3px 0 #bfd0f7,
+      0 4px 0 #9eb6ee,
+      0 10px 20px rgba(10, 18, 56, 0.45);
   }
 
   .clayPillPrimary,
   .clayPillCobalt {
-    padding: 11px 18px;
+    padding: 12px 19px;
     font-size: 14px;
-  }
-
-  .clayPillSmall {
-    padding: 8px 14px;
-    font-size: 12.5px;
   }
 }

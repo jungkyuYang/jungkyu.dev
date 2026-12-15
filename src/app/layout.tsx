@@ -1,14 +1,11 @@
 import './global.css';
 
-import { Suspense } from 'react';
-
 import { Inter } from 'next/font/google';
 import LocalFont from 'next/font/local';
 
 import data from '@/shared/constants/data.json';
 import AnalyticsProvider from '@/shared/providers/AnalyticsProvider';
 import ThemeClientProvider from '@/shared/providers/ThemeClientProvider';
-import { NavigationWidget } from '@/widgets';
 import { LayoutContainer } from '@/widgets/layout/ui/LayoutContainer';
 
 const username = process.env.GITHUB_USERNAME || data.githubUsername;
@@ -102,15 +99,7 @@ export default function RootLayout({ children }) {
       <body className="min-h-screen">
         <ThemeClientProvider>
           <AnalyticsProvider />
-          <LayoutContainer
-            nav={
-              <Suspense fallback={null}>
-                <NavigationWidget />
-              </Suspense>
-            }
-          >
-            {children}
-          </LayoutContainer>
+          <LayoutContainer>{children}</LayoutContainer>
         </ThemeClientProvider>
       </body>
     </html>
