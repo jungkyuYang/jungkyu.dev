@@ -53,30 +53,26 @@ export function useGazeTracker(atlasSrc: string = GAZE_ASSETS.atlasSrc): UseGaze
           ? 'interactive'
           : 'static-poster';
 
-  const applyStageVars = useCallback((nx: number, ny: number) => {
-    const el = stageRef.current;
+  const applyFigureVars = useCallback((nx: number, ny: number) => {
+    const el = figureRef.current;
     if (!el) return;
     const ry = (nx * GAZE_TIMINGS.tiltMaxDeg).toFixed(2);
     const rx = (-ny * GAZE_TIMINGS.tiltMaxDeg).toFixed(2);
-    const mx = `${Math.round(50 + nx * 32)}%`;
-    const my = `${Math.round(42 + ny * 30)}%`;
     el.style.setProperty('--gaze-nx', nx.toFixed(3));
     el.style.setProperty('--gaze-ny', ny.toFixed(3));
     el.style.setProperty('--gaze-rx', `${rx}deg`);
     el.style.setProperty('--gaze-ry', `${ry}deg`);
-    el.style.setProperty('--gaze-mx', mx);
-    el.style.setProperty('--gaze-my', my);
   }, []);
 
-  const resetStageVars = useCallback(() => {
+  const resetFigureVars = useCallback(() => {
     targetTiltRef.current = { nx: 0, ny: 0 };
     currentTiltRef.current = { nx: 0, ny: 0 };
     if (tiltRafRef.current !== null) {
       window.cancelAnimationFrame(tiltRafRef.current);
       tiltRafRef.current = null;
     }
-    applyStageVars(0, 0);
-  }, [applyStageVars]);
+    applyFigureVars(0, 0);
+  }, [applyFigureVars]);
 
   const startTiltLoop = useCallback(() => {
     if (tiltRafRef.current !== null) return;
@@ -85,19 +81,19 @@ export function useGazeTracker(atlasSrc: string = GAZE_ASSETS.atlasSrc): UseGaze
       const tgt = targetTiltRef.current;
       cur.nx += (tgt.nx - cur.nx) * GAZE_TIMINGS.tiltLerp;
       cur.ny += (tgt.ny - cur.ny) * GAZE_TIMINGS.tiltLerp;
-      applyStageVars(cur.nx, cur.ny);
+      applyFigureVars(cur.nx, cur.ny);
 
       if (Math.abs(tgt.nx - cur.nx) < 0.002 && Math.abs(tgt.ny - cur.ny) < 0.002) {
         cur.nx = tgt.nx;
         cur.ny = tgt.ny;
-        applyStageVars(cur.nx, cur.ny);
+        applyFigureVars(cur.nx, cur.ny);
         tiltRafRef.current = null;
         return;
       }
       tiltRafRef.current = window.requestAnimationFrame(step);
     };
     tiltRafRef.current = window.requestAnimationFrame(step);
-  }, [applyStageVars]);
+  }, [applyFigureVars]);
 
   const commitCell = useCallback((nextCell: GazeCellIndex) => {
     if (cellRef.current !== nextCell) {
@@ -180,9 +176,9 @@ export function useGazeTracker(atlasSrc: string = GAZE_ASSETS.atlasSrc): UseGaze
     if (!isActivelyRunning) {
       cancelBlink();
       commitCell(GAZE_CENTER_CELL);
-      resetStageVars();
+      resetFigureVars();
     }
-  }, [isActivelyRunning, cancelBlink, commitCell, resetStageVars]);
+  }, [isActivelyRunning, cancelBlink, commitCell, resetFigureVars]);
 
   // 5. Mouse pointer tracking with rAF throttling + leave reset
   useEffect(() => {
@@ -202,19 +198,53 @@ export function useGazeTracker(atlasSrc: string = GAZE_ASSETS.atlasSrc): UseGaze
       startTiltLoop();
     };
 
-    const handlePointerMove = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse') return;
+    const track = (x: number, y: number) => {
       if (leaveTimerRef.current !== null) {
         window.clearTimeout(leaveTimerRef.current);
         leaveTimerRef.current = null;
       }
-      pendingPointerRef.current = { x: e.clientX, y: e.clientY };
+      pendingPointerRef.current = { x, y };
       if (pointerRafRef.current === null) {
         pointerRafRef.current = window.requestAnimationFrame(processPointer);
       }
     };
 
+    const stage = stageRef.current;
+    let reaction: Animation | undefined;
+    let activeControl: Element | null = null;
+
+    const reactTo = (control: Element | null) => {
+      if (control === activeControl) return;
+      activeControl = control;
+      if (!control) return;
+      reaction?.cancel();
+      reaction = figureRef.current?.animate(
+        [{ translate: '0 0' }, { translate: '0 -5px', offset: 0.4 }, { translate: '0 0' }],
+        { duration: 420, easing: 'ease-in-out' },
+      );
+    };
+
+    const handlePointerMove = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return;
+      const control = e.target instanceof Element ? e.target.closest('a, button') : null;
+      reactTo(stage?.contains(control) ? control : null);
+      track(e.clientX, e.clientY);
+    };
+
+    const handleFocus = (e: FocusEvent) => {
+      const control = e.target;
+      if (
+        !(control instanceof Element) ||
+        !control.matches('a:focus-visible, button:focus-visible')
+      )
+        return;
+      const rect = control.getBoundingClientRect();
+      reactTo(control);
+      track(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    };
+
     const handlePointerLeave = () => {
+      reactTo(null);
       if (leaveTimerRef.current !== null) {
         window.clearTimeout(leaveTimerRef.current);
       }
@@ -226,10 +256,15 @@ export function useGazeTracker(atlasSrc: string = GAZE_ASSETS.atlasSrc): UseGaze
       }, GAZE_TIMINGS.leaveResetDelayMs);
     };
 
+    stage?.addEventListener('focusin', handleFocus);
+    stage?.addEventListener('focusout', handlePointerLeave);
     window.addEventListener('pointermove', handlePointerMove, { passive: true });
     document.documentElement.addEventListener('mouseleave', handlePointerLeave);
 
     return () => {
+      reaction?.cancel();
+      stage?.removeEventListener('focusin', handleFocus);
+      stage?.removeEventListener('focusout', handlePointerLeave);
       window.removeEventListener('pointermove', handlePointerMove);
       document.documentElement.removeEventListener('mouseleave', handlePointerLeave);
       if (pointerRafRef.current !== null) {

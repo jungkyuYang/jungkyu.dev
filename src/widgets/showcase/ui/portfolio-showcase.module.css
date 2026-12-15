@@ -156,76 +156,32 @@
   margin-top: 26px;
 }
 
-.clayPrimary {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 12px 21px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #4b6bff 0%, #304fed 65%, #243fc9 100%);
-  color: #ffffff;
-  font-size: 14.5px;
-  font-weight: 750;
-  box-shadow:
-    inset 0 2px 2px rgba(196, 214, 255, 0.45),
-    inset 0 -3px 5px rgba(14, 24, 78, 0.35),
-    0 4px 0 #1b319c,
-    0 12px 22px -6px rgba(38, 66, 204, 0.38);
-  transition:
-    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.clayPrimary:hover {
-  transform: translateY(-2px);
-  box-shadow:
-    inset 0 2px 2px rgba(210, 224, 255, 0.55),
-    inset 0 -3px 5px rgba(14, 24, 78, 0.32),
-    0 6px 0 #1b319c,
-    0 16px 26px -6px rgba(38, 66, 204, 0.42);
-}
-
-.clayPrimary:active {
-  transform: translateY(2px);
-  box-shadow:
-    inset 0 1.5px 2px rgba(196, 214, 255, 0.4),
-    0 2px 0 #1b319c;
-}
-
+.clayPrimary,
 .claySecondary {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  padding: 12px 19px;
+  padding: 12px 21px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #ffffff 0%, #f1f5ff 100%);
-  color: #1c2845;
-  border: 1px solid #d5dff5;
-  font-size: 14px;
-  font-weight: 700;
-  box-shadow:
-    inset 0 2px 2px rgba(255, 255, 255, 0.95),
-    inset 0 -3px 4px rgba(48, 79, 237, 0.1),
-    0 4px 0 #cfd9f2,
-    0 8px 16px -6px rgba(21, 27, 42, 0.14);
-  transition:
-    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  font-size: 14.5px;
+  font-weight: 750;
 }
-
+.clayPrimary {
+  background: #304fed;
+  color: white;
+}
+.clayPrimary:hover {
+  background: #203ac6;
+}
+.claySecondary {
+  border: 1px solid #bbcafa;
+  color: #2541c9;
+  background: white;
+}
 .claySecondary:hover {
-  transform: translateY(-2px);
-  box-shadow:
-    inset 0 2px 2px rgba(255, 255, 255, 1),
-    0 6px 0 #cfd9f2,
-    0 12px 20px -6px rgba(21, 27, 42, 0.18);
+  background: #edf2ff;
 }
-
-.claySecondary:active {
-  transform: translateY(2px);
-  box-shadow: 0 2px 0 #cfd9f2;
-}
-
 .flowCard {
   display: flex;
   flex-direction: column;

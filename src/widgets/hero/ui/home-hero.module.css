@@ -17,7 +17,6 @@
   color: #151b2a;
   font-size: 14px;
   font-weight: 700;
-  box-shadow: 0 8px 24px rgba(10, 18, 56, 0.3);
 }
 
 .skipLink:focus {
@@ -37,8 +36,6 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 14px;
-  transform: translate3d(calc(var(--gaze-nx, 0) * -6px), calc(var(--gaze-ny, 0) * -4px), 0);
-  will-change: transform;
 }
 
 .clayTag {
@@ -47,25 +44,19 @@
   gap: 7px;
   padding: 8px 16px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #7492ff 0%, #4b6bf2 60%, #3755d6 100%);
+  background: rgba(20, 39, 121, 0.62);
   color: #ffffff;
   font-size: 11.5px;
   font-weight: 800;
   letter-spacing: 0.11em;
   text-transform: uppercase;
-  box-shadow:
-    inset 0 2px 2.5px rgba(220, 232, 255, 0.65),
-    inset 0 -3px 5px rgba(15, 27, 86, 0.42),
-    0 4px 0 #1e3294,
-    0 12px 22px -6px rgba(10, 18, 56, 0.48);
 }
 
 .clayTagDot {
   width: 7px;
   height: 7px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #ffffff 0%, #c8dcff 100%);
-  box-shadow: 0 1px 3px rgba(10, 18, 56, 0.4);
+  background: rgba(20, 39, 121, 0.62);
 }
 
 .clayHeadline {
@@ -109,23 +100,17 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  transform: translate3d(calc(var(--gaze-nx, 0) * -4px), calc(var(--gaze-ny, 0) * -3px), 0);
-  will-change: transform;
 }
 
 .claySpeechCard {
   padding: 15px 18px;
   border-radius: 22px;
-  background: linear-gradient(180deg, rgba(106, 134, 255, 0.34) 0%, rgba(36, 56, 152, 0.48) 100%);
-  backdrop-filter: blur(12px);
+  background: rgba(20, 39, 121, 0.62);
+
   border: 1px solid rgba(214, 226, 255, 0.24);
   color: rgba(255, 255, 255, 0.94);
   font-size: clamp(14px, 1.1vw, 15.5px);
   line-height: 1.62;
-  box-shadow:
-    inset 0 2px 2px rgba(226, 236, 255, 0.28),
-    inset 0 -3px 6px rgba(10, 18, 56, 0.32),
-    0 14px 26px -10px rgba(10, 18, 56, 0.44);
 }
 
 .heroCtaRow {
@@ -135,113 +120,35 @@
   gap: 12px;
 }
 
-/* Sculpted 3D Clay Action Pills */
-.clayPillPrimary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 14px 24px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #ffffff 0%, #f1f5ff 56%, #d9e4ff 100%);
-  color: #162350;
-  font-size: 14.5px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  box-shadow:
-    inset 0 2.5px 3px rgba(255, 255, 255, 1),
-    inset 0 -4px 6px rgba(48, 79, 237, 0.24),
-    0 6px 0 #b2c5f4,
-    0 18px 28px -6px rgba(10, 18, 56, 0.5);
-  transition:
-    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 150ms ease;
-}
-
-.clayPillPrimary:hover {
-  transform: translateY(-2.5px);
-  box-shadow:
-    inset 0 2.5px 3px rgba(255, 255, 255, 1),
-    inset 0 -4px 6px rgba(48, 79, 237, 0.2),
-    0 8px 0 #b2c5f4,
-    0 22px 32px -6px rgba(10, 18, 56, 0.54);
-  filter: brightness(1.02);
-}
-
-.clayPillPrimary:active {
-  transform: translateY(3px);
-  box-shadow:
-    inset 0 2px 3px rgba(255, 255, 255, 0.9),
-    inset 0 -2px 4px rgba(48, 79, 237, 0.25),
-    0 2px 0 #b2c5f4,
-    0 7px 14px -4px rgba(10, 18, 56, 0.42);
-}
-
+.clayPillPrimary,
 .clayPillCobalt {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 14px 22px;
+  padding: 14px 24px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #6586ff 0%, #4061ec 56%, #2c48c9 100%);
-  color: #ffffff;
   font-size: 14.5px;
   font-weight: 750;
-  letter-spacing: -0.015em;
-  box-shadow:
-    inset 0 2.5px 3px rgba(204, 220, 255, 0.6),
-    inset 0 -4px 6px rgba(14, 24, 78, 0.45),
-    0 6px 0 #1a2d8a,
-    0 18px 26px -6px rgba(10, 18, 56, 0.48);
-  transition:
-    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 150ms ease;
 }
-
+.clayPillPrimary {
+  background: white;
+  color: #162350;
+}
+.clayPillPrimary:hover {
+  background: #dce7ff;
+}
+.clayPillCobalt {
+  border: 1px solid #bdcdff;
+  color: white;
+  background: #223caa;
+}
 .clayPillCobalt:hover {
-  transform: translateY(-2.5px);
-  box-shadow:
-    inset 0 2.5px 3px rgba(218, 230, 255, 0.7),
-    inset 0 -4px 6px rgba(14, 24, 78, 0.4),
-    0 8px 0 #1a2d8a,
-    0 22px 30px -6px rgba(10, 18, 56, 0.54);
-  filter: brightness(1.06);
+  background: #3455d3;
 }
-
-.clayPillCobalt:active {
-  transform: translateY(3px);
-  box-shadow:
-    inset 0 2px 2px rgba(200, 218, 255, 0.45),
-    inset 0 -2px 4px rgba(14, 24, 78, 0.45),
-    0 2px 0 #1a2d8a,
-    0 7px 14px -4px rgba(10, 18, 56, 0.4);
-}
-
 .shell :focus-visible {
   outline: 3px solid #ffb347;
   outline-offset: 4px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .clayTextGroup,
-  .heroActionBlock {
-    transform: none !important;
-  }
-
-  .clayPillPrimary,
-  .clayPillCobalt {
-    transition: none;
-  }
-
-  .clayPillPrimary:hover,
-  .clayPillPrimary:active,
-  .clayPillCobalt:hover,
-  .clayPillCobalt:active {
-    transform: none;
-  }
 }
 
 @media (max-width: 768px) {

@@ -8,7 +8,7 @@
   overflow: hidden;
   background:
     radial-gradient(
-      70% 72% at var(--gaze-mx, 50%) var(--gaze-my, 42%),
+      70% 72% at 50% 42%,
       rgba(122, 152, 255, 0.42) 0%,
       rgba(62, 95, 240, 0.14) 48%,
       rgba(17, 29, 84, 0) 76%
@@ -41,7 +41,8 @@
 
 .figureLayer {
   position: absolute;
-  inset: 0;
+  /* Keep the character cropped at the bottom through tilt and lift. */
+  inset: 0 0 -12px;
   z-index: 1;
   display: flex;
   align-items: flex-end;
@@ -54,7 +55,7 @@
   position: relative;
   width: clamp(440px, 49vw, 640px);
   aspect-ratio: 1 / 1;
-  transform: translate3d(calc(var(--gaze-nx, 0) * 10px), calc(var(--gaze-ny, 0) * 6px), 0)
+  transform: translate3d(calc(var(--gaze-nx, 0) * 5px), calc(var(--gaze-ny, 0) * 3px), 0)
     rotateX(calc(var(--gaze-rx, 0deg) * 0.65)) rotateY(calc(var(--gaze-ry, 0deg) * 0.65));
   will-change: transform;
   filter: drop-shadow(0 28px 46px rgba(10, 18, 56, 0.44));
@@ -142,25 +143,15 @@
   padding: 8px 14px;
   border-radius: 999px;
   border: 1px solid rgba(186, 206, 255, 0.28);
-  background: linear-gradient(180deg, rgba(66, 96, 224, 0.56) 0%, rgba(24, 38, 108, 0.72) 100%);
-  backdrop-filter: blur(10px);
+  background: #172969;
+
   color: rgba(255, 255, 255, 0.95);
   font-size: 12px;
   font-weight: 650;
   letter-spacing: -0.015em;
   line-height: 1;
   cursor: pointer;
-  box-shadow:
-    inset 0 1.5px 2px rgba(210, 224, 255, 0.36),
-    inset 0 -2.5px 4px rgba(10, 18, 56, 0.45),
-    0 3px 0 rgba(14, 24, 74, 0.78),
-    0 10px 18px -6px rgba(10, 18, 56, 0.45);
-  transition:
-    transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 140ms ease;
 }
-
 .motionToggle::after {
   content: '';
   position: absolute;
@@ -168,22 +159,8 @@
 }
 
 .motionToggle:hover {
-  transform: translateY(-1.5px);
-  filter: brightness(1.08);
-  box-shadow:
-    inset 0 1.5px 2px rgba(224, 234, 255, 0.48),
-    inset 0 -2.5px 4px rgba(10, 18, 56, 0.42),
-    0 4.5px 0 rgba(14, 24, 74, 0.78),
-    0 14px 22px -6px rgba(10, 18, 56, 0.5);
+  background: #2844ae;
 }
-
-.motionToggle:active {
-  transform: translateY(2px);
-  box-shadow:
-    inset 0 1px 2px rgba(200, 218, 255, 0.3),
-    0 1px 0 rgba(14, 24, 74, 0.78);
-}
-
 .motionToggle:focus-visible {
   outline: 3px solid #ffb347;
   outline-offset: 3px;
