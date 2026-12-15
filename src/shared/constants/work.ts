@@ -2,8 +2,11 @@ import data from './data.json';
 import studio from './studio.json';
 
 export const studioWork = studio;
-export const groups = [...new Set(studio.map((p) => p.group))].map((group) => {
-  const items = studio.filter((p) => p.group === group);
+export const spotlight = studio.find((p) => p.id === 'shorts-studio');
+if (!spotlight) throw new Error('대표 자동화 프로젝트 누락');
+const grouped = studio.filter((p) => p !== spotlight);
+export const groups = [...new Set(grouped.map((p) => p.group))].map((group) => {
+  const items = grouped.filter((p) => p.group === group);
   return { group, items, anchor: 'group-' + items[0].id };
 });
 export const archive = data.projects.filter((p) => !p.src);

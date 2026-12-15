@@ -18,9 +18,9 @@ export function HomeHero() {
             <strong>양정규</strong>입니다<span>.</span>
           </h1>
           <p className={s.desc}>
-            브라우저 오류를 재현하는 도구를 만들고,
+            브라우저 오류를 재현하는 도구부터
             <br />
-            복잡한 화면을 사용하기 쉽게 설계합니다.
+            직접 쓰는 자동화 서비스까지 만듭니다.
           </p>
         </>
       }

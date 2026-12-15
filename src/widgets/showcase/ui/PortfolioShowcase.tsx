@@ -6,9 +6,10 @@ import Link from 'next/link';
 import { FiArrowRight, FiArrowUpRight, FiMail } from 'react-icons/fi';
 
 import { loadPosts } from '@/shared/api/blogPosts';
-import { allWork, archive, groups, selectedWork } from '@/shared/constants/work';
+import { allWork, archive, groups, selectedWork, spotlight } from '@/shared/constants/work';
 
 import { ArchiveEntry } from './ArchiveEntry';
+import { FirstDayChart } from './FirstDayChart';
 import s from './portfolio-showcase.module.css';
 
 const CORE_STACK = [
@@ -55,7 +56,7 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
       {!preview && (
         <nav className={s.jump} aria-label="프로젝트 섹션">
           <a href="#selected">
-            대표 작업 <b>{selectedWork.length}</b>
+            대표 작업 <b>{selectedWork.length + 1}</b>
           </a>
           {groups.map(({ group, items, anchor }) => (
             <a key={group} href={'#' + anchor}>
@@ -99,6 +100,20 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
               <a className="textLink" href={flagship.githubUrl} target="_blank" rel="noreferrer">
                 GitHub ↗
               </a>
+            </div>
+          </div>
+        </article>
+      )}
+      {spotlight && (
+        <article className={s.spotlight} id={'entry-' + spotlight.id}>
+          <FirstDayChart />
+          <div>
+            <p className={s.kicker}>개인 프로젝트 · 영상 제작 자동화</p>
+            <ProjectHeading className={s.featureTitle}>{spotlight.title}</ProjectHeading>
+            <p className={s.body}>{spotlight.summary}</p>
+            <p className={s.meta}>공개 17편 중 첫 24시간 기록이 있는 16편 기준</p>
+            <div className={s.links}>
+              <DetailsLink project={spotlight} />
             </div>
           </div>
         </article>
@@ -164,7 +179,10 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
                 <h3>{p.title}</h3>
                 {!preview && <CommitDate id={p.id} />}
               </div>
-              <p className={s.body}>{p.summary}</p>
+              <div>
+                {p.headline && <p className={s.outcome}>{p.headline}</p>}
+                <p className={s.body}>{p.summary}</p>
+              </div>
               <DetailsLink project={p} />
             </article>
           ))}

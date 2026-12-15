@@ -861,3 +861,122 @@
     justify-self: start;
   }
 }
+
+.spotlight {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 56px);
+  position: relative;
+  isolation: isolate;
+  align-items: center;
+  margin-top: 54px;
+  scroll-margin-top: 28px;
+}
+.spotlight .featureTitle {
+  font-size: clamp(26px, 2.65vw, 36px);
+  text-wrap: balance;
+}
+.spotlight:has(.detailsLink:is(:hover, :focus-visible)) .featureTitle {
+  color: var(--blue);
+}
+.chart {
+  margin: 0;
+  min-width: 0;
+  background: #14244a;
+  color: #fff;
+  border-radius: 20px;
+  padding: clamp(20px, 3vw, 36px);
+  font-size: 15px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+.chart strong {
+  display: block;
+  font-size: clamp(40px, 4.5vw, 60px);
+  font-weight: 740;
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+}
+.chart strong span {
+  font-size: 0.55em;
+  margin-left: 4px;
+}
+.chart b {
+  color: var(--sun);
+}
+.chart small {
+  display: block;
+  color: #d1defc;
+  margin-top: 5px;
+}
+.bars {
+  height: 112px;
+  position: relative;
+  display: flex;
+  gap: 1.3%;
+  align-items: flex-end;
+  margin: 16px 0;
+  padding-left: 45px;
+  border-bottom: 1px solid #7087b7;
+}
+.bars i {
+  flex: 1;
+  background: #86a5ff;
+  border-radius: 4px 4px 0 0;
+}
+.bars i[data-hit='true'] {
+  background: var(--sun);
+}
+.bars span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  line-height: 1px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: white;
+  font-size: 12px;
+  z-index: 1;
+}
+.bars span::after {
+  content: '';
+  flex: 1;
+  border-top: 1px dashed #fff9;
+}
+.outcome {
+  color: var(--blue);
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.45;
+  margin-bottom: 5px;
+}
+.impact {
+  border-block: 1px solid var(--line);
+  margin: 30px 0;
+  padding: 28px 0;
+}
+.impact:has(.chart) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: center;
+}
+.impact h2 {
+  margin-top: 12px;
+  font-size: clamp(24px, 2.5vw, 30px);
+  line-height: 1.35;
+}
+@media (max-width: 760px) {
+  .spotlight,
+  .impact:has(.chart) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .spotlight {
+    margin-top: 36px;
+  }
+  .chart {
+    font-size: 14px;
+  }
+}

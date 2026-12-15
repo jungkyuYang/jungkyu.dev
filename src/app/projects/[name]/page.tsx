@@ -7,6 +7,7 @@ import data from '@/shared/constants/data.json';
 import { allWork, archive, selectedWork, studioWork } from '@/shared/constants/work';
 import * as PdfPreviewLayout from '@/widgets/pdf-preview/ui/PdfPreviewLayouts';
 import { PdfPreviewWidget } from '@/widgets/pdf-preview/ui/PdfPreviewWidget';
+import { FirstDayChart } from '@/widgets/showcase/ui/FirstDayChart';
 import s from '@/widgets/showcase/ui/portfolio-showcase.module.css';
 import { ProjectImage } from '@/widgets/showcase/ui/ProjectImage';
 
@@ -48,6 +49,30 @@ export default async function Page({ params }: Props) {
           </p>
           <h1 className={s.title}>{item.title}</h1>
           <p className={s.body}>{item.summary}</p>
+          {item.stack && (
+            <ul className={s.tags}>
+              {item.stack.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+          )}
+          {item.result && (
+            <section className={s.impact}>
+              <div>
+                <p className={s.kicker}>
+                  {['career-manager', 'content-check', 'product-hub', 'market-dashboard'].includes(
+                    name,
+                  )
+                    ? '내부 검증'
+                    : '운영 기록'}{' '}
+                  · {item.verified?.replaceAll('-', '.')} 기준
+                </p>
+                <h2>{item.headline}</h2>
+                <p className={s.body}>{item.result}</p>
+              </div>
+              {name === 'shorts-studio' && <FirstDayChart />}
+            </section>
+          )}
           {item.url && (
             <a className="button compact" href={item.url} target="_blank" rel="noreferrer">
               사이트 보기 ↗
@@ -61,9 +86,9 @@ export default async function Page({ params }: Props) {
               </li>
             ))}
           </ol>
-          <h2>어떤 불편이 있었나요?</h2>
+          <h2>{item.result ? '해결하려던 문제' : '어떤 불편이 있었나요?'}</h2>
           <p className={s.body}>{item.problem}</p>
-          <h2>어떻게 구현했나요?</h2>
+          <h2>{item.result ? '내가 설계한 방식' : '어떻게 구현했나요?'}</h2>
           <p className={s.body}>{item.solution}</p>
         </article>
         <nav className={s.next} aria-label="프로젝트 이동">
