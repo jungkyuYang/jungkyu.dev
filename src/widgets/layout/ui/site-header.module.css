@@ -20,6 +20,7 @@
   gap: clamp(20px, 3vw, 42px);
 }
 .brand {
+  min-height: var(--target);
   margin-right: auto;
   gap: 9px;
   font:
@@ -133,7 +134,7 @@
 .footerInner .brand {
   font-size: 22px;
   color: var(--ink);
-  min-height: 30px;
+  min-height: var(--target);
 }
 .footerRight {
   gap: 6px;

@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 
 import data from '@/shared/constants/data.json';
 import { selectedWork } from '@/shared/constants/work';
@@ -9,6 +10,11 @@ import { PdfPreviewWidget } from '@/widgets/pdf-preview/ui/PdfPreviewWidget';
 import s from '@/widgets/showcase/ui/portfolio-showcase.module.css';
 import { ProjectImage } from '@/widgets/showcase/ui/ProjectImage';
 
+export const dynamicParams = false;
+const archive = data.projects.filter((p) => !p.src);
+export function generateStaticParams() {
+  return [...selectedWork, ...archive].map(({ id }) => ({ name: id }));
+}
 type Props = { params: Promise<{ name: string }> };
 
 export async function generateMetadata({ params }: Props) {
@@ -25,27 +31,38 @@ export default async function Page({ params }: Props) {
   const repro = name === 'reprosnap';
   if (!project) {
     const other = data.projects.find((p) => p.id === name);
+    if (!other) notFound();
+    const following = archive[(archive.indexOf(other) + 1) % archive.length];
     return (
-      <main className={`wrap ${s.page}`}>
+      <main id="main-content" className={`wrap ${s.page}`}>
         <Link className="button secondary compact" href="/projects#archive">
           ← 다른 프로젝트
         </Link>
-        <h1 className={s.title}>{other?.title ?? '프로젝트를 찾을 수 없습니다.'}</h1>
-        {other && (
-          <>
-            <p className={s.body}>{other.customDescription}</p>
-            <ul className={s.tags}>
-              {other.techStack.map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ul>
-          </>
-        )}
+        <h1 className={s.title}>{other.title}</h1>
+        <p className={s.meta}>
+          {other.customCreatedAt} {other.customUpdatedAt && '– ' + other.customUpdatedAt}
+        </p>
+        <p className={s.body}>{other.customDescription}</p>
+        <ul className={s.tags}>
+          {other.techStack.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+        <nav className={s.next} aria-label="프로젝트 이동">
+          <Link href="/projects" className="button secondary compact">
+            ← 전체 프로젝트
+          </Link>
+          {following && (
+            <Link href={'/projects/' + following.id} className="button compact">
+              다음 작업 · {following.title} →
+            </Link>
+          )}
+        </nav>
       </main>
     );
   }
   return (
-    <main className={`wrap ${s.page}`}>
+    <main id="main-content" className={`wrap ${s.page}`}>
       <Link className="button secondary compact" href="/projects">
         ← 프로젝트 목록
       </Link>

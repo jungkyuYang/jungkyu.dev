@@ -26,11 +26,16 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
   const [flagship, ...featured] = selectedWork;
   const archive = data.projects.filter((p) => !p.src);
   const Heading = preview ? 'h2' : 'h1';
+  const ProjectHeading = preview ? 'h3' : 'h2';
   const Container = preview ? 'section' : 'main';
   return (
-    <Container className={`wrap ${s.work}`} id="work" aria-labelledby="work-title">
+    <Container
+      className={`wrap ${s.work}`}
+      id={preview ? 'work' : 'main-content'}
+      aria-labelledby="work-title"
+    >
       {!preview && <p className="eyebrow">Projects</p>}
-      <div className={s.sectionHead}>
+      <div className={s.sectionHead} id={preview ? undefined : 'work'}>
         <Heading className={preview ? s.sectionTitle : s.title} id="work-title">
           {preview ? '대표 프로젝트' : '프로젝트'}
         </Heading>
@@ -75,9 +80,9 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
           </Link>
           <div className={s.featureText}>
             <p className={s.kicker}>{flagship.category}</p>
-            <h2 className={s.featureTitle}>
+            <ProjectHeading className={s.featureTitle}>
               <Link href={'/projects/' + flagship.id}>{flagship.title}</Link>
-            </h2>
+            </ProjectHeading>
             <p className={s.body}>{flagship.summary}</p>
             {!preview && (
               <ul className={s.tags}>
@@ -106,7 +111,7 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
                 <Image src={p.src} fill sizes="(max-width:760px) 90vw, 530px" alt="" />
               </div>
               <p className={s.meta}>{p.category}</p>
-              <h3>{p.title}</h3>
+              <ProjectHeading>{p.title}</ProjectHeading>
             </Link>
             <p className={s.body}>{p.summary}</p>
             {!preview && (
@@ -170,6 +175,13 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
                     <li key={t}>{t}</li>
                   ))}
                 </ul>
+                <Link
+                  className="button secondary compact"
+                  aria-label={p.title + ' 상세 보기'}
+                  href={'/projects/' + p.id}
+                >
+                  상세 보기 <FiArrowRight aria-hidden size={17} />
+                </Link>
               </details>
             ))}
           </section>

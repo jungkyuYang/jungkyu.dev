@@ -9,7 +9,7 @@ export const revalidate = 3600;
 export default async function Blog() {
   const [velog, naver] = await Promise.all([loadPosts('velog'), loadPosts('naver')]);
   return (
-    <main className={`wrap ${s.page}`}>
+    <main id="main-content" className={`wrap ${s.page}`}>
       <p className="eyebrow">Blog</p>
       <div className={s.heading}>
         <h1>블로그</h1>

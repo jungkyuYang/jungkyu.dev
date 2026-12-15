@@ -8,6 +8,7 @@ export default function UserSearch({ user }: { user: string }) {
     'idle' | 'loading' | 'success' | 'error' | 'missing' | 'invalid'
   >('idle');
   const name = username.trim();
+  const invalid = state === 'invalid' || state === 'missing';
   const loading = state === 'loading';
   return (
     <form
@@ -15,7 +16,7 @@ export default function UserSearch({ user }: { user: string }) {
       onSubmit={async (e) => {
         e.preventDefault();
         if (loading) return;
-        if (!/^[a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?$/i.test(name)) {
+        if (name.includes('--') || !/^[a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?$/i.test(name)) {
           setState('invalid');
           return;
         }
@@ -38,7 +39,11 @@ export default function UserSearch({ user }: { user: string }) {
       </label>
       <div className="mt-2 flex gap-2">
         <input
-          className="min-w-0 flex-1 rounded-lg border border-slate-400 bg-white px-3"
+          className="field flex-1"
+          aria-invalid={invalid}
+          aria-describedby="query-feedback"
+          autoCorrect="off"
+          spellCheck={false}
           type="text"
           id="username"
           placeholder="예: octocat"
@@ -54,7 +59,12 @@ export default function UserSearch({ user }: { user: string }) {
           조회
         </button>
       </div>
-      <div role="status" className="mt-4">
+      <div
+        id="query-feedback"
+        role="status"
+        className="feedback mt-4"
+        data-error={invalid || state === 'error'}
+      >
         {state === 'success' ? (
           <Link
             className="button secondary compact"
@@ -64,8 +74,9 @@ export default function UserSearch({ user }: { user: string }) {
           </Link>
         ) : (
           {
-            idle: '',
-            invalid: '사용자 이름을 확인해 주세요. 영문, 숫자, 하이픈을 사용할 수 있습니다.',
+            idle: '영문과 숫자, 하이픈으로 구성된 GitHub 아이디를 입력하세요.',
+            invalid:
+              '영문과 숫자로 1~39자를 입력하세요. 하이픈은 글자 사이에 하나씩만 넣을 수 있습니다.',
             loading: '조회 중입니다.',
             missing: '해당 계정을 찾지 못했습니다. 이름을 확인해 주세요.',
             error: '지금은 조회할 수 없습니다. 잠시 후 다시 시도해 주세요.',

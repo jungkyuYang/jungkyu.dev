@@ -10,7 +10,7 @@ import s from './home-hero.module.css';
 export function HomeHero() {
   return (
     <>
-      <a className={s.skip} href="#work">
+      <a className="skipToContent" href="#work">
         대표 작업으로 바로가기
       </a>
       <HeroCharacter

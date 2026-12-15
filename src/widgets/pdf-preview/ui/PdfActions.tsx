@@ -16,16 +16,9 @@ export const PdfActions = ({ className = '' }: { className?: string }) => {
       구체적인 패딩이나 배경색은 부모인 Layout.PdfBottomBar가 결정합니다.
     */
     <div className={cn('flex w-full items-center justify-between', className)}>
-      <span className="text-xs font-medium text-zinc-600">{LABELS.PREVIEW_MODE}</span>
+      <span className="text-sm font-medium text-[var(--muted)]">{LABELS.PREVIEW_MODE}</span>
 
-      <a
-        href={pdfUrl}
-        download
-        className={cn(
-          'text-xs font-semibold text-zinc-600 transition-colors',
-          'hover:text-blue-500 active:opacity-70',
-        )}
-      >
+      <a href={pdfUrl} download className="button secondary compact">
         {LABELS.DOWNLOAD}
       </a>
     </div>

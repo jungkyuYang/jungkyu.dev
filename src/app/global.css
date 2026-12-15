@@ -89,6 +89,11 @@ body {
   --blue-pressed: #132d8c;
   --surface: #fff;
   --radius: 10px;
+  --page-title: clamp(34px, 4.3vw, 56px);
+  --section-title: clamp(25px, 2.6vw, 34px);
+  --field-border: #747e90;
+  --danger: #973427;
+  --target: 44px;
   color: var(--ink);
   background: var(--paper);
   font-family: var(--font-inter), Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
@@ -128,11 +133,9 @@ body {
 .portfolio .secondary {
   background: transparent;
   color: var(--ink);
-  border: 1px solid #b5bac3;
+  border: 1px solid var(--field-border);
 }
-.portfolio .secondary:hover {
-  background: #ecebe6;
-}
+
 .portfolio .eyebrow {
   font:
     700 12px/1.5 var(--font-inter),
@@ -145,7 +148,7 @@ body {
   display: inline-flex;
   gap: 6px;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--target);
   font-weight: 650;
   color: var(--blue);
 }
@@ -188,7 +191,7 @@ body {
 }
 
 .portfolio .button.compact {
-  min-height: 44px;
+  min-height: var(--target);
   padding: 10px 16px;
   gap: 8px;
   font-size: 15px;
@@ -197,7 +200,7 @@ body {
 .portfolio .button.compact svg {
   flex: none;
 }
-.portfolio .secondary:hover,
+.portfolio .secondary:hover:not(:disabled):not(:active),
 .portfolio .secondary:focus-visible {
   background: #eef2ff;
   border-color: var(--blue);
@@ -209,4 +212,114 @@ body {
     font-size: 14px;
     gap: 6px;
   }
+}
+
+.portfolio :where(h1, h2, h3) {
+  text-wrap: balance;
+  line-height: 1.25;
+  letter-spacing: -0.045em;
+  font-weight: 740;
+}
+.portfolio :where(h1) {
+  font-size: var(--page-title);
+}
+.portfolio :where(h2) {
+  font-size: var(--section-title);
+}
+.portfolio :where(input, textarea, button, summary, a) {
+  touch-action: manipulation;
+}
+.portfolio :where(input, textarea)::placeholder {
+  color: #626c7f;
+  opacity: 1;
+}
+.portfolio :where(input, textarea):disabled {
+  cursor: not-allowed;
+}
+.portfolio .field {
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 10px 14px;
+  min-height: var(--target);
+  font-size: 16px;
+  min-width: 0;
+}
+.portfolio .feedback {
+  color: var(--muted);
+  line-height: 1.6;
+}
+.portfolio .feedback[data-error='true'] {
+  color: var(--danger);
+}
+.portfolio .field[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+.portfolio .skipToContent:not(:focus) {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.portfolio .skipToContent:focus {
+  min-height: var(--target);
+  position: fixed;
+  inset: 10px auto auto 10px;
+  z-index: 100;
+  background: var(--surface);
+  color: var(--blue);
+  padding: 12px 18px;
+  border-radius: var(--radius);
+}
+.portfolio .button {
+  max-width: 100%;
+  text-align: center;
+}
+.portfolio dialog[open] :focus-visible {
+  outline-color: var(--sun);
+}
+@media (forced-colors: active) {
+  .portfolio :focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+/* Keep the viewer's body clear of the larger touch controls. */
+.pdfReader .rpv-default-layout__toolbar {
+  height: 52px;
+}
+.pdfReader .rpv-default-layout__body {
+  padding-top: 52px;
+}
+.pdfReader .rpv-toolbar__item {
+  padding-inline: 1px;
+}
+.pdfReader .rpv-toolbar__item :is(button, input:not([type='file'])) {
+  min-height: var(--target);
+  min-width: var(--target);
+  border-radius: var(--radius);
+}
+.pdfReader .rpv-toolbar__item :focus-visible,
+.pdfReader .rpv-core__inner-pages:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: -3px;
+}
+.pdfReader .rpv-toolbar {
+  overflow-x: auto;
+}
+.pdfReader .rpv-toolbar > div {
+  flex-shrink: 0;
+}
+.pdfReader .rpv-toolbar__item button:hover {
+  background: #e9eeff;
+  color: var(--blue);
+}
+
+.rpv-core__popover-body[id^='rpv-core__popover-body-'] {
+  max-height: min(44dvh, 320px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 10px;
 }

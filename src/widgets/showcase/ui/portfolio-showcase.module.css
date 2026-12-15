@@ -21,17 +21,17 @@
 .title,
 .sectionTitle,
 .featureTitle,
-.project h3,
+.project :is(h2, h3),
 .channel h2 {
   font-weight: 740;
   letter-spacing: -0.045em;
   line-height: 1.25;
 }
 .title {
-  font-size: clamp(34px, 4.3vw, 56px);
+  font-size: var(--page-title);
 }
 .sectionTitle {
-  font-size: clamp(25px, 2.6vw, 34px);
+  font-size: var(--section-title);
 }
 .feature,
 .grid {
@@ -112,18 +112,18 @@
 .thumb img {
   object-fit: contain;
 }
-.project h3,
+.project :is(h2, h3),
 .channel h2 {
   font-size: clamp(21px, 2.1vw, 27px);
   margin-top: 6px;
 }
-.project h3 {
+.project :is(h2, h3) {
   display: flex;
   align-items: baseline;
   gap: 8px;
   text-wrap: balance;
 }
-.project a:hover h3,
+.project a:hover :is(h2, h3),
 .detail summary:hover {
   color: var(--blue);
 }
@@ -332,7 +332,7 @@
   margin: 32px 0 48px;
 }
 .case .title {
-  font-size: clamp(32px, 3.5vw, 50px);
+  font-size: var(--page-title);
   text-wrap: balance;
 }
 .enlarge img {
@@ -703,4 +703,63 @@
   .project .links a:not(:first-child) {
     font-size: 14px;
   }
+}
+
+.featureTitle a,
+.mail .email,
+.jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  max-width: 100%;
+}
+.jump a {
+  gap: 4px;
+}
+.detail > a {
+  margin-top: 18px;
+}
+.detail summary:focus-visible {
+  outline-offset: 2px;
+}
+.detail summary:hover span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.story > div,
+.case > div {
+  min-width: 0;
+}
+.tools button:focus-visible {
+  outline-offset: 0;
+}
+
+.person {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  margin: 32px 0;
+}
+.person > div,
+.channel > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.person img {
+  border-radius: 50%;
+  width: clamp(56px, 8vw, 84px);
+}
+.person .title {
+  margin: 4px 0;
+  word-break: break-all;
+}
+.channel h3 {
+  font-size: 21px;
+  font-weight: 700;
+}
+.channel > div:first-child {
+  flex: 1 1 360px;
+}
+.channelList .channel > div:first-child {
+  flex: initial;
 }

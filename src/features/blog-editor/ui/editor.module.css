@@ -14,7 +14,7 @@
   margin: 12px 0;
 }
 .page h1 {
-  font-size: clamp(34px, 4vw, 48px);
+  font-size: var(--page-title);
   font-weight: 740;
   letter-spacing: -0.045em;
 }
@@ -41,7 +41,7 @@
 }
 .paper {
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px solid var(--field-border);
   border-radius: 18px;
   padding: clamp(18px, 3vw, 36px);
 }
@@ -66,7 +66,7 @@
   word-break: normal;
 }
 .paper :is(input, textarea)::placeholder {
-  color: #707787;
+  color: #626c7f;
 }
 .count {
   display: block;
@@ -134,10 +134,26 @@
   min-height: 44px;
   font-size: 14px;
   font-weight: 600;
-  color: #9c3d30;
+  color: var(--danger);
   cursor: pointer;
 }
 .remove:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+.grid > * {
+  min-width: 0;
+}
+.paper input {
+  min-height: var(--target);
+}
+.paper article,
+.list button {
+  overflow-wrap: anywhere;
+}
+.tools button[aria-pressed='true'] {
+  background: #eef2ff;
+  color: var(--blue);
+  border-color: var(--blue);
 }

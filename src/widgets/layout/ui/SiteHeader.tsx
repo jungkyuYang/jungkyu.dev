@@ -27,6 +27,11 @@ export function SiteHeader({ variant = 'surface' }: SiteHeaderProps) {
 
   return (
     <header id="top" className={`${s.header} ${isHero ? s.headerHero : s.headerSurface}`}>
+      {!isHero && (
+        <a href="#main-content" className="skipToContent">
+          본문 바로가기
+        </a>
+      )}
       <div className={s.inner}>
         <Link className={s.brand} href="/" aria-label="jungkyu.dev 홈">
           <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">

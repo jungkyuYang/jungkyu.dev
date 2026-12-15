@@ -36,7 +36,7 @@ export function ContactShowcase({ channels }: { channels: ContactChannel[] }) {
     }
   };
   return (
-    <main className={`wrap ${s.page}`}>
+    <main id="main-content" className={`wrap ${s.page}`}>
       <p className="eyebrow">Contact</p>
       <h1 className={s.title}>연락처</h1>
       <p className={s.body}>채용이나 협업 제안, 프로젝트에 관한 질문은 이메일로 보내주세요.</p>

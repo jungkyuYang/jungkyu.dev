@@ -160,14 +160,14 @@ export function BlogEditor() {
   }
 
   return (
-    <main className={`wrap ${s.page}`}>
-      <Link href="/blog" className="textLink">
+    <main id="main-content" className={`wrap ${s.page}`}>
+      <Link href="/blog" className="button secondary compact">
         ← 블로그 목록
       </Link>
       <div className={s.row}>
         <h1>글쓰기</h1>
         <button
-          className="button secondary"
+          className="button secondary compact"
           disabled={!ready || !draft.id}
           onClick={() => open(empty)}
         >
@@ -181,7 +181,12 @@ export function BlogEditor() {
         <section aria-label="초안 편집">
           <div className={s.tools}>
             <span role="status">{status}</span>
-            <button className="textLink" onClick={() => setPreview(!preview)} disabled={!ready}>
+            <button
+              className="button secondary compact"
+              aria-pressed={preview}
+              onClick={() => setPreview(!preview)}
+              disabled={!ready}
+            >
               {preview ? '편집하기' : '미리보기'}
             </button>
           </div>
