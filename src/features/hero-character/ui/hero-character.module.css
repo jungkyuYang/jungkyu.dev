@@ -1,0 +1,261 @@
+.stage {
+  position: relative;
+  width: 100%;
+  min-height: clamp(640px, 95svh, 860px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      70% 72% at var(--gaze-mx, 50%) var(--gaze-my, 42%),
+      rgba(122, 152, 255, 0.42) 0%,
+      rgba(62, 95, 240, 0.14) 48%,
+      rgba(17, 29, 84, 0) 76%
+    ),
+    radial-gradient(ellipse 85% 80% at 50% 42%, #4768f2 0%, #2a43bc 54%, #152260 100%);
+  color: #ffffff;
+  isolation: isolate;
+  user-select: none;
+}
+
+.stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(13, 22, 66, 0.78) 0%,
+    rgba(13, 22, 66, 0.28) 26%,
+    rgba(13, 22, 66, 0) 52%
+  );
+}
+
+.topBarSlot {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  padding: 0 max(4vw, calc(50% - 620px));
+}
+
+.figureLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+  perspective: 1100px;
+}
+
+.figureBox {
+  position: relative;
+  width: clamp(420px, 47vw, 620px);
+  aspect-ratio: 1 / 1;
+  transform: translate3d(calc(var(--gaze-nx, 0) * 10px), calc(var(--gaze-ny, 0) * 6px), 0)
+    rotateX(calc(var(--gaze-rx, 0deg) * 0.65)) rotateY(calc(var(--gaze-ry, 0deg) * 0.65));
+  will-change: transform;
+  filter: drop-shadow(0 28px 46px rgba(10, 18, 56, 0.44));
+  pointer-events: auto;
+}
+
+.poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.posterHidden {
+  opacity: 0;
+}
+
+.atlas {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-size: 500% 200%;
+  pointer-events: none;
+  opacity: 1;
+}
+
+.atlasVisible {
+  opacity: 1;
+}
+
+.bottomGrid {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+  align-items: end;
+  gap: 24px 48px;
+  width: 100%;
+  padding: 0 max(4vw, calc(50% - 620px)) clamp(28px, 4.2vw, 48px);
+}
+
+.headlineSlot {
+  max-width: 520px;
+}
+
+.actionsSlot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.controlsRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.motionToggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(15, 25, 72, 0.48);
+  backdrop-filter: blur(10px);
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+.motionToggle::after {
+  content: '';
+  position: absolute;
+  inset: -6px -4px;
+}
+
+.motionToggle:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.56);
+}
+
+.motionToggle:focus-visible {
+  outline: 3px solid #ffb347;
+  outline-offset: 3px;
+}
+
+.motionDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #6ee7b7;
+  flex-shrink: 0;
+}
+
+.motionDotStatic {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.monogramFallback {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: rgba(255, 255, 255, 0.9);
+  font:
+    700 96px/1 var(--font-calsans),
+    sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .figureBox {
+    transform: none !important;
+  }
+
+  .atlas {
+    transition: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .figureBox {
+    width: clamp(360px, 50vw, 480px);
+  }
+
+  .bottomGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 300px);
+    gap: 20px 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .stage {
+    min-height: 100svh;
+    justify-content: flex-start;
+  }
+
+  .figureLayer {
+    position: relative;
+    inset: auto;
+    flex: 1 1 auto;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    margin-bottom: -14px;
+    padding-top: 12px;
+  }
+
+  .figureBox {
+    width: clamp(256px, 74vw, 440px);
+  }
+
+  .bottomGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding-top: 12px;
+    padding-bottom: 28px;
+  }
+
+  .headlineSlot {
+    max-width: none;
+  }
+
+  .actionsSlot {
+    gap: 14px;
+  }
+}
+
+@media print {
+  .stage {
+    min-height: 0;
+    background: #f3f6fc;
+    color: #151b2a;
+    padding-bottom: 24px;
+  }
+
+  .stage::after,
+  .atlas,
+  .motionToggle {
+    display: none !important;
+  }
+
+  .figureLayer {
+    position: relative;
+    margin: 12px auto 0;
+  }
+
+  .figureBox {
+    width: 220px;
+    transform: none !important;
+    filter: none;
+  }
+}

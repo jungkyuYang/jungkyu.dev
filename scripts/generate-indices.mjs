@@ -16,6 +16,8 @@ const TARGET_LAYERS = [
 
 const IGNORE_PATHS = [
   'src/widgets/pdf-preview/ui',
+  'src/features/hero-character',
+  'src/widgets/hero',
 ];
 
 const exportRegex = /^export\s+(const|let|var|function|class|default|type|interface|\{)/m;

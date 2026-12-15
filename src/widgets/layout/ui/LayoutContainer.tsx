@@ -1,4 +1,14 @@
+'use client';
+
+import { usePathname } from 'next/navigation';
+
 export const LayoutContainer = ({ nav, children }) => {
+  const pathname = usePathname();
+
+  if (pathname === '/') {
+    return <div className="flex min-h-screen flex-col">{children}</div>;
+  }
+
   return (
     <div className="flex min-h-screen flex-col">
       {/* 1. 고정된 헤더 영역: nav 슬롯을 렌더링 */}

@@ -1,5 +1,6 @@
 export * from './bento-grid';
 export * from './fixed-projects';
+export * from './hero';
 export * from './layout';
 export * from './navigation';
 export * from './pdf-preview';
