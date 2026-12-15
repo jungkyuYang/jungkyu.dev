@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 
 import styles from './hero-character.module.css';
 import { TrackingEyes } from './TrackingEyes';
@@ -29,6 +29,12 @@ export function HeroCharacter({
 }: HeroCharacterProps) {
   const [posterFailed, setPosterFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
+  // The preloaded portrait can finish before React attaches the load handler.
+  const checkPoster = useCallback((image: HTMLImageElement | null) => {
+    if (!image?.complete) return;
+    if (image.naturalWidth) setLoaded(true);
+    else setPosterFailed(true);
+  }, []);
   const {
     stageRef,
     figureRef,
@@ -83,6 +89,7 @@ export function HeroCharacter({
                 <>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
+                    ref={checkPoster}
                     className={styles.poster}
                     onLoad={() => setLoaded(true)}
                     src={posterSrc}
