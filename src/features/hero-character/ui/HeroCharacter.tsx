@@ -1,12 +1,12 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 
 import styles from './hero-character.module.css';
-import { GAZE_ASSETS, getAtlasCellOffset } from '../config/gazeGrid';
+import { TrackingEyes } from './TrackingEyes';
+import { GAZE_ASSETS } from '../config/portrait';
 import { useGazeTracker } from '../lib/useGazeTracker';
-import type { GazeCellIndex } from '../model/gazeTypes';
 
 export interface HeroCharacterProps {
   posterSrc?: string;
@@ -28,47 +28,24 @@ export function HeroCharacter({
   actions,
 }: HeroCharacterProps) {
   const [posterFailed, setPosterFailed] = useState(false);
-  const [fadingCell, setFadingCell] = useState<GazeCellIndex | null>(null);
-  const [fadeKey, setFadeKey] = useState(0);
-  const prevCellRef = useRef<GazeCellIndex>(4);
-
+  const [loaded, setLoaded] = useState(false);
   const {
     stageRef,
     figureRef,
-    cell,
-    atlasReady,
     motionStatus,
     userPaused,
     reducedMotion,
     isInteractive,
-    toggleUserPaused,
     reaction,
-  } = useGazeTracker(atlasSrc);
-
-  useEffect(() => {
-    const prev = prevCellRef.current;
-    if (prev !== cell && isInteractive && !reducedMotion) {
-      prevCellRef.current = cell;
-      setFadingCell(prev);
-      setFadeKey((k) => k + 1);
-      const timer = window.setTimeout(() => setFadingCell(null), 110);
-      return () => window.clearTimeout(timer);
-    }
-    prevCellRef.current = cell;
-    setFadingCell(null);
-    return undefined;
-  }, [cell, isInteractive, reducedMotion]);
-
-  const offset = getAtlasCellOffset(cell);
-  const fadingOffset = fadingCell !== null ? getAtlasCellOffset(fadingCell) : null;
-  const showAtlas = isInteractive && atlasReady && !posterFailed;
+    toggleUserPaused,
+  } = useGazeTracker(loaded && !posterFailed);
+  const showEyes = isInteractive;
 
   return (
     <section
       ref={stageRef}
       className={className ? `${styles.stage} ${className}` : styles.stage}
       data-motion-status={motionStatus}
-      data-gaze-cell={String(cell)}
       aria-label="포트폴리오 메인 히어로"
     >
       {topBar}
@@ -94,8 +71,8 @@ export function HeroCharacter({
               type="button"
               ref={figureRef}
               className={styles.figureBox}
-              disabled={!showAtlas}
-              aria-label={showAtlas ? '양정규 캐릭터에게 인사하기' : alt}
+              disabled={!showEyes}
+              aria-label={showEyes ? '양정규 캐릭터에게 인사하기' : alt}
               data-reaction={reaction}
             >
               {posterFailed ? (
@@ -106,9 +83,8 @@ export function HeroCharacter({
                 <>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    className={
-                      showAtlas ? `${styles.poster} ${styles.posterHidden}` : styles.poster
-                    }
+                    className={styles.poster}
+                    onLoad={() => setLoaded(true)}
                     src={posterSrc}
                     alt=""
                     width={768}
@@ -118,29 +94,9 @@ export function HeroCharacter({
                     draggable={false}
                     onError={() => setPosterFailed(true)}
                   />
-                  {showAtlas && fadingOffset && (
-                    <span
-                      key={fadeKey}
-                      className={styles.atlasPrev}
-                      aria-hidden="true"
-                      style={{
-                        backgroundImage: `url(${atlasSrc})`,
-                        backgroundPosition: `${fadingOffset.backgroundPositionX} ${fadingOffset.backgroundPositionY}`,
-                      }}
-                    />
-                  )}
-                  {showAtlas && (
-                    <span
-                      className={`${styles.atlas} ${styles.atlasVisible}`}
-                      aria-hidden="true"
-                      style={{
-                        backgroundImage: `url(${atlasSrc})`,
-                        backgroundPosition: `${offset.backgroundPositionX} ${offset.backgroundPositionY}`,
-                      }}
-                    />
-                  )}
-                  {showAtlas && (
+                  {showEyes && (
                     <>
+                      <TrackingEyes />
                       <span aria-hidden="true" className={styles.cheeks} />
                       <span
                         aria-hidden="true"

@@ -1,12 +1,4 @@
 export { HeroCharacter } from './ui/HeroCharacter';
 export type { HeroCharacterProps } from './ui/HeroCharacter';
-export { resolveAxisWithHysteresis, resolveGazeCell } from './lib/resolveGazeCell';
-export type {
-  CharacterMotionStatus,
-  GazeAxis,
-  GazeCellIndex,
-  GazeDirection,
-  GazePointer,
-  GazeResolvedState,
-  GazeStageRect,
-} from './model/gazeTypes';
+export { resolveGaze, follow } from './lib/gazeMotion';
+export type { GazePoint, GazeStageRect, CharacterReaction } from './model/gazeTypes';

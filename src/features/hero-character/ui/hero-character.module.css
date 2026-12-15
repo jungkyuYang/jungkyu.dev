@@ -41,9 +41,6 @@
   left: -6%;
   bottom: -6%;
   aspect-ratio: 1;
-  transform: translate3d(calc(var(--gaze-nx, 0) * 5px), calc(var(--gaze-ny, 0) * 3px), 0)
-    rotateX(calc(var(--gaze-rx, 0deg) * 0.65)) rotateY(calc(var(--gaze-ry, 0deg) * 0.65));
-  will-change: transform;
   cursor: pointer;
   transform-origin: 50% 77%;
 }
@@ -55,43 +52,13 @@
   pointer-events: none;
 }
 
-.posterHidden {
-  opacity: 0;
-}
-
-.atlas {
+.eyes {
   position: absolute;
   inset: 0;
-  background-repeat: no-repeat;
-  background-size: 500% 200%;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
-  opacity: 1;
 }
-
-.atlasPrev {
-  position: absolute;
-  inset: 0;
-  background-repeat: no-repeat;
-  background-size: 500% 200%;
-  pointer-events: none;
-  opacity: 0;
-  z-index: 1;
-  animation: gazeDissolveOut 100ms ease-out forwards;
-}
-
-@keyframes gazeDissolveOut {
-  from {
-    opacity: 0.86;
-  }
-  to {
-    opacity: 0;
-  }
-}
-
-.atlasVisible {
-  opacity: 1;
-}
-
 .motionToggle {
   position: absolute;
   bottom: -8px;
@@ -136,25 +103,19 @@
     padding: 0 10px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .figureBox {
-    transform: none;
-  }
-  .atlasPrev {
+
+@media (prefers-reduced-motion: reduce), print {
+  .eyes,
+  .cheeks,
+  .lids {
     display: none;
   }
 }
 @media print {
-  .motionToggle,
-  .atlas,
-  .atlasPrev {
+  .motionToggle {
     display: none;
   }
-  .posterHidden {
-    opacity: 1;
-  }
 }
-
 .figureLayer:has(:focus-visible) {
   outline: 3px solid var(--blue);
   outline-offset: 5px;
@@ -182,9 +143,6 @@
   background-repeat: no-repeat;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .figureBox[data-reaction='wink'] {
-    animation: greet 550ms ease-in-out;
-  }
   .figureBox[data-reaction='nod'] {
     animation: nod 500ms ease-in-out;
   }
@@ -195,9 +153,13 @@
     mask-image: radial-gradient(ellipse 8% 5% at 57.5% 43.5%, black 65%, transparent);
     animation: closeEye 400ms 55ms ease-in-out;
   }
+  .figureBox[data-reaction='blink'] .lids,
   .figureBox[data-reaction='nod'] .lids {
     mask-image: radial-gradient(ellipse 18% 6% at 50% 43.5%, black 68%, transparent);
-    animation: closeEye 350ms ease-in-out;
+    animation: closeEye 310ms ease-in-out;
+  }
+  .figureBox[data-reaction='blink'] .lids {
+    animation-duration: 165ms;
   }
 }
 @keyframes closeEye {
@@ -210,17 +172,6 @@
     opacity: 1;
   }
 }
-@keyframes greet {
-  0%,
-  100% {
-    translate: 0 0;
-    rotate: 0deg;
-  }
-  42% {
-    translate: 0 -0.8%;
-    rotate: -2.4deg;
-  }
-}
 @keyframes nod {
   0%,
   100% {
@@ -228,8 +179,8 @@
     rotate: 0deg;
   }
   36% {
-    translate: 0 1.6%;
-    rotate: 2deg;
+    translate: 0 0.9%;
+    rotate: 1deg;
   }
   78% {
     translate: 0 -0.35%;
