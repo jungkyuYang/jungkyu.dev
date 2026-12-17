@@ -151,49 +151,30 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
     );
   }
 
-  const Heading = 'h1';
-  const ProjectHeading = 'h2';
-  const Container = 'main';
   return (
-    <Container
-      className={`wrap ${s.work}`}
-      id={preview ? 'work' : 'main-content'}
-      aria-labelledby="work-title"
-    >
-      {!preview && <p className="eyebrow">Projects</p>}
-      <div className={s.sectionHead} id={preview ? undefined : 'work'}>
-        <Heading className={preview ? s.sectionTitle : s.title} id="work-title">
-          {preview ? '대표 프로젝트' : '프로젝트'}
-        </Heading>
-        {preview ? (
-          <Link
-            className="button secondary compact"
-            href="/projects"
-            aria-label="프로젝트 전체 보기"
-          >
-            전체 보기 <FiArrowRight aria-hidden size={17} />
-          </Link>
-        ) : (
-          <span className={s.meta}>{allWork.length}개 작업</span>
-        )}
+    <main className={`wrap ${s.work}`} id="main-content" aria-labelledby="work-title">
+      <p className="eyebrow">Projects</p>
+      <div className={s.sectionHead} id="work">
+        <h1 className={s.title} id="work-title">
+          프로젝트
+        </h1>
+        <span className={s.meta}>{allWork.length}개 작업</span>
       </div>
 
-      {!preview && (
-        <nav className={s.jump} aria-label="프로젝트 섹션">
-          <a href="#selected">
-            대표 작업 <b>{selectedWork.length + 1}</b>
+      <nav className={s.jump} aria-label="프로젝트 섹션">
+        <a href="#selected">
+          대표 작업 <b>{selectedWork.length + 1}</b>
+        </a>
+        {groups.map(({ group, items, anchor }) => (
+          <a key={group} href={'#' + anchor}>
+            {group} <b>{items.length}</b>
           </a>
-          {groups.map(({ group, items, anchor }) => (
-            <a key={group} href={'#' + anchor}>
-              {group} <b>{items.length}</b>
-            </a>
-          ))}
-          <a href="#archive">
-            다른 작업 <b>{archive.length}</b>
-          </a>
-          <a href="#open-source">기술과 오픈소스 ↓</a>
-        </nav>
-      )}
+        ))}
+        <a href="#archive">
+          다른 작업 <b>{archive.length}</b>
+        </a>
+        <a href="#open-source">기술과 오픈소스 ↓</a>
+      </nav>
       {flagship && (
         <article className={s.feature} id="selected">
           <div className={s.visual}>
@@ -202,22 +183,20 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
               fill
               sizes="(max-width:760px) 89vw, 540px"
               alt={flagship.alt || flagship.title}
-              priority={!preview}
+              priority
             />
           </div>
           <div className={s.featureText}>
             <p className={s.kicker}>{flagship.category}</p>
-            <ProjectHeading className={s.featureTitle}>{flagship.title}</ProjectHeading>
+            <h2 className={s.featureTitle}>{flagship.title}</h2>
             <p className={s.outcome}>{flagship.headline}</p>
             <p className={s.body}>{flagship.summary}</p>
-            {!preview && <CommitDate id={flagship.id} />}
-            {!preview && (
-              <ul className={s.tags}>
-                {flagship.techStack.slice(0, 3).map((t) => (
-                  <li key={t}>{t}</li>
-                ))}
-              </ul>
-            )}
+            <CommitDate id={flagship.id} />
+            <ul className={s.tags}>
+              {flagship.techStack.slice(0, 3).map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
             <div className={s.links}>
               <DetailsLink project={flagship} />
               <a className="textLink" href={flagship.deployUrl} target="_blank" rel="noreferrer">
@@ -235,7 +214,7 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
           <FirstDayChart />
           <div>
             <p className={s.kicker}>개인 프로젝트 · 영상 제작 자동화</p>
-            <ProjectHeading className={s.featureTitle}>{spotlight.title}</ProjectHeading>
+            <h2 className={s.featureTitle}>{spotlight.title}</h2>
             <p className={s.body}>{spotlight.summary}</p>
             <p className={s.meta}>공개 17편 중 첫 24시간 기록이 있는 16편 기준</p>
             <div className={s.links}>
@@ -252,53 +231,36 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
                 <Image src={p.src} fill sizes="(max-width:760px) 90vw, 530px" alt="" />
               </div>
               <p className={s.meta}>팀 프로젝트 · {p.role}</p>
-              <ProjectHeading>{p.title}</ProjectHeading>
+              <h2>{p.title}</h2>
               <p className={s.outcome}>{p.headline}</p>
             </div>
             <p className={s.body}>{p.summary}</p>
-            {!preview && (
-              <>
-                <p className={s.meta}>{p.period}</p>
-                <ul className={s.tags}>
-                  {p.techStack.slice(0, 3).map((t) => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ul>
-              </>
-            )}
+            <p className={s.meta}>{p.period}</p>
+            <ul className={s.tags}>
+              {p.techStack.slice(0, 3).map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
             <div className={s.links}>
               <DetailsLink project={p} />
-              {!preview && (
-                <>
-                  {p.deployUrl && (
-                    <a className="textLink" target="_blank" rel="noreferrer" href={p.deployUrl}>
-                      서비스 ↗
-                    </a>
-                  )}
-                  {p.githubUrl && (
-                    <a className="textLink" target="_blank" rel="noreferrer" href={p.githubUrl}>
-                      GitHub ↗
-                    </a>
-                  )}
-                </>
+              {p.deployUrl && (
+                <a className="textLink" target="_blank" rel="noreferrer" href={p.deployUrl}>
+                  서비스 ↗
+                </a>
+              )}
+              {p.githubUrl && (
+                <a className="textLink" target="_blank" rel="noreferrer" href={p.githubUrl}>
+                  GitHub ↗
+                </a>
               )}
             </div>
           </article>
         ))}
       </div>
-      {preview && <ProjectLab />}
-      {(preview
-        ? [{ group: '자동화와 서비스', items: groups.map((g) => g.items[0]), anchor: 'studio' }]
-        : groups
-      ).map(({ group, items, anchor }) => (
+      {groups.map(({ group, items, anchor }) => (
         <section key={group} className={s.block} id={anchor}>
           <div className={s.sectionHead}>
             <h2 className={s.sectionTitle}>{group}</h2>
-            {preview && (
-              <Link className="button secondary compact" href={'/projects#' + groups[0].anchor}>
-                전체 보기 <FiArrowRight aria-hidden size={17} />
-              </Link>
-            )}
           </div>
           {items.map((p) => (
             <article className={s.studioRow} id={'entry-' + p.id} key={p.id}>
@@ -315,7 +277,7 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
                 )}
                 <p className={s.kicker}>{p.status}</p>
                 <h3>{p.title}</h3>
-                {!preview && <CommitDate id={p.id} />}
+                <CommitDate id={p.id} />
               </div>
               <div>
                 {p.headline && <p className={s.outcome}>{p.headline}</p>}
@@ -326,75 +288,59 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
           ))}
         </section>
       ))}
-      {preview ? (
-        <>
-          <Suspense fallback={null}>
-            <LatestWriting />
-          </Suspense>
-          <div className={s.invite}>
-            <h2 className={s.sectionTitle}>함께 이야기해요.</h2>
-            <Link className="button" href="/contact">
-              <FiMail aria-hidden size={18} /> 연락하기
+      <section className={s.block} id="archive">
+        <h2 className={s.sectionTitle}>다른 프로젝트</h2>
+        {archive.map((p) => (
+          <ArchiveEntry key={p.id} id={p.id}>
+            <summary>
+              <span>{p.title}</span>
+              <small>{p.techStack[0]}</small>
+            </summary>
+            <p className={s.meta}>
+              {p.customCreatedAt} {p.customUpdatedAt && '– ' + p.customUpdatedAt}
+            </p>
+            <p className={s.body}>{p.customDescription}</p>
+            <ul className={s.tags}>
+              {p.techStack.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+            <Link
+              className="button secondary compact"
+              aria-label={p.title + ' 상세 보기'}
+              href={'/projects/' + p.id}
+            >
+              상세 보기 <FiArrowRight aria-hidden size={17} />
             </Link>
-          </div>
-        </>
-      ) : (
-        <>
-          <section className={s.block} id="archive">
-            <h2 className={s.sectionTitle}>다른 프로젝트</h2>
-            {archive.map((p) => (
-              <ArchiveEntry key={p.id} id={p.id}>
-                <summary>
-                  <span>{p.title}</span>
-                  <small>{p.techStack[0]}</small>
-                </summary>
-                <p className={s.meta}>
-                  {p.customCreatedAt} {p.customUpdatedAt && '– ' + p.customUpdatedAt}
-                </p>
-                <p className={s.body}>{p.customDescription}</p>
-                <ul className={s.tags}>
-                  {p.techStack.map((t) => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ul>
-                <Link
-                  className="button secondary compact"
-                  aria-label={p.title + ' 상세 보기'}
-                  href={'/projects/' + p.id}
-                >
-                  상세 보기 <FiArrowRight aria-hidden size={17} />
-                </Link>
-              </ArchiveEntry>
+          </ArchiveEntry>
+        ))}
+      </section>
+      <section className={s.grid} id="open-source">
+        <div>
+          <h2 className={s.sectionTitle}>기술 스택</h2>
+          <ul className={s.tags}>
+            {CORE_STACK.map((t) => (
+              <li key={t}>{t}</li>
             ))}
-          </section>
-          <section className={s.grid} id="open-source">
-            <div>
-              <h2 className={s.sectionTitle}>기술 스택</h2>
-              <ul className={s.tags}>
-                {CORE_STACK.map((t) => (
-                  <li key={t}>{t}</li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h2 className={s.sectionTitle}>오픈소스 기여</h2>
-              <a
-                className="textLink"
-                href="https://github.com/perplexityai/perplexity-node/pull/22"
-                target="_blank"
-                rel="noreferrer"
-              >
-                perplexityai/perplexity-node · PR #22 ↗
-              </a>
-              <p className={s.body}>
-                TypeScript 타입 정의를 따라가며 공식 SDK의 응답 예제에서 잘못된 본문 경로를
-                찾았습니다. README 수정안은 2026년 2월 공식 저장소에 병합됐습니다.
-              </p>
-            </div>
-          </section>
-        </>
-      )}
-    </Container>
+          </ul>
+        </div>
+        <div>
+          <h2 className={s.sectionTitle}>오픈소스 기여</h2>
+          <a
+            className="textLink"
+            href="https://github.com/perplexityai/perplexity-node/pull/22"
+            target="_blank"
+            rel="noreferrer"
+          >
+            perplexityai/perplexity-node · PR #22 ↗
+          </a>
+          <p className={s.body}>
+            TypeScript 타입 정의를 따라가며 공식 SDK의 응답 예제에서 잘못된 본문 경로를 찾았습니다.
+            README 수정안은 2026년 2월 공식 저장소에 병합됐습니다.
+          </p>
+        </div>
+      </section>
+    </main>
   );
 }
 

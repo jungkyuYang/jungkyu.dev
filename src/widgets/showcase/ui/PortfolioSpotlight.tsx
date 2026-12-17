@@ -65,7 +65,18 @@ export function PortfolioSpotlight({
     );
 
     targets.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+
+    const onScroll = () => {
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40) {
+        setActiveSection(RAIL_SECTIONS[RAIL_SECTIONS.length - 1].id);
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', onScroll);
+    };
   }, []);
 
   const current = items[activeIndex] ?? items[0];
