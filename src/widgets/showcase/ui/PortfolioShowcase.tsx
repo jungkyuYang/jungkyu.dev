@@ -11,6 +11,8 @@ import { allWork, archive, groups, selectedWork, spotlight } from '@/shared/cons
 import { ArchiveEntry } from './ArchiveEntry';
 import { FirstDayChart } from './FirstDayChart';
 import s from './portfolio-showcase.module.css';
+import ps from './portfolio-spotlight.module.css';
+import { PortfolioSpotlight, type SpotlightItem } from './PortfolioSpotlight';
 import { ProjectLab } from './ProjectLab';
 
 const CORE_STACK = [
@@ -27,9 +29,131 @@ const CORE_STACK = [
 export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
   const [flagship, ...featured] = selectedWork;
 
-  const Heading = preview ? 'h2' : 'h1';
-  const ProjectHeading = preview ? 'h3' : 'h2';
-  const Container = preview ? 'section' : 'main';
+  if (preview) {
+    const badges: Record<string, string> = {
+      reprosnap: '단독 출시',
+      'shorts-studio': '실측 16편',
+      'toy-project3-team1': '사용성 3위',
+      '4yclinghomerun-client': '우수상 2위',
+    };
+    const spotlightItems: SpotlightItem[] = [
+      ...(flagship
+        ? [
+            {
+              id: flagship.id,
+              title: flagship.title,
+              category: flagship.category,
+              badge: badges[flagship.id] || '대표',
+              headline: flagship.headline,
+              problem: flagship.problem,
+              contribution: flagship.contribution,
+              result: flagship.result,
+              stack: flagship.techStack.slice(0, 5),
+              imageSrc: flagship.src,
+              imageAlt: flagship.alt || flagship.title,
+              deployUrl: flagship.deployUrl,
+              deployLabel: 'Chrome 웹 스토어',
+              githubUrl: flagship.githubUrl,
+            },
+          ]
+        : []),
+      ...(spotlight
+        ? [
+            {
+              id: spotlight.id,
+              title: spotlight.title,
+              category: '개인 프로젝트 · 영상 제작 자동화',
+              badge: badges[spotlight.id] || '자동화',
+              headline: spotlight.headline,
+              problem: spotlight.problem,
+              contribution: spotlight.solution,
+              result: spotlight.result,
+              stack: spotlight.stack,
+              useChart: true,
+            },
+          ]
+        : []),
+      ...featured.map((item) => ({
+        id: item.id,
+        title: item.title,
+        category: `팀 프로젝트 · ${item.role}`,
+        badge: badges[item.id] || '팀 프로젝트',
+        headline: item.headline,
+        problem: item.problem,
+        contribution: item.contribution,
+        result: item.result,
+        stack: item.techStack.slice(0, 5),
+        imageSrc: item.src,
+        imageAlt: item.alt || item.title,
+        deployUrl: item.deployUrl,
+        deployLabel: '서비스',
+        githubUrl: item.githubUrl,
+      })),
+    ];
+
+    const previewGroups = [
+      { group: '자동화와 서비스', items: groups.map((g) => g.items[0]), anchor: 'studio' },
+    ];
+
+    return (
+      <>
+        <PortfolioSpotlight items={spotlightItems} chartSlot={<FirstDayChart />} />
+        <div className={`wrap ${s.work}`}>
+          <div id="lab" className={ps.anchorSection}>
+            <ProjectLab />
+          </div>
+          {previewGroups.map(({ group, items, anchor }) => (
+            <section key={group} className={`${s.block} ${ps.anchorSection}`} id={anchor}>
+              <div className={s.sectionHead}>
+                <h2 className={s.sectionTitle}>{group}</h2>
+                <Link className="button secondary compact" href={'/projects#' + groups[0].anchor}>
+                  전체 보기 <FiArrowRight aria-hidden size={17} />
+                </Link>
+              </div>
+              {items.map((p) => (
+                <article className={s.studioRow} id={'entry-' + p.id} key={p.id}>
+                  <div>
+                    {p.screen && (
+                      <Image
+                        className={s.capture}
+                        src={p.screen.src}
+                        width={p.screen.width}
+                        height={p.screen.height}
+                        sizes="(max-width:800px) 90vw, 320px"
+                        alt=""
+                      />
+                    )}
+                    <p className={s.kicker}>{p.status}</p>
+                    <h3>{p.title}</h3>
+                  </div>
+                  <div>
+                    {p.headline && <p className={s.outcome}>{p.headline}</p>}
+                    <p className={s.body}>{p.summary}</p>
+                  </div>
+                  <DetailsLink project={p} />
+                </article>
+              ))}
+            </section>
+          ))}
+          <div id="writing" className={ps.anchorSection}>
+            <Suspense fallback={null}>
+              <LatestWriting />
+            </Suspense>
+            <div className={s.invite}>
+              <h2 className={s.sectionTitle}>함께 이야기해요.</h2>
+              <Link className="button" href="/contact">
+                <FiMail aria-hidden size={18} /> 연락하기
+              </Link>
+            </div>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  const Heading = 'h1';
+  const ProjectHeading = 'h2';
+  const Container = 'main';
   return (
     <Container
       className={`wrap ${s.work}`}

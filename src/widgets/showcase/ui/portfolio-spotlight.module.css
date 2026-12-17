@@ -1,0 +1,327 @@
+/* Compact 1-line sticky location rail + recruiter proof summary */
+.railWrap {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+}
+.rail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+}
+.railSteps {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.railLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 620;
+  text-decoration: none;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease,
+    border-color 140ms ease;
+}
+.railLink:hover {
+  border-color: var(--blue);
+  color: var(--ink);
+}
+.railLink[aria-current='location'] {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #ffffff;
+}
+.railNum {
+  opacity: 0.78;
+  font-variant-numeric: tabular-nums;
+}
+.proofSummary {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.proofSummary strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* Split Spotlight section (immediately visible above the fold on 1440x900) */
+.spotlightBlock {
+  padding-top: 26px;
+  scroll-margin-top: 68px;
+}
+.anchorSection {
+  scroll-margin-top: 68px;
+}
+.headRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.sectionTitle {
+  margin: 0;
+  font-size: var(--section-title);
+  font-weight: 740;
+  letter-spacing: -0.045em;
+  line-height: 1.25;
+}
+.headHint {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+  gap: 24px;
+  align-items: start;
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.item {
+  width: 100%;
+  text-align: left;
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 15px 17px;
+  cursor: pointer;
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease,
+    box-shadow 140ms ease,
+    opacity 140ms ease;
+}
+.list:has(.itemActive) .item:not(.itemActive) {
+  opacity: 0.78;
+}
+.item:hover,
+.item:focus-visible {
+  border-color: var(--blue);
+  background: #f7f9ff;
+  opacity: 1 !important;
+}
+.itemActive {
+  border-color: var(--blue);
+  background: var(--surface);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--blue) 16%, transparent);
+  opacity: 1;
+}
+.itemTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+.itemTitle {
+  font-size: 17.5px;
+  font-weight: 730;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.itemBadge {
+  font-size: 11.5px;
+  font-weight: 650;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #ebece8;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.itemActive .itemBadge {
+  background: #e9efff;
+  color: var(--blue);
+}
+.itemOutcome {
+  margin: 0 0 3px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--blue);
+}
+.itemMeta {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* Right preview panel */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px;
+}
+.mediaWrap {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #111827;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 16px;
+  display: grid;
+  place-items: center;
+}
+.mediaWrap img {
+  object-fit: contain;
+}
+.chartWrap {
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.panelKicker {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--muted);
+}
+.panelTitle {
+  margin: 0 0 5px;
+  font-size: clamp(21px, 2.1vw, 27px);
+  font-weight: 740;
+  letter-spacing: -0.04em;
+  line-height: 1.25;
+}
+.panelHeadline {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 680;
+  color: var(--blue);
+}
+.pcr {
+  display: grid;
+  gap: 7px;
+  margin: 0 0 13px;
+}
+.pcrRow {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.pcrLabel {
+  display: inline-block;
+  min-width: 36px;
+  font-weight: 730;
+  color: var(--ink);
+  margin-right: 6px;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 14px;
+}
+.tags li {
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: #ebece8;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.panelLinks {
+  display: flex;
+  align-items: center;
+  gap: 10px 20px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+/* Mobile 390px: all 4 rail pills fit cleanly without clipping + compact 2x2 selector grid right above panel */
+@media (max-width: 900px) {
+  .railWrap {
+    padding: 8px 0;
+  }
+  .railSteps {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .railLink {
+    justify-content: center;
+    padding: 7px 4px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .railNum,
+  .proofSummary {
+    display: none;
+  }
+  .split {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .item {
+    padding: 10px 11px;
+    border-radius: 11px;
+  }
+  .itemTop {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    margin-bottom: 0;
+  }
+  .itemTitle {
+    font-size: 13.5px;
+    line-height: 1.25;
+  }
+  .itemBadge {
+    font-size: 10.5px;
+    padding: 2px 6px;
+  }
+  .itemOutcome,
+  .itemMeta {
+    display: none;
+  }
+  .panel {
+    padding: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .railLink,
+  .item {
+    transition: none;
+  }
+}
