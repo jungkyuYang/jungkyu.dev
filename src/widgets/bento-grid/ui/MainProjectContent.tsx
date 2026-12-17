@@ -1,4 +1,31 @@
+import type { ReactNode } from 'react';
+
 import Image from 'next/image';
+
+export interface MainProjectItem {
+  id?: string;
+  title: string;
+  src: string;
+  period: string;
+  description?: string;
+  techStack?: string[];
+  deployUrl?: string;
+  githubUrl?: string;
+}
+
+type ActionButtonVariant = 'primary' | 'secondary';
+
+interface ActionButtonProps {
+  href: string;
+  icon: ReactNode;
+  label: string;
+  variant?: ActionButtonVariant;
+}
+
+interface MainProjectContentProps {
+  project?: MainProjectItem;
+  isLoading?: boolean;
+}
 
 /**
  * 1. UI Atoms & Constants
@@ -26,14 +53,14 @@ const ICONS = {
   ),
 };
 
-const TechBadge = ({ children }) => (
+const TechBadge = ({ children }: { children: ReactNode }) => (
   <span className="inline-flex items-center rounded-md border border-black/[0.08] bg-black/[0.02] px-2 py-0.5 text-[9px] font-bold whitespace-nowrap text-neutral-600 dark:border-white/10 dark:bg-white/[0.05] dark:text-neutral-400">
     {children}
   </span>
 );
 
-const ActionButton = ({ href, icon, label, variant = 'primary' }) => {
-  const variants = {
+const ActionButton = ({ href, icon, label, variant = 'primary' }: ActionButtonProps) => {
+  const variants: Record<ActionButtonVariant, string> = {
     primary: 'bg-apple-blue text-white shadow-sm shadow-apple-blue/20 hover:brightness-110',
     secondary:
       'bg-black/5 dark:bg-white/10 border border-black/5 dark:border-white/5 text-neutral-800 dark:text-white hover:bg-black/10 dark:hover:bg-white/20',
@@ -54,7 +81,7 @@ const ActionButton = ({ href, icon, label, variant = 'primary' }) => {
 /**
  * 2. Main Component
  */
-export const MainProjectContent = ({ project, isLoading }) => {
+export const MainProjectContent = ({ project, isLoading }: MainProjectContentProps) => {
   if (isLoading || !project) {
     return <MainProjectSkeleton />;
   }

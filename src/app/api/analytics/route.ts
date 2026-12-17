@@ -1,7 +1,7 @@
 import { BetaAnalyticsDataClient } from '@google-analytics/data';
 
 // 1. 키 형식을 완벽하게 잡아주는 함수
-const getCleanKey = (key) => {
+const getCleanKey = (key: string | undefined): string | undefined => {
   if (!key) return undefined;
   return key
     .replace(/^["']|["']$/g, '') // 앞뒤 따옴표 (" 또는 ') 제거
@@ -42,15 +42,19 @@ export async function GET() {
     });
 
     const results = await Promise.all(requests);
-    const combinedData = results.reduce((acc, curr) => {
-      acc[curr.key] = curr.data;
-      return acc;
-    }, {});
+    const combinedData = results.reduce<Record<string, (typeof results)[number]['data']>>(
+      (acc, curr) => {
+        acc[curr.key] = curr.data;
+        return acc;
+      },
+      {},
+    );
 
     return Response.json(combinedData);
-  } catch (error) {
+  } catch (error: unknown) {
     // 에러 발생 시 로그를 상세히 남깁니다.
     console.error('GA API Error Details:', error);
-    return Response.json({ error: error.message }, { status: 500 });
+    const message = error instanceof Error ? error.message : String(error);
+    return Response.json({ error: message }, { status: 500 });
   }
 }

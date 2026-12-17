@@ -1,8 +1,15 @@
 // src/widgets/profile/ui/Profile.jsx
+import type { GitHubUser } from '@/shared/api/data';
+
 import { ProfileAvatar } from './ProfileAvatar';
 import { ProfileSummary } from './ProfileSummary';
 
-export const Profile = ({ username, user }) => {
+interface ProfileProps {
+  username: string;
+  user?: GitHubUser | null;
+}
+
+export const Profile = ({ username, user }: ProfileProps) => {
   return (
     <>
       {/* 상단 장식 라인: 라이트 모드에서 검은색에 가까운 zinc-800으로 대비 극대화 */}

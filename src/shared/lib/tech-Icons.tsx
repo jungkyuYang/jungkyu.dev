@@ -1,3 +1,5 @@
+import type { ComponentType, CSSProperties } from 'react';
+
 import { BiLink } from 'react-icons/bi';
 import { FaMobileAlt } from 'react-icons/fa';
 import {
@@ -20,15 +22,46 @@ import {
   SiFirebase,
 } from 'react-icons/si';
 
+export interface TechIconComponentProps {
+  className?: string;
+  style?: CSSProperties;
+}
+
+export type TechIconComponent = ComponentType<TechIconComponentProps>;
+
+export interface SingleTechIconConfig {
+  icon: TechIconComponent;
+  color: string;
+  isMulti?: false;
+  emoji?: undefined;
+}
+
+export interface MultiTechIconConfig {
+  isMulti: true;
+  components: Array<{ icon: TechIconComponent; color: string }>;
+  icon?: undefined;
+  color?: undefined;
+  emoji?: undefined;
+}
+
+export interface EmojiTechIconConfig {
+  emoji: string;
+  icon?: undefined;
+  color?: undefined;
+  isMulti?: false;
+}
+
+export type TechIconConfig = SingleTechIconConfig | MultiTechIconConfig | EmojiTechIconConfig;
+
 // 커스텀 SVG (Export 하지 않고 내부에서만 정의해도 충분합니다)
-const ExpoIcon = ({ className, style }) => (
+const ExpoIcon = ({ className, style }: TechIconComponentProps) => (
   <svg className={className} style={style} width="1em" height="1em" viewBox="0 0 32 32" fill="none">
     <circle cx="16" cy="16" r="16" fill="#000" />
     <path d="M10.5 22L16 10l5.5 12" stroke="#fff" strokeWidth="2" strokeLinecap="round" />
   </svg>
 );
 
-export const TECH_ICON_CONFIG = {
+export const TECH_ICON_CONFIG: Record<string, TechIconConfig> = {
   TypeScript: { icon: SiTypescript, color: 'text-blue-500' },
   React: { icon: SiReact, color: 'text-sky-400' },
   'React Native': {

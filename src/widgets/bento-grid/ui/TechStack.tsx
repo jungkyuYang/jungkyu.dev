@@ -4,25 +4,34 @@ import React, { useState, useEffect, useCallback } from 'react';
 
 import Image from 'next/image';
 
-import { TooltipPortal } from './TooltipPortal';
+import { TooltipPortal, type TooltipCoords, type TooltipTechItem } from './TooltipPortal';
 
-export const TechStack = ({ mainItems, libraries }) => {
+export interface TechStackMainItem extends TooltipTechItem {
+  icon: string | null;
+}
+
+interface TechStackProps {
+  mainItems: TechStackMainItem[];
+  libraries: Record<string, string[]>;
+}
+
+export const TechStack = ({ mainItems, libraries }: TechStackProps) => {
   const [showDetails, setShowDetails] = useState(false);
   const [mounted, setMounted] = useState(false);
 
-  const [hoveredItem, setHoveredItem] = useState(null);
-  const [coords, setCoords] = useState({ x: 0, y: 0 });
+  const [hoveredItem, setHoveredItem] = useState<TechStackMainItem | null>(null);
+  const [coords, setCoords] = useState<TooltipCoords>({ x: 0, y: 0 });
 
   useEffect(() => setMounted(true), []);
 
-  const handleMouseMove = useCallback((e) => {
+  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
     setCoords({ x: e.clientX, y: e.clientY });
   }, []);
 
   if (!mounted) return null;
 
   const displayItems = mainItems.slice(0, 6);
-  const libraryEntries = Object.entries(libraries as Record<string, string[]>);
+  const libraryEntries = Object.entries(libraries);
 
   return (
     <div className="relative flex h-full min-h-0 w-full flex-col px-1 py-2 select-none">
@@ -58,14 +67,16 @@ export const TechStack = ({ mainItems, libraries }) => {
                 <div className="flex min-w-0 flex-col items-center gap-2.5 md:flex-row">
                   {/* 아이콘 컨테이너 */}
                   <div className="flex h-10 w-10 flex-none items-center justify-center rounded-xl border border-zinc-100 bg-white shadow-sm transition-transform duration-300 group-hover:scale-110 md:h-8 md:w-8 dark:border-zinc-800 dark:bg-zinc-900">
-                    <Image
-                      src={item.icon}
-                      alt={item.name}
-                      width={20}
-                      height={20}
-                      unoptimized
-                      className="h-5 w-5 grayscale transition-all duration-500 group-hover:grayscale-0 md:h-4.5 md:w-4.5"
-                    />
+                    {item.icon && (
+                      <Image
+                        src={item.icon}
+                        alt={item.name}
+                        width={20}
+                        height={20}
+                        unoptimized
+                        className="h-5 w-5 grayscale transition-all duration-500 group-hover:grayscale-0 md:h-4.5 md:w-4.5"
+                      />
+                    )}
                   </div>
 
                   {/* 텍스트: 모바일(md 미만)에서 숨김 */}

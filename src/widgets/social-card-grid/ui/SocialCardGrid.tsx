@@ -2,8 +2,13 @@
 
 import { SocialCard } from './SocialCard';
 import * as Layout from './SocialCardLayouts';
+import type { SocialCardItemData } from '../model/SocialCardContext';
 
-export const SocialCardGrid = ({ items }) => {
+export interface SocialCardGridProps {
+  items: SocialCardItemData[];
+}
+
+export const SocialCardGrid = ({ items }: SocialCardGridProps) => {
   return (
     <Layout.SocialCardGridRoot>
       {items.map((item) => (

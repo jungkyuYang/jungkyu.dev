@@ -1,11 +1,27 @@
-import { getOrgRepos, getRepos } from '@/shared/api/data'; // 👈 getRepos 추가
+import { getOrgRepos, getRepos, type GitHubRepo } from '@/shared/api/data'; // 👈 getRepos 추가
 import * as CONSTANTS from '@/shared/constants';
 import data from '@/shared/constants/data.json';
 
-export const getProcessedProjects = async (username) => {
+export type ProcessedProject = GitHubRepo &
+  Omit<Partial<CONSTANTS.ProjectMetaEntry>, 'description'> & {
+    title: string;
+    githubUrl?: string;
+    liveUrl: string;
+    displayTitle: string;
+    displayDescription: string;
+  };
+
+export interface ProcessedProjectsResult {
+  fixedProjects: ProcessedProject[];
+  teamProjects: ProcessedProject[];
+  personalProjects: Record<string, unknown>[];
+  allProjects: ProcessedProject[];
+}
+
+export const getProcessedProjects = async (username: string): Promise<ProcessedProjectsResult> => {
   const isJungkyu = username === data.githubUsername;
 
-  let rawRepos = [];
+  let rawRepos: GitHubRepo[] = [];
 
   /**
    * 1. 데이터 소스 분기 패칭
@@ -22,10 +38,12 @@ export const getProcessedProjects = async (username) => {
   /**
    * 2. 공통 데이터 가공 (Mapping & Sorting)
    */
-  const allProjects = rawRepos
+  const allProjects: ProcessedProject[] = rawRepos
     .map((repo) => {
       // 본인일 때만 미리 정의된 메타데이터(설명 등)를 매핑
-      const meta = isJungkyu ? CONSTANTS.PROJECT_META[repo.name] || {} : {};
+      const meta: Partial<CONSTANTS.ProjectMetaEntry> = isJungkyu
+        ? CONSTANTS.PROJECT_META[repo.name] || {}
+        : {};
 
       return {
         ...repo,
@@ -57,8 +75,9 @@ export const getProcessedProjects = async (username) => {
     // 팀 프로젝트 (Org 및 키워드 기준)
     const teamProjects = allProjects.filter((p) => {
       if (fixedProjects.some((fp) => fp.name === p.name)) return false;
-      const isTargetOrg = ['preOnBorading-Idle', 'Dev-FE-3'].includes(p.owner?.login);
-      if (p.owner?.login === 'Dev-FE-3') return CONSTANTS.DEV_FE3_PROJECT_NAMES.includes(p.name);
+      const ownerLogin = p.owner?.login ?? '';
+      const isTargetOrg = ['preOnBorading-Idle', 'Dev-FE-3'].includes(ownerLogin);
+      if (ownerLogin === 'Dev-FE-3') return CONSTANTS.DEV_FE3_PROJECT_NAMES.includes(p.name);
       return isTargetOrg;
     });
 

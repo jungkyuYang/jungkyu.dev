@@ -29,7 +29,7 @@ export function ThreeDLogo({ children }: { children?: React.ReactNode; [key: str
   // ── 이벤트 핸들러 ──────────────────────────────────────────
 
   const handlePointerDown = useCallback(
-    (e) => {
+    (e: React.PointerEvent<HTMLDivElement>) => {
       if (!isInteractive) return;
       isDragging.current = true;
       // 초기 클릭 위치 저장
@@ -40,7 +40,7 @@ export function ThreeDLogo({ children }: { children?: React.ReactNode; [key: str
     [isInteractive],
   );
 
-  const handlePointerMove = useCallback((e) => {
+  const handlePointerMove = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
     if (!isDragging.current) return;
 
     // 이전 위치와의 차이 계산 (델타값)
@@ -56,7 +56,7 @@ export function ThreeDLogo({ children }: { children?: React.ReactNode; [key: str
   }, []);
 
   const handlePointerUp = useCallback(
-    (e) => {
+    (e: React.PointerEvent<HTMLDivElement>) => {
       isDragging.current = false;
       if (e.currentTarget) {
         e.currentTarget.style.cursor = isInteractive ? 'grab' : 'default';
@@ -99,7 +99,13 @@ export function ThreeDLogo({ children }: { children?: React.ReactNode; [key: str
  * SceneController Component
  * Canvas 내부의 viewport와 responsive scale을 계산하고 LogoMesh를 렌더링합니다.
  */
-function SceneController({ children, dragDelta, isDragging }) {
+interface SceneControllerProps {
+  children?: React.ReactNode;
+  dragDelta: React.MutableRefObject<{ x: number; y: number }>;
+  isDragging: React.MutableRefObject<boolean>;
+}
+
+function SceneController({ children, dragDelta, isDragging }: SceneControllerProps) {
   const { viewport } = useThree();
   const viewportRatio = useLogoStore((s) => s.options.physics?.viewportRatio || 10);
 

@@ -7,7 +7,11 @@ export const runtime = 'nodejs';
 
 export const metadata = { title: 'GitHub 조회', robots: { index: false } };
 
-export default async function SearchPage(props) {
+interface SearchPageProps {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}
+
+export default async function SearchPage(props: SearchPageProps) {
   const searchParams = await props.searchParams;
   const { customUsername } = searchParams;
 

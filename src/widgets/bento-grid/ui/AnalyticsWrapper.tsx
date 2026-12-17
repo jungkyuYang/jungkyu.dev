@@ -51,7 +51,7 @@ export const AnalyticsWrapper = async () => {
     });
 
     // 3. 누적 데이터 가공 (기존과 동일)
-    const dailyMap = {};
+    const dailyMap: Record<string, number> = {};
     Object.values(allData).forEach((project) => {
       project.rows?.forEach((row) => {
         const date = row.dimensionValues[0].value;

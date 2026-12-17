@@ -1,5 +1,7 @@
 import './global.css';
 
+import type { ReactNode } from 'react';
+
 import { Inter } from 'next/font/google';
 import LocalFont from 'next/font/local';
 
@@ -69,7 +71,7 @@ const calSans = LocalFont({
   variable: '--font-calsans',
 });
 
-export default function RootLayout({ children }) {
+export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="ko" className={`${inter.variable} ${calSans.variable}`} suppressHydrationWarning>
       <body className="min-h-screen">

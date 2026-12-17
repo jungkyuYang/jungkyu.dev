@@ -6,7 +6,7 @@ import { Text3D, Float, MeshTransmissionMaterial, useFont } from '@react-three/d
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 
-import { useLogoStore } from '@/shared/model/useLogoStore';
+import { DEFAULT_CONFIG, useLogoStore } from '@/shared/model/useLogoStore';
 
 const tempVec = new THREE.Vector3();
 const tempBox = new THREE.Box3();
@@ -43,7 +43,10 @@ export function LogoMesh({ responsiveScale = 1, dragDelta, isDragging, children 
   const isActive = useLogoStore((s) => s.isActive);
   const visuals = useLogoStore((s) => s.options.visuals);
   const physics = useLogoStore((s) => s.options.physics);
-  const font = useLogoStore((s) => s.options.font);
+  const font =
+    useLogoStore((s) => s.options.font) ??
+    DEFAULT_CONFIG.font ??
+    '/fonts/helvetiker_bold.typeface.json';
   const color = useLogoStore((s) => s.options.color);
 
   const fontData = useFont(font);

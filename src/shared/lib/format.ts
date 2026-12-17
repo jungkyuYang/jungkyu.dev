@@ -1,4 +1,4 @@
-const TECH_ALIAS_MAP = {
+const TECH_ALIAS_MAP: Record<string, string> = {
   'next.js': 'nextdotjs',
   'node.js': 'nodedotjs',
   'three.js': 'threedotjs',
@@ -7,9 +7,9 @@ const TECH_ALIAS_MAP = {
   'c#': 'csharp',
 };
 
-const cache = {};
+const cache: Record<string, string> = {};
 
-export const getTechIconUrl = (techName) => {
+export const getTechIconUrl = (techName: string | null | undefined): string | null => {
   if (!techName) return null;
 
   const normalizedName = techName.toLowerCase().trim();
@@ -28,7 +28,7 @@ export const getTechIconUrl = (techName) => {
   return url;
 };
 
-export const toUpper = (str) => {
+export const toUpper = (str: unknown): string => {
   if (!str || typeof str !== 'string') return '';
   return str.toUpperCase();
 };

@@ -1,10 +1,12 @@
 'use client';
 
+import type { ReactNode } from 'react';
+
 import { usePathname } from 'next/navigation';
 
 import { SiteFooter, SiteHeader } from './SiteHeader';
 
-export const LayoutContainer = ({ children }) => {
+export const LayoutContainer = ({ children }: { children: ReactNode }) => {
   const pathname = usePathname();
 
   if (pathname === '/') {

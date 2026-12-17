@@ -1,10 +1,18 @@
 'use client'; // 클라이언트 컴포넌트 선언
 
+import type { ReactNode } from 'react';
+
 import { motion } from 'framer-motion';
 
 import { cn } from '@/shared/lib/utils';
 
-export const BentoCard = ({ children, span, className = '' }) => {
+interface BentoCardProps {
+  children?: ReactNode;
+  span?: string;
+  className?: string;
+}
+
+export const BentoCard = ({ children, span, className = '' }: BentoCardProps) => {
   return (
     <motion.div
       // 1. 초기 상태 및 등장 애니메이션

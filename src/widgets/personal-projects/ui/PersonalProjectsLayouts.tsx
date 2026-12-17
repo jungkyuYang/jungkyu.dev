@@ -1,4 +1,10 @@
-export const PersonalProjectsRoot = ({ children }) => (
+import type { ReactNode } from 'react';
+
+interface PersonalProjectsLayoutProps {
+  children: ReactNode;
+}
+
+export const PersonalProjectsRoot = ({ children }: PersonalProjectsLayoutProps) => (
   // 🌟 마음에 드셨던 테두리 스타일을 Root 레이아웃에 직접 이식합니다.
   <section className="relative rounded-xl border-2 border-dashed border-emerald-500/30 p-4">
     {/* Debug 텍스트 대신 세련된 라벨로 활용할 수도 있습니다 */}
@@ -9,11 +15,11 @@ export const PersonalProjectsRoot = ({ children }) => (
   </section>
 );
 
-export const PersonalProjectsHeaderArea = ({ children }) => (
+export const PersonalProjectsHeaderArea = ({ children }: PersonalProjectsLayoutProps) => (
   <header className="mb-8 flex items-center gap-2">{children}</header>
 );
 
-export const PersonalProjectsGrid = ({ children }) => (
+export const PersonalProjectsGrid = ({ children }: PersonalProjectsLayoutProps) => (
   <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">{children}</div>
 );
 

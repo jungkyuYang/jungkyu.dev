@@ -1,25 +1,47 @@
-export const formatActivitySummary = (recentUserActivity) => {
+import type { GitHubEvent } from '@/shared/api/data';
+
+type ActivitySummaryKey =
+  | 'commits'
+  | 'reviews'
+  | 'commentsCreated'
+  | 'commentsEdited'
+  | 'prsOpened'
+  | 'prsMerged'
+  | 'tags'
+  | 'branches';
+
+type ActivitySummary = Partial<Record<ActivitySummaryKey, number>>;
+
+const isMergedPullRequest = (pullRequest: unknown): boolean =>
+  typeof pullRequest === 'object' &&
+  pullRequest !== null &&
+  'merged' in pullRequest &&
+  Boolean((pullRequest as { merged?: unknown }).merged);
+
+export const formatActivitySummary = (recentUserActivity?: GitHubEvent[] | null): string | null => {
   if (!recentUserActivity || recentUserActivity.length === 0) return null;
 
-  const activitySummary = recentUserActivity.reduce((acc, activity) => {
+  const activitySummary = recentUserActivity.reduce<ActivitySummary>((acc, activity) => {
+    const payload = activity.payload;
     if (activity.type === 'PushEvent') {
-      acc.commits = (acc.commits || 0) + (activity.payload.size || 0);
+      const size = typeof payload?.size === 'number' ? payload.size : 0;
+      acc.commits = (acc.commits || 0) + size;
     } else if (activity.type === 'PullRequestReviewEvent') {
       acc.reviews = (acc.reviews || 0) + 1;
     } else if (activity.type === 'IssueCommentEvent') {
-      if (activity.payload.action === 'created') {
+      if (payload?.action === 'created') {
         acc.commentsCreated = (acc.commentsCreated || 0) + 1;
-      } else if (activity.payload.action === 'edited') {
+      } else if (payload?.action === 'edited') {
         acc.commentsEdited = (acc.commentsEdited || 0) + 1;
       }
     } else if (activity.type === 'PullRequestEvent') {
-      if (activity.payload.action === 'opened') {
+      if (payload?.action === 'opened') {
         acc.prsOpened = (acc.prsOpened || 0) + 1;
-      } else if (activity.payload.action === 'closed' && activity.payload.pull_request.merged) {
+      } else if (payload?.action === 'closed' && isMergedPullRequest(payload.pull_request)) {
         acc.prsMerged = (acc.prsMerged || 0) + 1;
       }
     } else if (activity.type === 'CreateEvent') {
-      if (activity.payload.ref_type === 'tag') {
+      if (payload?.ref_type === 'tag') {
         acc.tags = (acc.tags || 0) + 1;
       } else {
         acc.branches = (acc.branches || 0) + 1;
@@ -29,7 +51,7 @@ export const formatActivitySummary = (recentUserActivity) => {
     return acc;
   }, {});
 
-  const activitySummaryString = Object.keys(activitySummary)
+  const activitySummaryString = (Object.keys(activitySummary) as ActivitySummaryKey[])
     .map((key) => {
       const value = activitySummary[key];
       if (key === 'commits' && value) {

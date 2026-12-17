@@ -1,4 +1,4 @@
-import type { ComponentType } from 'react';
+import type { ComponentType, CSSProperties } from 'react';
 
 import { TECH_ICON_CONFIG } from '@/shared/lib/tech-Icons';
 
@@ -11,7 +11,7 @@ export const TechIcon = ({
   ...props
 }: {
   name?: string;
-  icon?: ComponentType<{ className?: string; style?: React.CSSProperties }>;
+  icon?: ComponentType<{ className?: string; style?: CSSProperties }>;
   color?: string;
   size?: string | number;
   className?: string;

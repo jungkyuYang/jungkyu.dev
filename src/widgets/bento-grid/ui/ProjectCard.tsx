@@ -1,6 +1,18 @@
 import React from 'react';
 
-export const ProjectCard = ({ project }) => {
+export interface BentoProjectCardItem {
+  id?: string;
+  title: string;
+  period: string;
+  techStack: string[];
+  deployUrl?: string;
+}
+
+interface ProjectCardProps {
+  project?: BentoProjectCardItem;
+}
+
+export const ProjectCard = ({ project }: ProjectCardProps) => {
   if (!project) return null;
 
   return (

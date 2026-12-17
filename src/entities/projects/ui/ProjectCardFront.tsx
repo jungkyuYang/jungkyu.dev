@@ -1,10 +1,20 @@
+import type { ReactNode } from 'react';
+
+export interface ProjectCardFrontProps {
+  header?: ReactNode;
+  title: ReactNode;
+  description?: ReactNode;
+  content?: ReactNode;
+  footer?: ReactNode;
+}
+
 export const ProjectCardFront = ({
   header, // 날짜, 별점 등 메타 정보
   title, // 프로젝트 제목
   description, // 프로젝트 상세 설명
   content, // 기술 스택 캐러셀 등 핵심 콘텐츠
   footer, // 하단 지표 정보
-}) => {
+}: ProjectCardFrontProps) => {
   return (
     <article className="effect-glow relative flex h-full flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white p-6 transition-colors md:p-8 dark:border-zinc-800 dark:bg-zinc-900">
       {/* 상단 글로우 포인트 바 */}

@@ -1,12 +1,27 @@
 'use client';
 
+import type { MouseEvent, ReactNode } from 'react';
+
 import { FaGithub, FaInstagram, FaLinkedin, FaCheck } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
 import { GoMail, GoPerson } from 'react-icons/go';
 
 import { useCopyToClipboard } from '@/shared/lib/hooks/use-copy-to-clipboard';
 
-const IconMap = {
+export interface SocialLinkItem {
+  name?: string;
+  label?: string;
+  link: string;
+  iconType?: string;
+  icon?: string;
+  color?: string;
+}
+
+interface ContactProps {
+  socialLinks?: SocialLinkItem[];
+}
+
+const IconMap: Record<string, ReactNode> = {
   mail: <GoMail size={22} />,
   github: <FaGithub size={22} />,
   linkedin: <FaLinkedin size={22} />,
@@ -15,11 +30,12 @@ const IconMap = {
   link: <GoPerson size={22} />,
 };
 
-export const Contact = ({ socialLinks = [] }) => {
+export const Contact = ({ socialLinks = [] }: ContactProps) => {
   const { isCopied, copy } = useCopyToClipboard();
 
-  const handleAction = (e, item) => {
-    if (item.name === 'Email') {
+  const handleAction = (_e: MouseEvent<HTMLAnchorElement>, item: SocialLinkItem) => {
+    const itemName = item.name ?? item.label;
+    if (itemName === 'Email') {
       const email = item.link.replace('mailto:', '');
       copy(email);
     }
@@ -63,27 +79,31 @@ export const Contact = ({ socialLinks = [] }) => {
       {/* 2. Action Buttons: 버튼 디자인을 더 컴팩트하게 수정 */}
       <nav className="mt-auto">
         <ul className="mb-1 grid grid-cols-3 gap-2.5" role="list">
-          {socialLinks.map((item) => (
-            <li key={item.name}>
-              <a
-                href={item.link}
-                target={item.name === 'Email' ? undefined : '_blank'}
-                onClick={(e) => handleAction(e, item)}
-                rel="noopener noreferrer"
-                className={`relative flex aspect-square items-center justify-center rounded-[1.2rem] border border-zinc-200/50 bg-zinc-50 text-zinc-500 transition-all duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-1.5 hover:shadow-lg hover:shadow-zinc-900/5 dark:border-white/5 dark:bg-zinc-900/50 dark:text-zinc-400 ${item.color ? `${item.color} hover:border-transparent hover:text-white` : 'hover:bg-zinc-900 hover:text-white dark:hover:bg-zinc-100 dark:hover:text-zinc-900'} active:scale-90`}
-                aria-label={item.name === 'Email' ? `Copy email` : `Visit ${item.name}`}
-              >
-                <span className="relative z-10 transition-all duration-300">
-                  {isCopied && item.name === 'Email' ? (
-                    <FaCheck size={16} className="animate-in zoom-in text-white duration-300" />
-                  ) : (
-                    IconMap[item.iconType] || IconMap.link
-                  )}
-                </span>
-                <span className="sr-only">{item.name}</span>
-              </a>
-            </li>
-          ))}
+          {socialLinks.map((item) => {
+            const itemName = item.name ?? item.label ?? item.link;
+            const iconKey = item.iconType ?? item.icon ?? 'link';
+            return (
+              <li key={itemName}>
+                <a
+                  href={item.link}
+                  target={itemName === 'Email' ? undefined : '_blank'}
+                  onClick={(e) => handleAction(e, item)}
+                  rel="noopener noreferrer"
+                  className={`relative flex aspect-square items-center justify-center rounded-[1.2rem] border border-zinc-200/50 bg-zinc-50 text-zinc-500 transition-all duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-1.5 hover:shadow-lg hover:shadow-zinc-900/5 dark:border-white/5 dark:bg-zinc-900/50 dark:text-zinc-400 ${item.color ? `${item.color} hover:border-transparent hover:text-white` : 'hover:bg-zinc-900 hover:text-white dark:hover:bg-zinc-100 dark:hover:text-zinc-900'} active:scale-90`}
+                  aria-label={itemName === 'Email' ? `Copy email` : `Visit ${itemName}`}
+                >
+                  <span className="relative z-10 transition-all duration-300">
+                    {isCopied && itemName === 'Email' ? (
+                      <FaCheck size={16} className="animate-in zoom-in text-white duration-300" />
+                    ) : (
+                      IconMap[iconKey] || IconMap.link
+                    )}
+                  </span>
+                  <span className="sr-only">{itemName}</span>
+                </a>
+              </li>
+            );
+          })}
         </ul>
       </nav>
     </section>

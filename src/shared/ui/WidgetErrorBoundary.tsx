@@ -1,15 +1,19 @@
 'use client';
 
-import { startTransition } from 'react';
+import { startTransition, type ReactNode } from 'react';
 
 import { useRouter } from 'next/navigation';
 
-import { ErrorBoundary } from 'react-error-boundary';
+import { ErrorBoundary, type FallbackProps } from 'react-error-boundary';
+
+interface WidgetErrorFallbackProps extends FallbackProps {
+  title: string;
+}
 
 /**
  * 에러 발생 시 노출되는 전용 UI (Fallback)
  */
-const WidgetErrorFallback = ({ error, resetErrorBoundary, title }) => {
+const WidgetErrorFallback = ({ error, resetErrorBoundary, title }: WidgetErrorFallbackProps) => {
   const router = useRouter();
 
   const handleReset = () => {
@@ -19,6 +23,8 @@ const WidgetErrorFallback = ({ error, resetErrorBoundary, title }) => {
       resetErrorBoundary();
     });
   };
+
+  const errorMessage = error instanceof Error ? error.message : String(error);
 
   return (
     <section className="relative mb-20 rounded-xl border-2 border-dashed border-red-500/20 p-8 transition-colors hover:border-red-500/40">
@@ -32,7 +38,7 @@ const WidgetErrorFallback = ({ error, resetErrorBoundary, title }) => {
             {title} 데이터를 불러오지 못했습니다.
           </p>
           {process.env.NODE_ENV === 'development' && (
-            <p className="font-mono text-[10px] text-red-400">{error.message}</p>
+            <p className="font-mono text-[10px] text-red-400">{errorMessage}</p>
           )}
         </div>
 
@@ -47,10 +53,15 @@ const WidgetErrorFallback = ({ error, resetErrorBoundary, title }) => {
   );
 };
 
+interface WidgetErrorBoundaryProps {
+  children: ReactNode;
+  title: string;
+}
+
 /**
  * 서버 컴포넌트 위젯을 감싸서 에러를 격리하는 바운더리
  */
-export const WidgetErrorBoundary = ({ children, title }) => {
+export const WidgetErrorBoundary = ({ children, title }: WidgetErrorBoundaryProps) => {
   return (
     <ErrorBoundary FallbackComponent={(props) => <WidgetErrorFallback title={title} {...props} />}>
       {children}

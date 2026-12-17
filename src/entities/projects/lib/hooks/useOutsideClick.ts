@@ -1,6 +1,10 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type RefObject } from 'react';
 
-export function useOutsideClick(ref, handler, enabled = true) {
+export function useOutsideClick<T extends HTMLElement = HTMLElement>(
+  ref: RefObject<T | null>,
+  handler: (event: MouseEvent | TouchEvent) => void,
+  enabled = true,
+) {
   const handlerRef = useRef(handler);
 
   useEffect(() => {
@@ -10,9 +14,10 @@ export function useOutsideClick(ref, handler, enabled = true) {
   useEffect(() => {
     if (!enabled) return;
 
-    const listener = (event) => {
+    const listener = (event: MouseEvent | TouchEvent) => {
       // ref가 없거나 클릭된 타겟이 ref 내부에 있다면 무시
-      if (!ref.current || ref.current.contains(event.target)) return;
+      const target = event.target instanceof Node ? event.target : null;
+      if (!ref.current || (target && ref.current.contains(target))) return;
 
       handlerRef.current(event);
     };

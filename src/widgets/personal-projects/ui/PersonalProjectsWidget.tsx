@@ -9,7 +9,11 @@ const CONSTANT = {
   EMPTY_MESSAGE: '개인 프로젝트는 아직 등록하지 않았습니다 :D',
 };
 
-export const PersonalProjectsWidget = async ({ username }) => {
+export interface PersonalProjectsWidgetProps {
+  username: string;
+}
+
+export const PersonalProjectsWidget = async ({ username }: PersonalProjectsWidgetProps) => {
   // 1. 서버 사이드 데이터 패칭
   const { personalProjects } = await getProcessedProjects(username);
 

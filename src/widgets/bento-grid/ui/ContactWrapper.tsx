@@ -4,7 +4,11 @@ import { transformSocialLinks } from '@/shared/lib/github';
 
 import { Contact } from './Contact';
 
-export const ContactWrapper = async ({ username }) => {
+interface ContactWrapperProps {
+  username: string;
+}
+
+export const ContactWrapper = async ({ username }: ContactWrapperProps) => {
   // 1. 서비스에 정의된 fetcher 직접 사용 (Parallel Fetching)
   const [user, githubSocials] = await Promise.all([getUser(username), getSocialAccounts(username)]);
 

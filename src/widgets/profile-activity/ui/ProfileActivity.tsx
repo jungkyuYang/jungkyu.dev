@@ -4,7 +4,11 @@ import { ActivityLog } from './ActivityLog';
 import { OrganizationLinks } from './OrganizationLinks';
 import { formatActivitySummary } from '../lib/format-activity';
 
-export const ProfileActivity = async ({ username }) => {
+interface ProfileActivityProps {
+  username: string;
+}
+
+export const ProfileActivity = async ({ username }: ProfileActivityProps) => {
   const [orgResponse, recentUserActivity] = await Promise.all([
     getUserOrganizations(username),
     getRecentUserActivity(username),

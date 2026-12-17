@@ -4,7 +4,27 @@ import { useState, useEffect } from 'react';
 
 import { AreaChart, Area, Tooltip, ResponsiveContainer, YAxis, XAxis } from 'recharts';
 
-export const Analytics = ({ totalUsers, todayUsers, chartData }) => {
+export interface AnalyticsChartPoint {
+  rawDate?: string;
+  date: string;
+  users: number;
+}
+
+interface AnalyticsProps {
+  totalUsers?: number;
+  todayUsers?: number;
+  chartData?: AnalyticsChartPoint[];
+}
+
+interface CustomTickProps {
+  x?: number | string;
+  y?: number | string;
+  payload?: { value?: string | number };
+  index?: number;
+  visibleTicksCount?: number;
+}
+
+export const Analytics = ({ totalUsers, todayUsers, chartData }: AnalyticsProps) => {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -20,7 +40,13 @@ export const Analytics = ({ totalUsers, todayUsers, chartData }) => {
       ? [chartData[0].date, chartData[chartData.length - 1].date]
       : [];
 
-  const CustomTick = ({ x, y, payload, index, visibleTicksCount }) => {
+  const CustomTick = ({
+    x = 0,
+    y = 0,
+    payload,
+    index = 0,
+    visibleTicksCount = 0,
+  }: CustomTickProps) => {
     const isFirst = index === 0;
     const isLast = index === visibleTicksCount - 1;
 
@@ -36,7 +62,7 @@ export const Analytics = ({ totalUsers, todayUsers, chartData }) => {
           textAnchor={isFirst ? 'start' : isLast ? 'end' : 'middle'}
           className="select-none"
         >
-          {payload.value}
+          {payload?.value}
         </text>
       </g>
     );
@@ -88,7 +114,7 @@ export const Analytics = ({ totalUsers, todayUsers, chartData }) => {
                 tickLine={false}
                 ticks={dateTicks}
                 padding={{ left: 0, right: 0 }}
-                tick={(props: Record<string, unknown>) => (
+                tick={(props: CustomTickProps) => (
                   <CustomTick
                     x={props.x}
                     y={props.y}

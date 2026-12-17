@@ -3,9 +3,14 @@
 
 import { cn } from '@/shared/lib/utils';
 
-import { useSocialCard } from '../model/SocialCardContext';
+import { useSocialCard, type SocialCardItemData } from '../model/SocialCardContext';
 
-export const SocialCardItem = ({ item, canCopy = false }) => {
+export interface SocialCardItemProps {
+  item: SocialCardItemData;
+  canCopy?: boolean;
+}
+
+export const SocialCardItem = ({ item, canCopy = false }: SocialCardItemProps) => {
   const { isCopied } = useSocialCard();
   const isShowCopiedUI = canCopy && isCopied;
 

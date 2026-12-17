@@ -7,59 +7,174 @@ const MINUTES_5 = 60 * 5;
 const HOURS_1 = 60 * 60;
 const HOURS_12 = 60 * 60 * 12;
 
-// TODO: Implement option to switch between info for authenticated user and other users.
-export const getUser = cache(async (username) => {
-  console.log('Fetching user data for', username);
+export interface GitHubUser {
+  login?: string;
+  name?: string | null;
+  avatar_url?: string;
+  bio?: string | null;
+  email?: string | null;
+  blog?: string | null;
+  html_url?: string;
+  public_repos?: number;
+  followers?: number;
+  following?: number;
+  [key: string]: unknown;
+}
 
-  // 이제 딱 한 번만 호출되므로 타이머 경고가 사라집니다.
-  console.time(`getUser-${username}`);
+export interface GitHubSocialAccount {
+  provider: string;
+  url: string;
+}
 
-  const res = await fetch('https://api.github.com/users/' + username, {
-    headers: { Authorization: `Bearer ${process.env.GH_TOKEN}` },
+export interface GitHubRepo {
+  id?: number;
+  name: string;
+  full_name?: string;
+  description?: string | null;
+  html_url?: string;
+  homepage?: string | null;
+  live_url?: string;
+  language?: string | null;
+  stargazers_count?: number;
+  forks_count?: number;
+  fork?: boolean;
+  created_at?: string;
+  updated_at?: string;
+  pushed_at?: string;
+  topics?: string[];
+  owner?: {
+    login?: string;
+    avatar_url?: string;
+  };
+  [key: string]: unknown;
+}
+
+export interface GitHubOrganizationNode {
+  name: string | null;
+  websiteUrl: string | null;
+  url: string;
+  avatarUrl: string;
+  description: string | null;
+}
+
+export interface GitHubOrganizationsResponse {
+  data: {
+    user: {
+      organizations: {
+        nodes: GitHubOrganizationNode[];
+      };
+    } | null;
+  };
+}
+
+export interface GitHubEvent {
+  id?: string;
+  type?: string;
+  created_at?: string;
+  repo?: {
+    id?: number;
+    name?: string;
+    url?: string;
+  };
+  payload?: {
+    commits?: Array<{ message?: string }>;
+    action?: string;
+    ref?: string;
+    [key: string]: unknown;
+  };
+  [key: string]: unknown;
+}
+
+interface NextjsReleaseInfo {
+  tagName?: string;
+  updatedAt?: string;
+}
+
+interface TrafficViewEntry {
+  timestamp: string;
+  uniques: number;
+}
+
+interface DependabotAlert {
+  state: string;
+  security_advisory: {
+    severity: string;
+  };
+}
+
+const getGitHubHeaders = (): HeadersInit => {
+  const token = process.env.GH_TOKEN;
+  return token ? { Authorization: `Bearer ${token}` } : {};
+};
+
+const extractNextLink = (linkHeader: string | null): string | undefined => {
+  if (!linkHeader) return undefined;
+  return linkHeader.split(',').find((link) => link.includes('rel="next"'));
+};
+
+export const getUser = cache(async (username: string): Promise<GitHubUser> => {
+  const res = await fetch(`https://api.github.com/users/${encodeURIComponent(username)}`, {
+    headers: getGitHubHeaders(),
     next: { revalidate },
   });
 
-  console.timeEnd(`getUser-${username}`);
+  if (!res.ok) {
+    console.error('GitHub API returned an error for user.', res.status, res.statusText);
+    return {};
+  }
 
-  return res.json();
+  return (await res.json()) as GitHubUser;
 });
 
-export async function getRepos(username) {
-  console.log('Fetching repos for', username);
-  console.time('getRepos');
-  const res = await fetch('https://api.github.com/users/' + username + '/repos', {
-    headers: { Authorization: `Bearer ${process.env.GH_TOKEN}` },
+export async function getRepos(username: string): Promise<GitHubRepo[]> {
+  const res = await fetch(`https://api.github.com/users/${encodeURIComponent(username)}/repos`, {
+    headers: getGitHubHeaders(),
     next: { revalidate: HOURS_1 },
   });
   if (!res.ok) {
     console.error('GitHub API returned an error.', res.status, res.statusText);
     return [];
   }
-  console.timeEnd('getRepos');
-  return res.json();
+  const data: unknown = await res.json();
+  return Array.isArray(data) ? (data as GitHubRepo[]) : [];
 }
 
-export async function getSocialAccounts(username) {
-  console.log('Fetching social accounts for', username);
-  console.time('getSocialAccounts');
-  const res = await fetch('https://api.github.com/users/' + username + '/social_accounts', {
-    headers: { Authorization: `Bearer ${process.env.GH_TOKEN}` },
-    next: { revalidate: HOURS_12 },
-  });
-  console.timeEnd('getSocialAccounts');
-  return res.json();
+export async function getSocialAccounts(username: string): Promise<GitHubSocialAccount[]> {
+  const res = await fetch(
+    `https://api.github.com/users/${encodeURIComponent(username)}/social_accounts`,
+    {
+      headers: getGitHubHeaders(),
+      next: { revalidate: HOURS_12 },
+    },
+  );
+  if (!res.ok) {
+    console.error('GitHub API returned an error for social accounts.', res.status, res.statusText);
+    return [];
+  }
+  const data: unknown = await res.json();
+  return Array.isArray(data) ? (data as GitHubSocialAccount[]) : [];
 }
 
 export const getPinnedRepos = unstable_cache(
-  async (username) => {
-    console.log('Fetching pinned repos for', username);
-    console.time('getPinnedRepos');
+  async (username: string): Promise<string[]> => {
     try {
       const res = await fetch('https://api.github.com/graphql', {
         method: 'POST',
-        headers: { Authorization: `Bearer ${process.env.GH_TOKEN}` },
+        headers: {
+          'Content-Type': 'application/json',
+          ...getGitHubHeaders(),
+        },
         body: JSON.stringify({
-          query: `{user(login: "${username}") {pinnedItems(first: 6, types: REPOSITORY) {nodes {... on Repository {name}}}}}`,
+          query: `query($login: String!) {
+            user(login: $login) {
+              pinnedItems(first: 6, types: REPOSITORY) {
+                nodes {
+                  ... on Repository { name }
+                }
+              }
+            }
+          }`,
+          variables: { login: username },
         }),
       });
 
@@ -68,18 +183,16 @@ export const getPinnedRepos = unstable_cache(
         return [];
       }
 
-      const pinned = await res.json();
-      console.timeEnd('getPinnedRepos');
+      const pinned = (await res.json()) as {
+        data?: { user?: { pinnedItems?: { nodes?: Array<{ name?: string }> } } };
+      };
 
-      // [핵심 수정] Optional Chaining을 사용하여 user가 null일 경우에도 에러가 나지 않게 함
       const nodes = pinned?.data?.user?.pinnedItems?.nodes;
-
       if (!nodes) {
-        console.warn(`No pinned items or user found for: ${username}`);
         return [];
       }
 
-      return nodes.map((node) => node.name);
+      return nodes.map((node) => node.name).filter((name): name is string => Boolean(name));
     } catch (error) {
       console.error('getPinnedRepos unexpected error:', error);
       return [];
@@ -89,117 +202,135 @@ export const getPinnedRepos = unstable_cache(
   { revalidate: HOURS_12 },
 );
 
+const EMPTY_ORGS: GitHubOrganizationsResponse = {
+  data: { user: { organizations: { nodes: [] } } },
+};
+
 export const getUserOrganizations = unstable_cache(
-  async (username) => {
-    console.log('Fetching organizations for', username);
-    console.time('getUserOrganizations');
+  async (username: string): Promise<GitHubOrganizationsResponse> => {
     try {
       const res = await fetch('https://api.github.com/graphql', {
         method: 'POST',
-        headers: { Authorization: `Bearer ${process.env.GH_TOKEN}` },
+        headers: {
+          'Content-Type': 'application/json',
+          ...getGitHubHeaders(),
+        },
         body: JSON.stringify({
-          query: `{user(login: "${username}") {organizations(first: 6) {nodes {name,websiteUrl,url,avatarUrl,description}}}}`,
+          query: `query($login: String!) {
+            user(login: $login) {
+              organizations(first: 6) {
+                nodes { name websiteUrl url avatarUrl description }
+              }
+            }
+          }`,
+          variables: { login: username },
         }),
       });
 
-      const orgs = await res.json();
-      console.timeEnd('getUserOrganizations');
+      const orgs = (await res.json()) as GitHubOrganizationsResponse;
 
       if (!res.ok) {
         console.error('GitHub graphql returned an error.', res.status, res.statusText, orgs);
-        return { data: { user: { organizations: { nodes: [] } } } };
+        return EMPTY_ORGS;
       }
 
-      // [핵심 수정] 유저 정보가 없을 경우 빈 구조 반환하여 하단 렌더링 에러 방지
       if (!orgs?.data?.user) {
-        return { data: { user: { organizations: { nodes: [] } } } };
+        return EMPTY_ORGS;
       }
 
       return orgs;
     } catch (error) {
       console.error('getUserOrganizations unexpected error:', error);
-      return { data: { user: { organizations: { nodes: [] } } } };
+      return EMPTY_ORGS;
     }
   },
   ['getUserOrganizations'],
   { revalidate: HOURS_12 },
 );
 
-export const getVercelProjects = async () => {
+export const getVercelProjects = async (): Promise<{
+  projects: Array<Record<string, unknown>>;
+}> => {
   if (!process.env.VC_TOKEN) {
-    console.log('No Vercel token found - no projects will be shown.');
     return { projects: [] };
   }
-  console.log('Fetching Vercel projects');
-  console.time('getVercelProjects');
   const res = await fetch('https://api.vercel.com/v9/projects', {
     headers: { Authorization: `Bearer ${process.env.VC_TOKEN}` },
     next: { revalidate: HOURS_12 },
   });
-  console.timeEnd('getVercelProjects');
-  // eg. expired token.
   if (!res.ok) {
     console.error('Vercel API returned an error.', res.status, res.statusText);
     return { projects: [] };
   }
-  return res.json();
+  return (await res.json()) as { projects: Array<Record<string, unknown>> };
 };
 
 /** Cache revalidated every 12 hours. */
 export const getNextjsLatestRelease = unstable_cache(
-  async () => {
+  async (): Promise<NextjsReleaseInfo> => {
     const res = await fetch('https://api.github.com/graphql', {
       method: 'POST',
-      headers: { Authorization: `Bearer ${process.env.GH_TOKEN}` },
+      headers: {
+        'Content-Type': 'application/json',
+        ...getGitHubHeaders(),
+      },
       next: { revalidate: HOURS_12 },
       body: JSON.stringify({
         query: `{
-                repository(name: "next.js", owner: "vercel") {
-                    latestRelease {
-                        tagName
-                        updatedAt
-                    }
-                }
-            }`,
+          repository(name: "next.js", owner: "vercel") {
+            latestRelease {
+              tagName
+              updatedAt
+            }
+          }
+        }`,
       }),
     });
     if (!res.ok) {
       console.error('GitHub API returned an error.', res.status, res.statusText);
       return {};
     }
-    const nextjsLatest = await res.json();
-
-    const result = {
-      tagName: nextjsLatest.data.repository.latestRelease.tagName.replace('v', ''),
-      updatedAt: nextjsLatest.data.repository.latestRelease.updatedAt,
+    const nextjsLatest = (await res.json()) as {
+      data?: { repository?: { latestRelease?: { tagName?: string; updatedAt?: string } } };
     };
-    return result;
+    const latest = nextjsLatest.data?.repository?.latestRelease;
+    if (!latest?.tagName) return {};
+
+    return {
+      tagName: latest.tagName.replace('v', ''),
+      updatedAt: latest.updatedAt,
+    };
   },
   ['getNextjsLatestRelease'],
   { revalidate: HOURS_1 },
 );
 
 export const getRepositoryPackageJson = unstable_cache(
-  async (username, reponame) => {
+  async (username: string, reponame: string): Promise<Record<string, unknown> | null> => {
     const res = await fetch('https://api.github.com/graphql', {
       method: 'POST',
-      headers: { Authorization: `Bearer ${process.env.GH_TOKEN}` },
+      headers: {
+        'Content-Type': 'application/json',
+        ...getGitHubHeaders(),
+      },
       body: JSON.stringify({
-        query: `{
-                repository(name: "${reponame}", owner: "${username}") {
-                    object(expression: "HEAD:package.json") {
-                        ... on Blob {
-                            text
-                        }
-                    }
-                }
-            }`,
+        query: `query($owner: String!, $name: String!) {
+          repository(name: $name, owner: $owner) {
+            object(expression: "HEAD:package.json") {
+              ... on Blob { text }
+            }
+          }
+        }`,
+        variables: { owner: username, name: reponame },
       }),
     });
-    const response = await res.json();
+    const response = (await res.json()) as {
+      data?: { repository?: { object?: { text?: string } } };
+    };
     try {
-      const packageJson = JSON.parse(response.data.repository.object.text);
-      return packageJson;
+      const rawText = response.data?.repository?.object?.text;
+      if (!rawText) return null;
+      return JSON.parse(rawText) as Record<string, unknown>;
     } catch (error) {
       console.error('Error parsing package.json', username, reponame, error);
       return null;
@@ -209,116 +340,100 @@ export const getRepositoryPackageJson = unstable_cache(
   { revalidate: HOURS_1 },
 );
 
-export const getRecentUserActivity = async (username) => {
-  console.log('Fetching recent activity for', username);
-
-  // 레이블에 username을 추가하여 유니크하게 만듭니다.
-  const timerLabel = `getRecentUserActivity-${username}-${Math.random().toString(36).slice(2, 7)}`;
-  console.time(timerLabel);
-
-  const res = await fetch('https://api.github.com/users/' + username + '/events?per_page=100', {
-    headers: { Authorization: `Bearer ${process.env.GH_TOKEN}` },
+export const getRecentUserActivity = async (username: string): Promise<GitHubEvent[]> => {
+  const encodedUser = encodeURIComponent(username);
+  const res = await fetch(`https://api.github.com/users/${encodedUser}/events?per_page=100`, {
+    headers: getGitHubHeaders(),
     next: { revalidate: MINUTES_5 },
   });
-  const response = await res.json();
-  // Check pagination
-  if (res.headers.get('link')) {
-    let page = 2;
-    let nextLink = res.headers
-      .get('link')
-      .split(',')
-      .find((link) => link.includes('rel="next"'));
-    while (nextLink) {
-      const nextRes = await fetch(
-        'https://api.github.com/users/' + username + '/events?per_page=100&page=' + page,
-        {
-          headers: { Authorization: `Bearer ${process.env.GH_TOKEN}` },
-          next: { revalidate: MINUTES_5 },
-        },
-      );
-      const nextResponse = await nextRes.json();
-      response.push(...nextResponse);
-      nextLink = nextRes.headers
-        .get('link')
-        .split(',')
-        .find((link) => link.includes('rel="next"'));
-      page++;
-    }
-  }
+  const firstPage: unknown = await res.json();
 
-  if (!res.ok) {
-    console.error('GitHub API /users returned an error.', res.status, res.statusText, response);
+  if (!res.ok || !Array.isArray(firstPage)) {
+    console.error('GitHub API /users returned an error.', res.status, res.statusText, firstPage);
     return [];
   }
-  console.timeEnd(timerLabel);
-  return response;
+
+  const events: GitHubEvent[] = [...(firstPage as GitHubEvent[])];
+  let nextLink = extractNextLink(res.headers.get('link'));
+  let page = 2;
+
+  while (nextLink) {
+    const nextRes = await fetch(
+      `https://api.github.com/users/${encodedUser}/events?per_page=100&page=${page}`,
+      {
+        headers: getGitHubHeaders(),
+        next: { revalidate: MINUTES_5 },
+      },
+    );
+    if (!nextRes.ok) break;
+    const nextResponse: unknown = await nextRes.json();
+    if (!Array.isArray(nextResponse)) break;
+    events.push(...(nextResponse as GitHubEvent[]));
+    nextLink = extractNextLink(nextRes.headers.get('link'));
+    page++;
+  }
+
+  return events;
 };
 
-export const getTrafficPageViews = async (username, reponame) => {
+export const getTrafficPageViews = async (
+  username: string,
+  reponame: string,
+): Promise<{ sumUniques: number; todayUniques: number }> => {
   const res = await fetch(
-    'https://api.github.com/repos/' + username + '/' + reponame + '/traffic/views',
+    `https://api.github.com/repos/${encodeURIComponent(username)}/${encodeURIComponent(reponame)}/traffic/views`,
     {
-      headers: { Authorization: `Bearer ${process.env.GH_TOKEN}` },
+      headers: getGitHubHeaders(),
       next: { revalidate: HOURS_1 },
     },
   );
-  const response = await res.json();
+  const response = (await res.json()) as { uniques?: number; views?: TrafficViewEntry[] };
 
   const sumUniques = response.uniques || 0;
-
-  // Today date in format YYYY-MM-DD.
   const today = new Date().toISOString().slice(0, 10);
-  // Last day with at least one view.
   const todayUniques = response.views?.find((day) => day.timestamp.startsWith(today))?.uniques || 0;
 
   return { sumUniques, todayUniques };
 };
 
 export const getDependabotAlerts = unstable_cache(
-  async (username, reponame) => {
+  async (username: string, reponame: string): Promise<Record<string, number>> => {
     const res = await fetch(
-      'https://api.github.com/repos/' + username + '/' + reponame + '/dependabot/alerts',
+      `https://api.github.com/repos/${encodeURIComponent(username)}/${encodeURIComponent(reponame)}/dependabot/alerts`,
       {
-        headers: { Authorization: `Bearer ${process.env.GH_TOKEN}` },
+        headers: getGitHubHeaders(),
         next: { revalidate: HOURS_12 },
       },
     );
 
-    const response = await res.json();
-
-    // Id dependabot is not enabled, the response will be an object, not an array.
-    if (response.length === undefined) {
-      return [];
+    const response: unknown = await res.json();
+    if (!Array.isArray(response)) {
+      return {};
     }
-    const openAlertsBySeverity = response.reduce((acc, alert) => {
+
+    return (response as DependabotAlert[]).reduce<Record<string, number>>((acc, alert) => {
       if (alert.state === 'open') {
-        acc[alert.security_advisory.severity] = acc[alert.security_advisory.severity]
-          ? acc[alert.security_advisory.severity] + 1
-          : 1;
+        const severity = alert.security_advisory.severity;
+        acc[severity] = (acc[severity] ?? 0) + 1;
       }
       return acc;
     }, {});
-
-    return openAlertsBySeverity;
   },
   ['getDependabotAlerts'],
   { revalidate: HOURS_12 },
 );
 
-/**
- * Determines if a repository is using Next.js App Router or legacy pages/_app.jsx. Or both.
- * Using unstable_cache because fetch calls are not cached when failing. This is the case when eg _app.jsx is not found.
- * @param {*} repoOwner GitHub username
- * @param {string} repoName repository name
- * @returns Object with two booleans: isRouterPages and isRouterApp
- */
 export const checkAppJsxExistence = unstable_cache(
-  async (repoOwner, repoName) => {
-    const urlPagesApp = `https://api.github.com/repos/${repoOwner}/${repoName}/contents/pages/_app.jsx`;
-    // TODO: Add more possible ways to check for App Router.
-    const urlAppLayout = `https://api.github.com/repos/${repoOwner}/${repoName}/contents/app/layout.jsx`;
+  async (
+    repoOwner: string,
+    repoName: string,
+  ): Promise<{ isRouterPages: boolean; isRouterApp: boolean }> => {
+    const owner = encodeURIComponent(repoOwner);
+    const repo = encodeURIComponent(repoName);
+    const urlPagesApp = `https://api.github.com/repos/${owner}/${repo}/contents/pages/_app.jsx`;
+    const urlAppLayout = `https://api.github.com/repos/${owner}/${repo}/contents/app/layout.jsx`;
 
-    const res = {
+    const result = {
       isRouterPages: false,
       isRouterApp: false,
     };
@@ -326,52 +441,44 @@ export const checkAppJsxExistence = unstable_cache(
     try {
       const [isPagesRes, isAppLayoutRes] = await Promise.all([
         fetch(urlPagesApp, {
-          headers: { Authorization: `Bearer ${process.env.GH_TOKEN}` },
+          headers: getGitHubHeaders(),
           next: { revalidate: HOURS_1 },
         }),
         fetch(urlAppLayout, {
-          headers: { Authorization: `Bearer ${process.env.GH_TOKEN}` },
+          headers: getGitHubHeaders(),
           next: { revalidate: HOURS_1 },
         }),
       ]);
 
       if (isPagesRes.status === 200) {
-        res.isRouterPages = true;
+        result.isRouterPages = true;
       }
 
       if (isAppLayoutRes.status === 200) {
-        res.isRouterApp = true;
+        result.isRouterApp = true;
       }
     } catch (error) {
-      console.error(`Error checking _app.jsx existence in ${repoName}: ${error.message}`);
+      const message = error instanceof Error ? error.message : String(error);
+      console.error(`Error checking _app.jsx existence in ${repoName}: ${message}`);
     }
 
-    return res;
+    return result;
   },
   ['checkAppJsxExistence'],
   { revalidate: HOURS_1 },
 );
 
-export const getOrgRepos = cache(async (orgName) => {
-  const timerLabel = `getOrgRepos:${orgName}`;
+export const getOrgRepos = cache(async (orgName: string): Promise<GitHubRepo[]> => {
+  const res = await fetch(`https://api.github.com/orgs/${encodeURIComponent(orgName)}/repos`, {
+    headers: getGitHubHeaders(),
+    next: { revalidate: HOURS_1 },
+  });
 
-  console.log('Fetching repos for organization:', orgName);
-  console.time(timerLabel);
-
-  try {
-    const res = await fetch(`https://api.github.com/orgs/${orgName}/repos`, {
-      headers: { Authorization: `Bearer ${process.env.GH_TOKEN}` },
-      next: { revalidate: HOURS_1 }, // 3600초 등 정의된 상수 사용
-    });
-
-    if (!res.ok) {
-      console.error('GitHub API returned an error for org repos.', res.status, res.statusText);
-      return [];
-    }
-
-    return await res.json();
-  } finally {
-    // 🌟 에러가 나더라도 타이머는 종료되도록 finally에서 처리
-    console.timeEnd(timerLabel);
+  if (!res.ok) {
+    console.error('GitHub API returned an error for org repos.', res.status, res.statusText);
+    return [];
   }
+
+  const data: unknown = await res.json();
+  return Array.isArray(data) ? (data as GitHubRepo[]) : [];
 });

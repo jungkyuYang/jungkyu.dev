@@ -2,7 +2,12 @@
 
 import { useMemo } from 'react';
 
-export const usePdfPreview = (pdfUrl) => {
+export interface PdfPreviewContextValue {
+  pdfUrl: string;
+  workerUrl: string;
+}
+
+export const usePdfPreview = (pdfUrl: string): PdfPreviewContextValue => {
   const pdfData = useMemo(
     () => ({
       pdfUrl,

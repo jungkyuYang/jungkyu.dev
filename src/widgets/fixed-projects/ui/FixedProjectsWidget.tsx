@@ -10,7 +10,15 @@ const CONSTANT = {
   EMPTY_MESSAGE: '등록된 프로젝트가 없습니다.',
 };
 
-export const FixedProjectsWidget = async ({ username, isPublic = false }) => {
+export interface FixedProjectsWidgetProps {
+  username: string;
+  isPublic?: boolean;
+}
+
+export const FixedProjectsWidget = async ({
+  username,
+  isPublic = false,
+}: FixedProjectsWidgetProps) => {
   // 1. 데이터 가져오기 (서비스 로직에서 분기 처리됨)
   const { fixedProjects, allProjects } = await getProcessedProjects(username);
 

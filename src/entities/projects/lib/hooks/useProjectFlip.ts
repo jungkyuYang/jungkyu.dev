@@ -1,6 +1,18 @@
-import { useState, useEffect } from 'react';
+import {
+  useState,
+  useEffect,
+  type Dispatch,
+  type MouseEvent,
+  type RefObject,
+  type SetStateAction,
+} from 'react';
 
-export function useProjectFlip(cardRef, isFlipped, setIsFlipped) {
+export function useProjectFlip<T extends HTMLElement = HTMLElement>(
+  cardRef: RefObject<T | null>,
+  isFlipped: boolean,
+  setIsFlipped: Dispatch<SetStateAction<boolean>>,
+) {
+  void cardRef;
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
@@ -10,8 +22,8 @@ export function useProjectFlip(cardRef, isFlipped, setIsFlipped) {
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
-  const handleToggle = (e) => {
-    if (e.target.closest('button') || e.target.closest('a')) {
+  const handleToggle = (e: MouseEvent<HTMLElement>) => {
+    if (e.target instanceof Element && (e.target.closest('button') || e.target.closest('a'))) {
       return;
     }
 

@@ -1,15 +1,29 @@
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState, useRef, type ReactNode } from 'react';
 
 import { cn } from '@/shared/lib/utils';
 import { TechIcon } from '@/shared/ui';
 import Carousel from '@/shared/ui/Carousel';
 
-import { ProjectCardBack } from './ProjectCardBack';
+import { ProjectCardBack, type ProjectCardButton } from './ProjectCardBack';
 import { ProjectCardFront } from './ProjectCardFront';
 import { useOutsideClick } from '../lib/hooks/useOutsideClick';
 import { useProjectFlip } from '../lib/hooks/useProjectFlip';
+
+export interface ProjectCardEntityProject {
+  title: string;
+  description?: string;
+  techStack?: string[];
+}
+
+export interface ProjectCardEntityProps {
+  project: ProjectCardEntityProject;
+  header?: ReactNode;
+  footer?: ReactNode;
+  buttons?: ProjectCardButton[];
+  backTitle?: string;
+}
 
 // 🌟 backTitle props 추가
 export default function ProjectCardEntity({
@@ -18,9 +32,9 @@ export default function ProjectCardEntity({
   footer,
   buttons,
   backTitle, // 기본값을 설정해두면 편리합니다.
-}) {
+}: ProjectCardEntityProps) {
   const [isFlipped, setIsFlipped] = useState(false);
-  const cardRef = useRef(null);
+  const cardRef = useRef<HTMLLIElement>(null);
 
   const { isMobile, handleToggle } = useProjectFlip(cardRef, isFlipped, setIsFlipped);
   useOutsideClick(cardRef, () => setIsFlipped(false), isMobile && isFlipped);

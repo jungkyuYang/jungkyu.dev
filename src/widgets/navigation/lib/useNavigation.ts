@@ -7,7 +7,27 @@ import { useSearchParams, usePathname } from 'next/navigation';
 
 import data from '@/shared/constants/data.json';
 
-export const useNavigation = () => {
+export interface NavigationMenuItem {
+  label: string;
+  path: string;
+}
+
+export interface TryYourselfLink {
+  href: string;
+  label: string;
+}
+
+export interface NavigationContextValue {
+  username: string;
+  avatarUrl: string;
+  usernameFromQuery: string | null;
+  getHref: (path: string) => string;
+  pathname: string;
+  menuItems: NavigationMenuItem[];
+  tryYourself: TryYourselfLink;
+}
+
+export const useNavigation = (): NavigationContextValue => {
   const searchParams = useSearchParams();
   const pathname = usePathname();
 
@@ -26,7 +46,7 @@ export const useNavigation = () => {
 
   // 2. 경로 생성 함수 (메뉴 이동 시 유저 정보를 유지하기 위함)
   const getHref = useCallback(
-    (path) => {
+    (path: string): string => {
       // 💡 여기서도 키값을 'username'으로 맞춰서 링크 생성
       return path + (usernameFromQuery ? `?username=${usernameFromQuery}` : '');
     },

@@ -2,7 +2,7 @@ import { useState, useCallback, useRef, useEffect } from 'react';
 
 export const useCopyToClipboard = (duration = 1500) => {
   const [isCopied, setIsCopied] = useState(false);
-  const timeoutRef = useRef(null); // 타이머 관리를 위한 ref
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null); // 타이머 관리를 위한 ref
 
   const copy = useCallback(
     async (text: string, callback?: () => void) => {

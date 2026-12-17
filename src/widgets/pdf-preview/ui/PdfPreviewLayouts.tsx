@@ -1,7 +1,13 @@
+import type { ReactNode } from 'react';
+
+interface PdfPreviewLayoutProps {
+  children: ReactNode;
+}
+
 /**
  * PDF 위젯의 전체 프레임 (구획)
  */
-export const PdfPreviewRoot = ({ children }) => (
+export const PdfPreviewRoot = ({ children }: PdfPreviewLayoutProps) => (
   <section className="mb-12 overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm">
     {children}
   </section>
@@ -10,14 +16,14 @@ export const PdfPreviewRoot = ({ children }) => (
 /**
  * PDF 뷰어 영역 (메인 콘텐츠)
  */
-export const PdfPreviewPdfViewerContainer = ({ children }) => (
+export const PdfPreviewPdfViewerContainer = ({ children }: PdfPreviewLayoutProps) => (
   <div className="relative h-[500px] w-full overflow-hidden bg-zinc-50 md:h-[70vh]">{children}</div>
 );
 
 /**
  * 하단 정보 및 액션 바 (섹션 푸터)
  */
-export const PdfPreviewPdfBottomBar = ({ children }) => (
+export const PdfPreviewPdfBottomBar = ({ children }: PdfPreviewLayoutProps) => (
   <footer className="flex items-center justify-between border-t border-zinc-200 bg-zinc-50/50 px-5 py-3">
     {children}
   </footer>

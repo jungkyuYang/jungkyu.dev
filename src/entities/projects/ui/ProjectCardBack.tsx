@@ -2,13 +2,30 @@
 
 import Link from 'next/link';
 
+import type { VariantProps } from 'class-variance-authority';
+
 import { cn } from '@/shared/lib/utils';
 import { buttonVariants } from '@/shared/ui/Button'; // 스타일만 가져옵니다.
 
-export const ProjectCardBack = ({ title, buttons = [] }) => {
+export type ProjectCardButtonVariant = VariantProps<typeof buttonVariants>['variant'];
+
+export interface ProjectCardButton {
+  label: string;
+  url?: string;
+  type?: 'external' | 'internal' | string;
+  variant?: ProjectCardButtonVariant;
+  onClick?: () => void;
+}
+
+export interface ProjectCardBackProps {
+  title?: string;
+  buttons?: ProjectCardButton[];
+}
+
+export const ProjectCardBack = ({ title, buttons = [] }: ProjectCardBackProps) => {
   // 🌟 모든 버튼의 '외형'을 결정하는 공통 클래스
   // buttonVariants를 직접 호출하여 Button 컴포넌트와 동일한 디자인을 확보합니다.
-  const getButtonClass = (variant) =>
+  const getButtonClass = (variant?: ProjectCardButtonVariant) =>
     cn(
       buttonVariants({ variant: variant || 'project', size: 'lg' }),
       'w-full cursor-pointer relative z-30', // 추가 스타일
@@ -25,16 +42,16 @@ export const ProjectCardBack = ({ title, buttons = [] }) => {
 
       {buttons.map((btn, idx) => {
         const isExternal = btn.type === 'external';
-        const hasUrl = !!btn.url;
+        const url = btn.url;
         const buttonKey = `${btn.label}-${idx}`;
         const className = getButtonClass(btn.variant);
 
         // 1. 외부 링크인 경우 (<a> 태그 자체가 버튼이 됨)
-        if (hasUrl && isExternal) {
+        if (url && isExternal) {
           return (
             <a
               key={buttonKey}
-              href={btn.url}
+              href={url}
               target="_blank"
               rel="noopener noreferrer"
               className={className}
@@ -45,9 +62,9 @@ export const ProjectCardBack = ({ title, buttons = [] }) => {
         }
 
         // 2. 내부 링크인 경우 (Next.js <Link> 자체가 버튼이 됨)
-        if (hasUrl && !isExternal) {
+        if (url && !isExternal) {
           return (
-            <Link key={buttonKey} href={btn.url} className={className}>
+            <Link key={buttonKey} href={url} className={className}>
               {btn.label}
             </Link>
           );

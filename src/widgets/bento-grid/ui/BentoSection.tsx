@@ -13,7 +13,23 @@ import { ThreeDLogoWrapper } from '@widgets/ThreeDLogo/ui/ThreeDLogoWrapper';
 
 import { ProjectCard } from './ProjectCard';
 
-export const BentoSection = ({ username, projects = [] }) => {
+export interface BentoProject {
+  id?: string;
+  title: string;
+  src: string;
+  period: string;
+  description?: string;
+  techStack: string[];
+  deployUrl?: string;
+  githubUrl?: string;
+}
+
+interface BentoSectionProps {
+  username: string;
+  projects?: BentoProject[];
+}
+
+export const BentoSection = ({ username, projects = [] }: BentoSectionProps) => {
   const [main, second] = projects;
 
   return (

@@ -5,7 +5,24 @@ import { useEffect, useState } from 'react';
 
 import ReactDOM from 'react-dom';
 
-export const TooltipPortal = ({ item, coords }) => {
+export interface TooltipTechItem {
+  name: string;
+  level?: string;
+  description: string;
+  color?: string;
+}
+
+export interface TooltipCoords {
+  x: number;
+  y: number;
+}
+
+interface TooltipPortalProps {
+  item: TooltipTechItem;
+  coords: TooltipCoords;
+}
+
+export const TooltipPortal = ({ item, coords }: TooltipPortalProps) => {
   const [isMobile, setIsMobile] = useState(false);
 
   // 모바일 여부 체크

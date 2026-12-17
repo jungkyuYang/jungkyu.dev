@@ -3,7 +3,11 @@ import { transformGitHubStats } from '@/shared/lib/github';
 
 import { GitHubStats } from './GitHubStats';
 
-export const GitHubStatsWrapper = async ({ username }) => {
+interface GitHubStatsWrapperProps {
+  username: string;
+}
+
+export const GitHubStatsWrapper = async ({ username }: GitHubStatsWrapperProps) => {
   // 1. Raw 데이터 가져오기
   const [events, repos] = await Promise.all([getRecentUserActivity(username), getRepos(username)]);
 

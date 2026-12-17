@@ -1,4 +1,9 @@
-export const ProjectDetailHeader = ({ title, description }) => (
+export interface ProjectDetailHeaderProps {
+  title: string;
+  description?: string;
+}
+
+export const ProjectDetailHeader = ({ title, description }: ProjectDetailHeaderProps) => (
   <header className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
     <div className="flex-1">
       <h1 className="mb-4 text-3xl font-bold tracking-tight break-keep md:text-5xl">{title}</h1>

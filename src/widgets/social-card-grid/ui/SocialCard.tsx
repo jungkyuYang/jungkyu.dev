@@ -6,9 +6,13 @@ import Link from 'next/link';
 import { Card } from '@/shared/ui/Card';
 
 import { SocialCardItem } from './SocialCardItem';
-import { useSocialCard } from '../model/SocialCardContext';
+import { useSocialCard, type SocialCardItemData } from '../model/SocialCardContext';
 
-export const SocialCard = ({ item }) => {
+export interface SocialCardProps {
+  item: SocialCardItemData;
+}
+
+export const SocialCard = ({ item }: SocialCardProps) => {
   const { copy } = useSocialCard();
   const isEmail = item.label === 'Email';
 

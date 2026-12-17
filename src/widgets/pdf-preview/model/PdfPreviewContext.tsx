@@ -2,9 +2,11 @@
 
 import { createContext, useContext } from 'react';
 
-const PdfPreviewContext = createContext(null);
+import type { PdfPreviewContextValue } from '../lib/usePdfPreview';
 
-export const usePdfPreviewContext = () => {
+const PdfPreviewContext = createContext<PdfPreviewContextValue | null>(null);
+
+export const usePdfPreviewContext = (): PdfPreviewContextValue => {
   const context = useContext(PdfPreviewContext);
   if (!context) {
     throw new Error('usePdfPreview는 PdfPreviewProvider 안에서만 사용 가능합니다!');

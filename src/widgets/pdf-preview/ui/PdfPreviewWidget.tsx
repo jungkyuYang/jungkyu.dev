@@ -10,7 +10,11 @@ const PdfPreview = dynamic(() => import('./PdfPreview').then((mod) => mod.PdfPre
   ssr: false,
 });
 
-export const PdfPreviewWidget = ({ pdfUrl }) => {
+export interface PdfPreviewWidgetProps {
+  pdfUrl: string;
+}
+
+export const PdfPreviewWidget = ({ pdfUrl }: PdfPreviewWidgetProps) => {
   const pdfData = usePdfPreview(pdfUrl);
 
   return (

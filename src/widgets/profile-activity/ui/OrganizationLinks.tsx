@@ -1,17 +1,23 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-export const OrganizationLinks = ({ organizations }) => {
+import type { GitHubOrganizationNode } from '@/shared/api/data';
+
+interface OrganizationLinksProps {
+  organizations?: GitHubOrganizationNode[];
+}
+
+export const OrganizationLinks = ({ organizations }: OrganizationLinksProps) => {
   return (
     <p className="text-lg">
       I&apos;m building stuff
-      {organizations?.length > 0 ? (
+      {organizations && organizations.length > 0 ? (
         <>
           {' '}
           at{' '}
           <span className="mt-3 overflow-hidden">
             {organizations.map((org, i, a) => (
-              <span key={org.name}>
+              <span key={org.name ?? org.url}>
                 {i > 0 && i < a.length - 1 && ', '}
                 {i > 0 && i === a.length - 1 && ' and '}
                 <Link
@@ -23,7 +29,7 @@ export const OrganizationLinks = ({ organizations }) => {
                   <Image
                     className="ms-1 inline-block rounded-md"
                     src={org.avatarUrl}
-                    alt={org.name}
+                    alt={org.name ?? ''}
                     title={[org.name, org.description].filter((o) => !!o).join(': ')}
                     width={24}
                     height={24}

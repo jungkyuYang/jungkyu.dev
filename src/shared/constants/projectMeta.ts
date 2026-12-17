@@ -1,4 +1,13 @@
-export const PROJECT_META = {
+export interface ProjectMetaEntry {
+  title: string;
+  customDescription?: string;
+  description?: string;
+  customCreatedAt?: string;
+  customUpdatedAt?: string;
+  techStack?: string[];
+}
+
+export const PROJECT_META: Record<string, ProjectMetaEntry> = {
   '4yclinghomerun-client': {
     title: 'KTwiz홈페이지 UI/UX 개선 프로젝트',
     customDescription:

@@ -9,7 +9,11 @@ const CONSTANT = {
   EMPTY_MESSAGE: '함께 협업하며 고민하고 만들어온 기록이 아직 없습니다.',
 };
 
-export const TeamProjectsWidget = async ({ username }) => {
+export interface TeamProjectsWidgetProps {
+  username: string;
+}
+
+export const TeamProjectsWidget = async ({ username }: TeamProjectsWidgetProps) => {
   // 1. 서버 사이드 데이터 패칭
   const { teamProjects } = await getProcessedProjects(username);
 

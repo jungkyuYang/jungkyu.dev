@@ -1,4 +1,8 @@
-export const ActivityLog = ({ message }) => {
+interface ActivityLogProps {
+  message?: string | null;
+}
+
+export const ActivityLog = ({ message }: ActivityLogProps) => {
   if (!message) return null;
 
   return (

@@ -1,9 +1,25 @@
+import type { ReactNode } from 'react';
+
 import { FaGithub, FaInstagram, FaLinkedin } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
 import { GoMail, GoPerson } from 'react-icons/go';
 
-export const parseContacts = (username, email, githubSocials) => {
-  const contacts = [];
+import type { GitHubSocialAccount } from '@/shared/api/data';
+
+export interface ParsedContact {
+  icon: ReactNode;
+  href: string;
+  label: string;
+  handle: string;
+  displayHandle: string[];
+}
+
+export const parseContacts = (
+  username: string,
+  email: string | null | undefined,
+  githubSocials: GitHubSocialAccount[],
+): ParsedContact[] => {
+  const contacts: ParsedContact[] = [];
 
   // 1. Email 처리
   if (email) {
@@ -31,7 +47,7 @@ export const parseContacts = (username, email, githubSocials) => {
   // 3. 외부 소셜 계정 처리
   githubSocials.forEach((s) => {
     const handle = s.url.split('/').filter(Boolean).pop();
-    const iconMap = {
+    const iconMap: Record<string, ReactNode> = {
       linkedin: <FaLinkedin size={20} />,
       twitter: <FaXTwitter size={20} />,
       instagram: <FaInstagram size={20} />,

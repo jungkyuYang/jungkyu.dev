@@ -5,10 +5,20 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useTheme } from 'next-themes';
 import { createPortal } from 'react-dom';
 
-import { LogoStoreContext, createLogoStore, useLogoStore } from '@/shared/model/useLogoStore';
+import {
+  LogoStoreContext,
+  createLogoStore,
+  useLogoStore,
+  type LogoOptions,
+} from '@/shared/model/useLogoStore';
 import { ThreeDLogo } from '@/widgets/bento-grid/ui/ThreeDLogo';
 
-export const ThreeDLogoWrapper = ({ name = 'LOGO', options = {} }) => {
+interface ThreeDLogoWrapperProps {
+  name?: string;
+  options?: LogoOptions;
+}
+
+export const ThreeDLogoWrapper = ({ name = 'LOGO', options = {} }: ThreeDLogoWrapperProps) => {
   const [store] = useState(() => createLogoStore(name));
   return (
     <LogoStoreContext.Provider value={store}>
@@ -17,7 +27,7 @@ export const ThreeDLogoWrapper = ({ name = 'LOGO', options = {} }) => {
   );
 };
 
-function LogoWrapperInner({ name, options }) {
+function LogoWrapperInner({ name, options }: { name: string; options: LogoOptions }) {
   const { resolvedTheme } = useTheme();
 
   // 💡 1. 기본값을 false로 두어 인트로 모드를 비활성화합니다.
@@ -28,7 +38,7 @@ function LogoWrapperInner({ name, options }) {
   const [mounted, setMounted] = useState(false);
 
   const setLogoState = useLogoStore((s) => s.setLogoState);
-  const slotRef = useRef(null);
+  const slotRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -37,13 +47,13 @@ function LogoWrapperInner({ name, options }) {
     window.addEventListener('resize', handleResize);
 
     // 💡 2. 인트로 모드가 활성화(true)일 때만 타이머가 작동하도록 보호
-    let timer;
+    let timer: ReturnType<typeof setTimeout> | undefined;
     if (isInitial) {
       timer = setTimeout(() => setIsInitial(false), 2500);
     }
 
     return () => {
-      if (timer) clearTimeout(timer);
+      if (timer !== undefined) clearTimeout(timer);
       window.removeEventListener('resize', handleResize);
     };
   }, [isInitial]);
