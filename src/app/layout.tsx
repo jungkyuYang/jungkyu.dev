@@ -71,10 +71,54 @@ const calSans = LocalFont({
   variable: '--font-calsans',
 });
 
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ProfilePage',
+      '@id': `${siteUrl}/#profilepage`,
+      url: siteUrl,
+      name: `${displayName} | 프론트엔드 개발자 포트폴리오`,
+      dateModified: '2026-12-20',
+      inLanguage: 'ko-KR',
+      mainEntity: { '@id': `${siteUrl}/#person` },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${siteUrl}/#person`,
+      name: displayName,
+      alternateName: 'Jungkyu Yang',
+      jobTitle: 'Frontend & Product Engineer',
+      url: siteUrl,
+      sameAs: [`https://github.com/${username}`, 'https://www.linkedin.com/in/yangjungkyu/'],
+      knowsAbout: [
+        'React',
+        'TypeScript',
+        'Next.js',
+        'Node.js',
+        'Playwright',
+        'Frontend Architecture',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+      url: siteUrl,
+      name: 'jungkyu.dev',
+      inLanguage: 'ko-KR',
+      publisher: { '@id': `${siteUrl}/#person` },
+    },
+  ],
+};
+
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="ko" className={`${inter.variable} ${calSans.variable}`} suppressHydrationWarning>
       <body className="min-h-screen">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
         <ThemeClientProvider>
           <AnalyticsProvider />
           <LayoutContainer>{children}</LayoutContainer>

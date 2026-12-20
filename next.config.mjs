@@ -23,6 +23,7 @@ const nextConfig = async (phase) => {
   // 2. 최종 설정 객체를 반환합니다.
   return {
     pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'md', 'mdx'],
+    htmlLimitedBots: /.*/,
     experimental: {
       staleTimes: {
         dynamic: 300,

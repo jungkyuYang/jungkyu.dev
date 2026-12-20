@@ -1,0 +1,17 @@
+# Jungkyu Yang (양정규) — Frontend & Product Engineer Portfolio
+
+> Canonical portfolio and engineering blog of Jungkyu Yang (Frontend & Product Engineer: React, TypeScript, Next.js, Node.js, Payment/FX Kiosk UX, and Developer Tools).
+> Updated: 2026-12-20
+
+## Primary URLs
+- Portfolio Home: https://jungkyu-dev-pro.vercel.app/
+- Projects Showcase: https://jungkyu-dev-pro.vercel.app/projects
+- Engineering Blog: https://jungkyu-dev-pro.vercel.app/blog
+- Contact: https://jungkyu-dev-pro.vercel.app/contact
+- Sitemap: https://jungkyu-dev-pro.vercel.app/sitemap.xml
+
+## Selected Open-Source & Developer Tools
+- ReproSnap (MIT Chrome MV3 Extension, v0.3.6): https://jungkyuyang.github.io/reprosnap/
+- ReproWeb Agent (Open Agentic Web Diagnostic Node): https://reproweb-agent.vercel.app/
+- GitHub Profile: https://github.com/jungkyuYang
+- LinkedIn Profile: https://www.linkedin.com/in/yangjungkyu/
