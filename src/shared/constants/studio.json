@@ -102,20 +102,5 @@
       "height": 800,
       "alt": "덕업일지의 오늘의 퀴즈와 팬 활동 현황"
     }
-  },
-  {
-    "id": "playdeck",
-    "title": "Playdeck",
-    "group": "라이브 웹 서비스",
-    "status": "실운영 · Next.js SSR",
-    "summary": "예산과 인원 조건에 맞춰 Steam 게임을 탐색·비교하고 파티 투표를 진행하는 Next.js 다국어 SSR 웹앱입니다.",
-    "problem": "초기 클라이언트 렌더링과 수직 중앙정렬 구조로 모바일 LCP(6.6초)와 CLS(0.362)가 크게 저하되었습니다.",
-    "solution": "초기 포디움 데이터 SSR 프리렌더와 레이아웃 고정으로 Core Web Vitals를 개선하고, FSD 아키텍처·TanStack Query·Zustand·SQLite(WAL) 기반 7대 퍼널 계측을 적용했습니다.",
-    "steps": ["예산·인원 필터", "SSR 즉시 탐색", "파티 투표·컬렉션"],
-    "url": "https://playdeck-o781.onrender.com/",
-    "stack": ["Next.js", "TypeScript", "TanStack Query", "Zustand", "SQLite", "Docker"],
-    "headline": "모바일 LCP 6.6s → 1.9s · CLS 0.362 → 0 · 자동 테스트 68/68 통과",
-    "result": "Google Lighthouse 모바일 91/100/100/100(FCP 1.5s · LCP 1.9s · CLS 0 · 콘솔 오류 0), AXO 100/100, 자동 테스트 68/68 통과를 달성해 라이브 운영 중입니다.",
-    "verified": "2026-12-28"
   }
 ]

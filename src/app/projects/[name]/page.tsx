@@ -111,7 +111,7 @@ export default async function Page({ params }: Props) {
                     ? '프로토타입 실측'
                     : name === 'konda-kiosk' || name === 'challenz-on'
                       ? '실무 검증'
-                      : name === 'fan-journal' || name === 'playdeck'
+                      : name === 'fan-journal'
                         ? '브라우저 실측'
                         : name === 'reproweb-agent'
                           ? '테스트 결과'
