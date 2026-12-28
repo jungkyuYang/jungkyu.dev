@@ -79,7 +79,7 @@ const structuredData = {
       '@id': `${siteUrl}/#profilepage`,
       url: siteUrl,
       name: `${displayName} | 프론트엔드 개발자 포트폴리오`,
-      dateModified: '2026-12-20',
+      dateModified: '2026-12-28',
       inLanguage: 'ko-KR',
       mainEntity: { '@id': `${siteUrl}/#person` },
     },

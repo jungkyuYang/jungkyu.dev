@@ -28,9 +28,9 @@ export type SpotlightItem = {
 };
 
 const RAIL_SECTIONS = [
-  { id: 'work', num: '01', label: '대표 4선' },
-  { id: 'lab', num: '02', label: '실험실' },
-  { id: 'studio', num: '03', label: '자동화' },
+  { id: 'work', num: '01', label: '핵심 성과' },
+  { id: 'lab', num: '02', label: '인터랙션 검증' },
+  { id: 'studio', num: '03', label: '도구·서비스' },
   { id: 'writing', num: '04', label: '글·연락' },
 ] as const;
 
@@ -39,7 +39,7 @@ export function PortfolioSpotlight({
   chartSlot,
 }: {
   items: SpotlightItem[];
-  chartSlot: ReactNode;
+  chartSlot?: ReactNode;
 }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [activeSection, setActiveSection] = useState<string>(RAIL_SECTIONS[0].id);
@@ -103,7 +103,7 @@ export function PortfolioSpotlight({
             ))}
           </div>
           <p className={s.proofSummary}>
-            <strong>Chrome 스토어 출시</strong> · 데브캠프 3위 · 기업연계 우수상
+            <strong>KONDA 사고 0건</strong> · Chrome 스토어 v0.3.7 · Perplexity SDK PR #22
           </p>
         </nav>
       </div>

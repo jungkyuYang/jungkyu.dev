@@ -6,10 +6,9 @@ import Link from 'next/link';
 import { FiArrowRight, FiArrowUpRight, FiMail } from 'react-icons/fi';
 
 import { loadPosts } from '@/shared/api/blogPosts';
-import { allWork, archive, groups, selectedWork, spotlight } from '@/shared/constants/work';
+import { allWork, archive, careerSpotlight, groups, selectedWork } from '@/shared/constants/work';
 
 import { ArchiveEntry } from './ArchiveEntry';
-import { FirstDayChart } from './FirstDayChart';
 import s from './portfolio-showcase.module.css';
 import ps from './portfolio-spotlight.module.css';
 import { PortfolioSpotlight, type SpotlightItem } from './PortfolioSpotlight';
@@ -19,24 +18,44 @@ const CORE_STACK = [
   'TypeScript',
   'React',
   'Next.js',
+  'Node.js',
   'Tailwind CSS',
   'Zustand',
   'TanStack Query',
+  'Vitest',
   'Playwright',
   'FSD Architecture',
 ] as const;
 
 export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
   const [flagship, ...featured] = selectedWork;
+  const [konda, challenz] = careerSpotlight;
 
   if (preview) {
     const badges: Record<string, string> = {
-      reprosnap: '단독 출시',
-      'shorts-studio': '실측 16편',
+      'konda-kiosk': '실무 · 사고 0건',
+      reprosnap: 'CWS v0.3.7',
+      'challenz-on': '실무 · 전환율 +20%',
       'toy-project3-team1': '사용성 3위',
-      '4yclinghomerun-client': '우수상 2위',
     };
     const spotlightItems: SpotlightItem[] = [
+      ...(konda
+        ? [
+            {
+              id: konda.id,
+              title: konda.title,
+              category: konda.status,
+              badge: badges[konda.id] || '실무',
+              headline: konda.headline ?? '',
+              problem: konda.problem,
+              contribution: konda.solution,
+              result: konda.result ?? '',
+              stack: (konda.stack ?? []).slice(0, 5),
+              deployUrl: konda.url,
+              deployLabel: '포트폴리오 PDF',
+            },
+          ]
+        : []),
       ...(flagship
         ? [
             {
@@ -57,23 +76,24 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
             },
           ]
         : []),
-      ...(spotlight
+      ...(challenz
         ? [
             {
-              id: spotlight.id,
-              title: spotlight.title,
-              category: '개인 프로젝트 · 영상 제작 자동화',
-              badge: badges[spotlight.id] || '자동화',
-              headline: spotlight.headline ?? '',
-              problem: spotlight.problem,
-              contribution: spotlight.solution,
-              result: spotlight.result ?? '',
-              stack: spotlight.stack ?? [],
-              useChart: true,
+              id: challenz.id,
+              title: challenz.title,
+              category: challenz.status,
+              badge: badges[challenz.id] || '실무',
+              headline: challenz.headline ?? '',
+              problem: challenz.problem,
+              contribution: challenz.solution,
+              result: challenz.result ?? '',
+              stack: (challenz.stack ?? []).slice(0, 5),
+              deployUrl: challenz.url,
+              deployLabel: '포트폴리오 PDF',
             },
           ]
         : []),
-      ...featured.map((item) => ({
+      ...featured.slice(0, 1).map((item) => ({
         id: item.id,
         title: item.title,
         category: `팀 프로젝트 · ${item.role}`,
@@ -92,15 +112,19 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
     ];
 
     const previewGroups = [
-      { group: '자동화와 서비스', items: groups.map((g) => g.items[0]), anchor: 'studio' },
+      {
+        group: '도구와 라이브 서비스',
+        items: groups.flatMap((g) => g.items).slice(0, 3),
+        anchor: 'studio',
+      },
     ];
 
     return (
       <>
-        <PortfolioSpotlight items={spotlightItems} chartSlot={<FirstDayChart />} />
+        <PortfolioSpotlight items={spotlightItems} />
         <div className={`wrap ${s.work}`}>
           <div id="lab" className={ps.anchorSection}>
-            <ProjectLab />
+            <ProjectLab project="shortus" />
           </div>
           {previewGroups.map(({ group, items, anchor }) => (
             <section key={group} className={`${s.block} ${ps.anchorSection}`} id={anchor}>
@@ -135,6 +159,31 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
               ))}
             </section>
           ))}
+          <section className={s.grid} aria-label="기술 스택과 오픈소스 기여">
+            <div>
+              <h2 className={s.sectionTitle}>기술 스택</h2>
+              <ul className={s.tags}>
+                {CORE_STACK.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h2 className={s.sectionTitle}>오픈소스 기여</h2>
+              <a
+                className="textLink"
+                href="https://github.com/perplexityai/perplexity-node/pull/22"
+                target="_blank"
+                rel="noreferrer"
+              >
+                perplexityai/perplexity-node · PR #22 병합 ↗
+              </a>
+              <p className={s.body}>
+                TypeScript 타입 정의를 역추적해 공식 SDK 스트리밍 응답 예제의 경로 오류를 수정했고,
+                2026년 2월 공식 저장소에 병합됐습니다.
+              </p>
+            </div>
+          </section>
           <div id="writing" className={ps.anchorSection}>
             <Suspense fallback={null}>
               <LatestWriting />
@@ -163,7 +212,7 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
 
       <nav className={s.jump} aria-label="프로젝트 섹션">
         <a href="#selected">
-          대표 작업 <b>{selectedWork.length + 1}</b>
+          핵심 성과 <b>{selectedWork.length + careerSpotlight.length}</b>
         </a>
         {groups.map(({ group, items, anchor }) => (
           <a key={group} href={'#' + anchor}>
@@ -175,8 +224,26 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
         </a>
         <a href="#open-source">기술과 오픈소스 ↓</a>
       </nav>
+      <section className={s.block} id="selected">
+        <div className={s.sectionHead}>
+          <h2 className={s.sectionTitle}>실무 핵심 성과</h2>
+        </div>
+        {careerSpotlight.map((p) => (
+          <article className={s.studioRow} id={'entry-' + p.id} key={p.id}>
+            <div>
+              <p className={s.kicker}>{p.status}</p>
+              <h3>{p.title}</h3>
+            </div>
+            <div>
+              {p.headline && <p className={s.outcome}>{p.headline}</p>}
+              <p className={s.body}>{p.summary}</p>
+            </div>
+            <DetailsLink project={p} />
+          </article>
+        ))}
+      </section>
       {flagship && (
-        <article className={s.feature} id="selected">
+        <article className={s.feature}>
           <div className={s.visual}>
             <Image
               src={flagship.src}
@@ -205,20 +272,6 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
               <a className="textLink" href={flagship.githubUrl} target="_blank" rel="noreferrer">
                 GitHub ↗
               </a>
-            </div>
-          </div>
-        </article>
-      )}
-      {spotlight && (
-        <article className={s.spotlight} id={'entry-' + spotlight.id}>
-          <FirstDayChart />
-          <div>
-            <p className={s.kicker}>개인 프로젝트 · 영상 제작 자동화</p>
-            <h2 className={s.featureTitle}>{spotlight.title}</h2>
-            <p className={s.body}>{spotlight.summary}</p>
-            <p className={s.meta}>공개 17편 중 첫 24시간 기록이 있는 16편 기준</p>
-            <div className={s.links}>
-              <DetailsLink project={spotlight} />
             </div>
           </div>
         </article>

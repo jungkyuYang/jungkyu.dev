@@ -7,7 +7,6 @@ import data from '@/shared/constants/data.json';
 import { allWork, selectedWork, studioWork } from '@/shared/constants/work';
 import * as PdfPreviewLayout from '@/widgets/pdf-preview/ui/PdfPreviewLayouts';
 import { PdfPreviewWidget } from '@/widgets/pdf-preview/ui/PdfPreviewWidget';
-import { FirstDayChart } from '@/widgets/showcase/ui/FirstDayChart';
 import s from '@/widgets/showcase/ui/portfolio-showcase.module.css';
 import { ProjectImage } from '@/widgets/showcase/ui/ProjectImage';
 import { ProjectLab } from '@/widgets/showcase/ui/ProjectLab';
@@ -36,18 +35,13 @@ export async function generateMetadata({ params }: Props) {
 const sources = [
   {
     id: 'reprosnap',
-    label: '테스트한 코드 · c116589',
-    url: 'https://github.com/jungkyuYang/reprosnap/commit/c116589c1807c22276951a45737e4a486d785fe0',
+    label: '최신 검증 코드 · v0.3.7 (9d0b848)',
+    url: 'https://github.com/jungkyuYang/reprosnap/commit/9d0b848',
   },
   {
     id: 'reproweb-agent',
-    label: '테스트한 코드 · 5bd2cdf',
-    url: 'https://github.com/jungkyuYang/reproweb-agent/commit/5bd2cdfea05918688a2fb24d07fabca4795e06e4',
-  },
-  {
-    id: 'trends-behind',
-    label: '현재 공개 RSS 보기',
-    url: 'https://rss.blog.naver.com/didwjd8590.xml',
+    label: 'GitHub 저장소 보기',
+    url: 'https://github.com/jungkyuYang/reproweb-agent',
   },
 ];
 
@@ -115,32 +109,26 @@ export default async function Page({ params }: Props) {
                 <p className={s.kicker}>
                   {name === 'shortus'
                     ? '프로토타입 실측'
-                    : name === 'softkey'
-                      ? '공개 데모'
-                      : [
-                            'career-manager',
-                            'content-check',
-                            'product-hub',
-                            'market-dashboard',
-                          ].includes(name)
-                        ? '내부 검증'
-                        : name === 'fan-journal'
-                          ? '브라우저 실측'
-                          : name === 'reproweb-agent'
-                            ? '테스트 결과'
-                            : '운영 기록'}{' '}
+                    : name === 'konda-kiosk' || name === 'challenz-on'
+                      ? '실무 검증'
+                      : name === 'fan-journal' || name === 'playdeck'
+                        ? '브라우저 실측'
+                        : name === 'reproweb-agent'
+                          ? '테스트 결과'
+                          : '운영 기록'}{' '}
                   · {item.verified?.replaceAll('-', '.')} 기준
                 </p>
                 <h2>{item.headline}</h2>
                 <p className={s.body}>{item.result}</p>
                 <ProjectSource id={name} />
               </div>
-              {name === 'shorts-studio' && <FirstDayChart />}
             </section>
           )}
           {item.url && (
             <a className="button compact" href={item.url} target="_blank" rel="noreferrer">
-              사이트 보기 ↗
+              {name === 'konda-kiosk' || name === 'challenz-on'
+                ? '포트폴리오 PDF 보기 ↗'
+                : '사이트 보기 ↗'}
             </a>
           )}
           {name === 'shortus' && (
@@ -153,7 +141,7 @@ export default async function Page({ params }: Props) {
               원본 비교 시연 ↗
             </a>
           )}
-          {(name === 'shortus' || name === 'softkey') && <ProjectLab project={name} />}
+          {name === 'shortus' && <ProjectLab project="shortus" />}
           <ol aria-label="사용 흐름">
             {item.steps.map((step, i) => (
               <li key={step}>
