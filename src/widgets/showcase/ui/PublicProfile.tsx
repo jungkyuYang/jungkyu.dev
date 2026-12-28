@@ -66,7 +66,7 @@ export async function PublicProfile({
                   key={o.login}
                   className="textLink mr-3"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   href={'https://github.com/' + o.login}
                 >
                   {o.login} ↗
@@ -75,7 +75,7 @@ export async function PublicProfile({
             </p>
           )}
           <div className={s.actions}>
-            <a className="button" href={home} target="_blank" rel="noreferrer">
+            <a className="button" href={home} target="_blank" rel="noopener noreferrer">
               GitHub 프로필 ↗
             </a>
           </div>
@@ -88,7 +88,7 @@ export async function PublicProfile({
             <a
               className="button secondary compact"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               href={home + '?tab=repositories'}
             >
               GitHub에서 보기 ↗
@@ -105,7 +105,7 @@ export async function PublicProfile({
             <a
               className="textLink"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               href={home + '?tab=repositories'}
             >
               GitHub에서 확인 ↗
@@ -131,12 +131,17 @@ export async function PublicProfile({
                     aria-label={repo.name + ' 저장소 보기'}
                     href={home + '/' + repo.name}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                   >
                     저장소 보기 ↗
                   </a>
                   {repo.homepage?.startsWith('https://') && (
-                    <a className="textLink" href={repo.homepage} target="_blank" rel="noreferrer">
+                    <a
+                      className="textLink"
+                      href={repo.homepage}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       서비스 ↗
                     </a>
                   )}

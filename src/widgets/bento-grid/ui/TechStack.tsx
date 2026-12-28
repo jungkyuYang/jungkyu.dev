@@ -142,8 +142,9 @@ export const TechStack = ({ mainItems, libraries }: TechStackProps) => {
       {/* --- 버튼 영역 --- */}
       <div className="flex-none pt-3">
         <button
+          type="button"
           onClick={() => setShowDetails(!showDetails)}
-          className="flex w-full items-center justify-center rounded-xl bg-zinc-900 px-4 py-2.5 text-white transition-all hover:opacity-90 active:scale-[0.98] dark:bg-zinc-100 dark:text-zinc-900"
+          className="flex w-full items-center justify-center rounded-xl bg-zinc-900 px-4 py-2.5 text-white transition-[opacity,transform] hover:opacity-90 active:scale-[0.98] dark:bg-zinc-100 dark:text-zinc-900"
         >
           <div className="flex items-center justify-center gap-2 text-[10px] font-black tracking-tight uppercase">
             {!showDetails ? (

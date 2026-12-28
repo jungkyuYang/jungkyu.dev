@@ -71,7 +71,12 @@ export function SiteHeader({ variant = 'surface' }: SiteHeaderProps) {
           })}
         </nav>
 
-        <a className={s.githubPill} href={data.socials.github} target="_blank" rel="noreferrer">
+        <a
+          className={s.githubPill}
+          href={data.socials.github}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           <FaGithub aria-hidden size={19} /> GitHub <FiArrowUpRight aria-hidden />
         </a>
       </div>
@@ -98,10 +103,10 @@ export function SiteFooter() {
           <Link href="/search">GitHub 조회</Link>
         </nav>
         <div className={s.socials}>
-          <a href={data.socials.github} target="_blank" rel="noreferrer">
+          <a href={data.socials.github} target="_blank" rel="noopener noreferrer">
             GitHub ↗
           </a>
-          <a href={data.socials.linkedin} target="_blank" rel="noreferrer">
+          <a href={data.socials.linkedin} target="_blank" rel="noopener noreferrer">
             LinkedIn ↗
           </a>
         </div>

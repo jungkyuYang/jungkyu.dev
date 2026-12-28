@@ -47,6 +47,11 @@ export function BlogEditor({ source = 'velog' }: { source?: 'naver' | 'velog' })
   const [feedback, setFeedback] = useState('');
   const [ready, setReady] = useState(false);
   const [unsaved, setUnsaved] = useState(false);
+  const [pendingConfirm, setPendingConfirm] = useState<{
+    message: string;
+    actionLabel: string;
+    onConfirm: () => void;
+  } | null>(null);
 
   useEffect(() => {
     try {
@@ -100,10 +105,18 @@ export function BlogEditor({ source = 'velog' }: { source?: 'naver' | 'velog' })
         event.metaKey
       )
         return;
-      if (!window.confirm('아직 저장되지 않은 내용이 있습니다. 이 페이지를 나갈까요?')) {
-        event.preventDefault();
-        event.stopPropagation();
-      }
+      event.preventDefault();
+      event.stopPropagation();
+      const href = link.href;
+      setPendingConfirm({
+        message: '아직 저장되지 않은 내용이 있습니다. 이 페이지를 나갈까요?',
+        actionLabel: '이동하기',
+        onConfirm: () => {
+          setPendingConfirm(null);
+          setUnsaved(false);
+          window.location.assign(href);
+        },
+      });
     };
     document.addEventListener('click', guard, true);
     window.addEventListener('beforeunload', warn);
@@ -140,13 +153,24 @@ export function BlogEditor({ source = 'velog' }: { source?: 'naver' | 'velog' })
     }
     setDraft(next);
   }
-  function open(item: Draft) {
-    if (unsaved && !window.confirm('저장되지 않은 내용이 사라집니다. 계속할까요?')) return;
+  function applyOpen(item: Draft) {
     setDraft(item);
     setPreview(false);
     setFeedback('');
     setUnsaved(false);
+    setPendingConfirm(null);
     setStatus(item.id ? '저장된 초안' : '새 초안');
+  }
+  function open(item: Draft) {
+    if (unsaved) {
+      setPendingConfirm({
+        message: '저장되지 않은 내용이 사라집니다. 계속할까요?',
+        actionLabel: '계속하기',
+        onConfirm: () => applyOpen(item),
+      });
+      return;
+    }
+    applyOpen(item);
   }
   const text = [draft.title, draft.body].filter(Boolean).join('\n\n');
   const hasText = !!text.trim();
@@ -159,13 +183,8 @@ export function BlogEditor({ source = 'velog' }: { source?: 'naver' | 'velog' })
     }
   }
 
-  function removeDraft() {
-    if (
-      !draft.id ||
-      unsaved ||
-      !window.confirm('현재 초안을 이 브라우저에서 삭제할까요? 삭제한 글은 복구할 수 없습니다.')
-    )
-      return;
+  function executeRemoveDraft() {
+    setPendingConfirm(null);
     try {
       const key = prefix + draft.id;
       const latest = localStorage.getItem(key);
@@ -176,11 +195,20 @@ export function BlogEditor({ source = 'velog' }: { source?: 'naver' | 'velog' })
       localStorage.removeItem(key);
       const remaining = drafts.filter((item) => item.id !== draft.id);
       setDrafts(remaining);
-      open(remaining[0] || empty);
+      applyOpen(remaining[0] || empty);
       setFeedback('초안을 삭제했습니다.');
     } catch {
       setFeedback('초안을 삭제하지 못했습니다. 브라우저 저장 권한을 확인해 주세요.');
     }
+  }
+
+  function removeDraft() {
+    if (!draft.id || unsaved) return;
+    setPendingConfirm({
+      message: '현재 초안을 이 브라우저에서 삭제할까요? 삭제한 글은 복구할 수 없습니다.',
+      actionLabel: '삭제하기',
+      onConfirm: executeRemoveDraft,
+    });
   }
 
   function download() {
@@ -207,6 +235,7 @@ export function BlogEditor({ source = 'velog' }: { source?: 'naver' | 'velog' })
       <div className={s.row}>
         <h1>글쓰기</h1>
         <button
+          type="button"
           className="button secondary compact"
           disabled={!ready || !draft.id}
           onClick={() => open(empty)}
@@ -217,11 +246,32 @@ export function BlogEditor({ source = 'velog' }: { source?: 'naver' | 'velog' })
       <p className={s.note}>
         초안은 이 브라우저에만 저장됩니다. 글을 복사한 뒤 Velog나 네이버에서 직접 발행하세요.
       </p>
+      {pendingConfirm && (
+        <div
+          className={s.recovery}
+          role="alertdialog"
+          aria-labelledby="editor-confirm-title"
+          aria-live="assertive"
+        >
+          <p id="editor-confirm-title">{pendingConfirm.message}</p>
+          <button type="button" className="button compact" onClick={pendingConfirm.onConfirm}>
+            {pendingConfirm.actionLabel}
+          </button>
+          <button
+            type="button"
+            className="button secondary compact"
+            onClick={() => setPendingConfirm(null)}
+          >
+            취소
+          </button>
+        </div>
+      )}
       <div className={s.grid}>
         <section aria-label="초안 편집">
           <div className={s.tools}>
             <span role="status">{status}</span>
             <button
+              type="button"
               className="button secondary compact"
               aria-pressed={preview}
               onClick={() => setPreview(!preview)}
@@ -273,26 +323,36 @@ export function BlogEditor({ source = 'velog' }: { source?: 'naver' | 'velog' })
             <span className={s.count}>본문 {draft.body.length.toLocaleString('ko-KR')}자</span>
           </div>
           <div className={s.actions}>
-            <button className="button" disabled={!hasText} onClick={copy}>
+            <button type="button" className="button" disabled={!hasText} onClick={copy}>
               글 복사
             </button>
-            <button className="button secondary" disabled={!hasText} onClick={download}>
+            <button
+              type="button"
+              className="button secondary"
+              disabled={!hasText}
+              onClick={download}
+            >
               파일 저장
             </button>
-            <a className="textLink" href="https://velog.io/write" target="_blank" rel="noreferrer">
+            <a
+              className="textLink"
+              href="https://velog.io/write"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Velog 글쓰기 ↗
             </a>
             <a
               className="textLink"
               href={data.socials.blog + '/postwrite'}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
             >
               네이버 글쓰기 ↗
             </a>
           </div>
           {draft.id && !unsaved && (
-            <button className={s.remove} onClick={removeDraft}>
+            <button type="button" className={s.remove} onClick={removeDraft}>
               현재 초안 삭제
             </button>
           )}
@@ -305,6 +365,7 @@ export function BlogEditor({ source = 'velog' }: { source?: 'naver' | 'velog' })
           {ready && !drafts.length && <p className={s.note}>첫 글을 쓰면 여기에 표시됩니다.</p>}
           {drafts.map((item) => (
             <button
+              type="button"
               key={item.id}
               aria-current={
                 item.id === draft.id && item.updated === draft.updated ? 'true' : undefined

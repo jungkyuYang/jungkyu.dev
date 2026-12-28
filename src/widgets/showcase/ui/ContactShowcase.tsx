@@ -95,7 +95,7 @@ export function ContactShowcase({ channels }: { channels: ContactChannel[] }) {
                 <a
                   className="button secondary compact"
                   href={c.href}
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   target="_blank"
                 >
                   {c.actionText}

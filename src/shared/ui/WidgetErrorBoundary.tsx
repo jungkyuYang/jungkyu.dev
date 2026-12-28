@@ -43,6 +43,7 @@ const WidgetErrorFallback = ({ error, resetErrorBoundary, title }: WidgetErrorFa
         </div>
 
         <button
+          type="button"
           onClick={handleReset}
           className="rounded-lg bg-red-500/10 px-4 py-2 text-xs font-semibold text-red-600 transition-colors hover:bg-red-500/20 active:scale-95"
         >

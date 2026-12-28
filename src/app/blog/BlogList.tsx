@@ -61,10 +61,10 @@ function Posts({ velog, naver, source }: Feeds & { source: keyof Feeds }) {
       </div>
       <div className={s.sub}>
         <div className={s.tabs} role="group" aria-label="글 출처">
-          <button aria-pressed={tech} onClick={() => setSource('velog')}>
+          <button type="button" aria-pressed={tech} onClick={() => setSource('velog')}>
             기술 · Velog
           </button>
-          <button aria-pressed={!tech} onClick={() => setSource('naver')}>
+          <button type="button" aria-pressed={!tech} onClick={() => setSource('naver')}>
             도구와 일상 · 네이버
           </button>
         </div>
@@ -72,7 +72,7 @@ function Posts({ velog, naver, source }: Feeds & { source: keyof Feeds }) {
           className="button secondary compact"
           href={tech ? data.socials.velog + '/posts' : data.socials.blog}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
         >
           {tech ? 'Velog' : '네이버'} 전체 보기 ↗
         </a>
@@ -80,7 +80,7 @@ function Posts({ velog, naver, source }: Feeds & { source: keyof Feeds }) {
       <section aria-label={tech ? 'Velog 기술 글' : '네이버 블로그 글'}>
         {first ? (
           <>
-            <a className={s.lead} href={first.href} target="_blank" rel="noreferrer">
+            <a className={s.lead} href={first.href} target="_blank" rel="noopener noreferrer">
               <div>
                 <p className="eyebrow">
                   {tech ? 'Velog' : 'Naver Blog'} &nbsp; / &nbsp;{' '}
@@ -113,7 +113,7 @@ function Posts({ velog, naver, source }: Feeds & { source: keyof Feeds }) {
             <ul>
               {rest.map((p) => (
                 <li key={p.href}>
-                  <a className={s.post} href={p.href} target="_blank" rel="noreferrer">
+                  <a className={s.post} href={p.href} target="_blank" rel="noopener noreferrer">
                     <time dateTime={p.date}>{p.date.replaceAll('-', '.')}</time>
                     <span>{p.title}</span>
                     <span aria-hidden="true">↗</span>

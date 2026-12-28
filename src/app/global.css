@@ -22,6 +22,9 @@ body {
 
   html {
     @apply overflow-y-auto;
+    scrollbar-gutter: stable;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   .text-edge-outline {

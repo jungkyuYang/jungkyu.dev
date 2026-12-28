@@ -234,12 +234,22 @@ export function PortfolioSpotlight({
                 상세 보기 <FiArrowRight aria-hidden size={17} />
               </Link>
               {current.deployUrl && (
-                <a className="textLink" href={current.deployUrl} target="_blank" rel="noreferrer">
+                <a
+                  className="textLink"
+                  href={current.deployUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   {current.deployLabel || '서비스'} ↗
                 </a>
               )}
               {current.githubUrl && (
-                <a className="textLink" href={current.githubUrl} target="_blank" rel="noreferrer">
+                <a
+                  className="textLink"
+                  href={current.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   GitHub ↗
                 </a>
               )}

@@ -27,7 +27,12 @@ export function HomeHero() {
       }
       actions={
         <div className={s.actions}>
-          <a href={data.socials.portfolioPdf} target="_blank" rel="noreferrer" className="button">
+          <a
+            href={data.socials.portfolioPdf}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="button"
+          >
             포트폴리오 PDF <FiArrowUpRight aria-hidden size={19} />
           </a>
           <Link href="/projects" className="button secondary">

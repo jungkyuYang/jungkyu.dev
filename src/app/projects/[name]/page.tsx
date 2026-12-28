@@ -50,7 +50,12 @@ function ProjectSource({ id }: { id: string }) {
   if (!source) return null;
   return (
     <div className={s.actions}>
-      <a className="button secondary compact" href={source.url} target="_blank" rel="noreferrer">
+      <a
+        className="button secondary compact"
+        href={source.url}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         {source.label} ↗
       </a>
     </div>
@@ -125,7 +130,7 @@ export default async function Page({ params }: Props) {
             </section>
           )}
           {item.url && (
-            <a className="button compact" href={item.url} target="_blank" rel="noreferrer">
+            <a className="button compact" href={item.url} target="_blank" rel="noopener noreferrer">
               {name === 'konda-kiosk' || name === 'challenz-on'
                 ? '포트폴리오 PDF 보기 ↗'
                 : '사이트 보기 ↗'}
@@ -136,7 +141,7 @@ export default async function Page({ params }: Props) {
               className="button secondary compact"
               href={item.url + 'occlusion-demo/wait.html'}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
             >
               원본 비교 시연 ↗
             </a>
@@ -204,7 +209,12 @@ export default async function Page({ params }: Props) {
           </p>
           <div className={s.actions}>
             {project.deployUrl && (
-              <a className="button" href={project.deployUrl} target="_blank" rel="noreferrer">
+              <a
+                className="button"
+                href={project.deployUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 {repro ? 'Chrome 웹 스토어' : '서비스 보기'} ↗
               </a>
             )}
@@ -213,7 +223,7 @@ export default async function Page({ params }: Props) {
                 className="button secondary"
                 href={project.githubUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
               >
                 소스 코드 ↗
               </a>
@@ -291,7 +301,7 @@ export default async function Page({ params }: Props) {
           className="textLink"
           href={data.socials.velog + '/20250425'}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
         >
           관련 글 · Supabase 프로필 이미지 업로드 ↗
         </a>
@@ -308,7 +318,7 @@ export default async function Page({ params }: Props) {
             <a
               className="button secondary compact"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               href={project.pdf}
             >
               PDF 새 창에서 보기 ↗

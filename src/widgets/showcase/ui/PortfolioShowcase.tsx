@@ -174,7 +174,7 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
                 className="textLink"
                 href="https://github.com/perplexityai/perplexity-node/pull/22"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
               >
                 perplexityai/perplexity-node · PR #22 병합 ↗
               </a>
@@ -266,10 +266,20 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
             </ul>
             <div className={s.links}>
               <DetailsLink project={flagship} />
-              <a className="textLink" href={flagship.deployUrl} target="_blank" rel="noreferrer">
+              <a
+                className="textLink"
+                href={flagship.deployUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 Chrome 웹 스토어 ↗
               </a>
-              <a className="textLink" href={flagship.githubUrl} target="_blank" rel="noreferrer">
+              <a
+                className="textLink"
+                href={flagship.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 GitHub ↗
               </a>
             </div>
@@ -297,12 +307,22 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
             <div className={s.links}>
               <DetailsLink project={p} />
               {p.deployUrl && (
-                <a className="textLink" target="_blank" rel="noreferrer" href={p.deployUrl}>
+                <a
+                  className="textLink"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href={p.deployUrl}
+                >
                   서비스 ↗
                 </a>
               )}
               {p.githubUrl && (
-                <a className="textLink" target="_blank" rel="noreferrer" href={p.githubUrl}>
+                <a
+                  className="textLink"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href={p.githubUrl}
+                >
                   GitHub ↗
                 </a>
               )}
@@ -383,7 +403,7 @@ export function PortfolioShowcase({ preview = false }: { preview?: boolean }) {
             className="textLink"
             href="https://github.com/perplexityai/perplexity-node/pull/22"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
             perplexityai/perplexity-node · PR #22 ↗
           </a>
@@ -412,7 +432,7 @@ async function LatestWriting() {
       <ul>
         {posts.slice(0, 3).map((post) => (
           <li key={post.href}>
-            <a href={post.href} target="_blank" rel="noreferrer">
+            <a href={post.href} target="_blank" rel="noopener noreferrer">
               <time dateTime={post.date}>{post.date.replaceAll('-', '.')}</time>
               <span>{post.title}</span>
               <FiArrowUpRight aria-hidden size={22} />
