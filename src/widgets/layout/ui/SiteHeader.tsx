@@ -100,7 +100,6 @@ export function SiteFooter() {
               {item.label}
             </Link>
           ))}
-          <Link href="/search">GitHub 조회</Link>
         </nav>
         <div className={s.socials}>
           <a href={data.socials.github} target="_blank" rel="noopener noreferrer">
