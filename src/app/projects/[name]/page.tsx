@@ -35,8 +35,8 @@ export async function generateMetadata({ params }: Props) {
 const sources = [
   {
     id: 'reprosnap',
-    label: '최신 검증 코드 · v0.3.7 (9d0b848)',
-    url: 'https://github.com/jungkyuYang/reprosnap/commit/9d0b848',
+    label: '최신 검증 코드 · v0.3.7 + 웹 샌드박스 (b1992b8)',
+    url: 'https://github.com/jungkyuYang/reprosnap/commit/b1992b8',
   },
   {
     id: 'reproweb-agent',

@@ -49,13 +49,13 @@ export const selectedWork = [
           ...extension,
           title: 'ReproSnap',
           role: 'Chrome 확장 프로그램 단독 개발·출시',
-          headline: 'Chrome 웹 스토어 v0.3.7 공식 출시 · 74/74 자동 테스트 통과',
+          headline: 'Chrome 웹 스토어 v0.3.7 공식 출시 · 90/90 자동 테스트 통과',
           problem:
             'QA·운영 중 버그가 발생하면 콘솔 에러·네트워크 응답·클릭 단계를 수동으로 모아 AI 코딩 에이전트나 팀에 전달하는 재현 비용이 컸고, 민감 정보 유출 우려로 클라우드 녹화 툴을 쓰기 어려웠습니다.',
           contribution:
-            'activeTab 최소 권한 Chrome MV3 구조로 클릭·콘솔·네트워크 실패를 2.5초 인과 체인으로 묶고, 브라우저 로컬에서 토큰·쿠키·민감 헤더를 마스킹한 뒤 Markdown 보고서·cURL·실행 가능한 Playwright(.spec.ts)로 내보내도록 설계했습니다.',
+            'activeTab 최소 권한 Chrome MV3 구조로 클릭·콘솔·네트워크 실패를 2.5초 인과 체인으로 묶고, 브라우저 로컬에서 토큰·쿠키·DB/Redis URL 크리덴셜·RFC1918 사설 IP를 마스킹한 뒤 Markdown 보고서·Safe cURL·.http·Safe fetch()·Playwright(.spec.ts)로 내보내도록 설계했습니다. 웹 샌드박스(Before→After 감사 Diff·HAR 필터)와 로컬 MCP 서버도 함께 구현했습니다.',
           result:
-            'Chrome 웹 스토어에 v0.3.0 출시 후 2026년 12월 28일 v0.3.7(로컬 HAR·cURL·Playwright 변환)을 공식 업데이트했습니다. 51KB 무의존성 구조로 로컬 자동 테스트 74/74 PASS 및 모바일 Lighthouse 99/100/100/100을 유지하고 있습니다.',
+            'Chrome 웹 스토어에 v0.3.0 출시 후 2026년 12월 28일 v0.3.7(로컬 HAR·cURL·Playwright 변환)을 공식 업데이트했고, 12월 31일 웹 샌드박스·MCP를 DB/Redis/RFC1918 마스킹·Safe fetch()·감사 Diff·HAR 필터까지 확장했습니다. 51KB 무의존성 구조로 로컬 자동 테스트 90/90 PASS 및 모바일 Lighthouse 99/100/100/100을 유지하고 있습니다.',
           category: '단독 출시 · Chrome 확장 프로그램',
           summary:
             '브라우저에서 오류가 나기 전의 클릭과 네트워크 기록을 로컬 마스킹 후 버그 보고서·cURL·Playwright 테스트 코드로 내보냅니다.',

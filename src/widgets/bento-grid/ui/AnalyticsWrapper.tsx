@@ -8,7 +8,10 @@ const getBaseUrl = () => {
 
 async function getGAData() {
   const baseUrl = getBaseUrl();
-  const res = await fetch(`${baseUrl}/api/analytics`, { next: { revalidate: 3600 } });
+  const res = await fetch(`${baseUrl}/api/analytics`, {
+    next: { revalidate: 3600 },
+    signal: AbortSignal.timeout(5000),
+  });
   if (!res.ok) throw new Error('Failed to fetch GA data');
   return res.json();
 }

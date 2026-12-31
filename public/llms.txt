@@ -1,7 +1,7 @@
 # Jungkyu Yang (양정규) — Frontend & Product Engineer Portfolio
 
 > Canonical portfolio of Jungkyu Yang (Frontend & Product Engineer: React, TypeScript, Next.js, Node.js, Payment/FX Kiosk UX, FSD Architecture, and Developer Tools).
-> Updated: 2026-12-28
+> Updated: 2026-12-31
 
 ## Primary URLs
 - Portfolio PDF (v2.1.0, 15p): https://drive.google.com/file/d/1bmcLXYZ6U4fe5KPqvUmewyDf8eeAL4UG/view?usp=sharing
@@ -13,8 +13,9 @@
 ## Production Experience & Verified Work
 - Kworkpartners (2026.03 ~ Present): KONDA FX/Payment Kiosk (7→6 steps, 0 transaction/cash incidents post-stabilization, FSD 5 layers + ESLint 4 rules, SW precache 6.68MB→0B, Offline Node.js + Windows EXE kiosk)
 - CultureMakers (2020.08 ~ 2022.06): ChallenZ ON (+20% relative signup conversion via GA funnel analysis, Storybook Atomic UI) & PHP Payment Back-office
-- ReproSnap (MIT Chrome MV3 Extension, CWS v0.3.7, 74/74 tests): https://chromewebstore.google.com/detail/reprosnap-%E2%80%94-bug-to-ai-age/elponamamiancmkbkmbaobllfbhmjccp
+- ReproSnap (MIT Chrome MV3 Extension, CWS v0.3.7 + Zero-Upload Web Sandbox & MCP, 90/90 tests): https://chromewebstore.google.com/detail/reprosnap-%E2%80%94-bug-to-ai-age/elponamamiancmkbkmbaobllfbhmjccp (Web Sandbox: https://jungkyuyang.github.io/reprosnap/)
 - ReproWeb Agent (WWAW MVP 0.3 · MCP 2025-03-26 · A2A · 57/57 Vitest · 18/18 smoke · 6/6 E2E): https://reproweb-agent.vercel.app/
+- Deokup Diary / 덕업일지 (Cloudflare Workers + D1 · CLS 0.000 · 147ms KV SWR · 434 tests): https://kpopquiz.app/ko/
 - Open Source: perplexityai/perplexity-node PR #22 (merged 2026-02)
 - GitHub Profile: https://github.com/jungkyuYang
 - LinkedIn Profile: https://www.linkedin.com/in/yangjungkyu/

@@ -85,8 +85,8 @@
     "solution": "런타임은 Vanilla TypeScript + Zustand + @tanstack/query-core + Tailwind CSS v4 + esbuild로 경량화하고, 영역 최소 높이 예약과 비핵심 CSS 비차단·상호작용 후 분석 스크립트 지연 로드를 적용했습니다.",
     "steps": ["퀴즈·추리 진입", "Workers·D1 실시간 응답", "결과 공유·PWA 오프라인"],
     "url": "https://kpopquiz.app/ko/",
-    "headline": "CLS 0.164 → 0.000 · 모바일 Lighthouse 98/100/100/100 · 테스트 296건+",
-    "result": "Playwright 실측으로 퀴즈 화면 CLS를 0.164에서 0.000으로 개선했고, 모바일 Lighthouse 98/100/100/100, AXO 100/100, 초기 서드파티 쿠키 0건, 자동 테스트 296건+ 통과를 유지하고 있습니다.",
+    "headline": "CLS 0.164 → 0.000 · 피드 응답 19× 단축(2.8s→147ms) · 테스트 434건",
+    "result": "Playwright 실측으로 퀴즈 화면 CLS를 0.164에서 0.000으로 개선했고, Cloudflare KV Stale-While-Revalidate와 TanStack Query 캐시 안전화로 인기 6팀 공식 채널 피드 응답을 2.8s→147ms(19×)로 단축했습니다. 모바일 Lighthouse 98/100/100/100, AXO 100/100, 초기 서드파티 쿠키 0건, 자동 테스트 434건(node:test 380 + Vitest 54) 통과를 유지하고 있습니다.",
     "stack": [
       "TypeScript",
       "Cloudflare Workers",
@@ -95,7 +95,7 @@
       "TanStack Query",
       "Playwright"
     ],
-    "verified": "2026-12-28",
+    "verified": "2026-12-31",
     "screen": {
       "src": "/images/fan-journal.webp",
       "width": 1280,
