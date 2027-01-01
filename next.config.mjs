@@ -10,6 +10,7 @@ const nextConfig = async (phase) => {
       headers: {
         Authorization: `token ${process.env.GH_TOKEN}`,
       },
+      signal: AbortSignal.timeout(5000),
     });
 
     if (res.ok) {
@@ -20,10 +21,56 @@ const nextConfig = async (phase) => {
     console.error('Failed to fetch GitHub user:', error);
   }
 
+  const securityHeaders = [
+    {
+      key: 'Content-Security-Policy',
+      value: [
+        "default-src 'self'",
+        "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://unpkg.com",
+        "worker-src 'self' blob: https://unpkg.com",
+        "style-src 'self' 'unsafe-inline'",
+        "img-src 'self' data: blob: https://avatars.githubusercontent.com https://github.com https://*.github.com https://*.githubusercontent.com https://cdn.simpleicons.org https://www.google-analytics.com https://www.googletagmanager.com https:",
+        "font-src 'self' data: https://fonts.gstatic.com",
+        "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://api.github.com https://unpkg.com",
+        "frame-ancestors 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+      ].join('; '),
+    },
+    {
+      key: 'Strict-Transport-Security',
+      value: 'max-age=31536000; includeSubDomains; preload',
+    },
+    {
+      key: 'X-Frame-Options',
+      value: 'DENY',
+    },
+    {
+      key: 'X-Content-Type-Options',
+      value: 'nosniff',
+    },
+    {
+      key: 'Referrer-Policy',
+      value: 'strict-origin-when-cross-origin',
+    },
+    {
+      key: 'Permissions-Policy',
+      value: 'camera=(), microphone=(), geolocation=()',
+    },
+  ];
+
   // 2. 최종 설정 객체를 반환합니다.
   return {
     pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'md', 'mdx'],
     htmlLimitedBots: /.*/,
+    async headers() {
+      return [
+        {
+          source: '/(.*)',
+          headers: securityHeaders,
+        },
+      ];
+    },
     experimental: {
       staleTimes: {
         dynamic: 300,
