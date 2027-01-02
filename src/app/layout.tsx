@@ -16,8 +16,10 @@ import { siteUrl } from './siteMetadata';
 const username = process.env.GITHUB_USERNAME || data.githubUsername;
 const displayName = data.displayName || username;
 const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_ID?.trim() || 'G-3SJJSW4ND6';
-const googleVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim();
-const naverVerification = process.env.NAVER_SITE_VERIFICATION?.trim();
+const googleVerification =
+  process.env.GOOGLE_SITE_VERIFICATION?.trim() || 'bAh4jtN2eht-I2sar6pb9J7fM4vMXA63Jwi1-BRdzWU';
+const naverVerification =
+  process.env.NAVER_SITE_VERIFICATION?.trim() || 'be21a73abdc8180d24458a23e34f8b42bdc27d7a';
 
 /** @type {import('next').Metadata} */
 export const metadata = {
