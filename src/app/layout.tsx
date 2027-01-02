@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 
 import { Inter } from 'next/font/google';
 import LocalFont from 'next/font/local';
+import Script from 'next/script';
 
 import data from '@/shared/constants/data.json';
 import AnalyticsProvider from '@/shared/providers/AnalyticsProvider';
@@ -14,6 +15,9 @@ import { siteUrl } from './siteMetadata';
 
 const username = process.env.GITHUB_USERNAME || data.githubUsername;
 const displayName = data.displayName || username;
+const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_ID?.trim() || 'G-3SJJSW4ND6';
+const googleVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim();
+const naverVerification = process.env.NAVER_SITE_VERIFICATION?.trim();
 
 /** @type {import('next').Metadata} */
 export const metadata = {
@@ -40,6 +44,14 @@ export const metadata = {
   creator: displayName,
 
   // 4. 검색 엔진 수집 최적화
+  ...(googleVerification || naverVerification
+    ? {
+        verification: {
+          ...(googleVerification ? { google: googleVerification } : {}),
+          ...(naverVerification ? { other: { 'naver-site-verification': naverVerification } } : {}),
+        },
+      }
+    : {}),
   robots: {
     index: true,
     follow: true,
@@ -79,7 +91,7 @@ const structuredData = {
       '@id': `${siteUrl}/#profilepage`,
       url: siteUrl,
       name: `${displayName} | 프론트엔드 개발자 포트폴리오`,
-      dateModified: '2026-12-28',
+      dateModified: '2027-01-02',
       inLanguage: 'ko-KR',
       mainEntity: { '@id': `${siteUrl}/#person` },
     },
@@ -119,6 +131,13 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="ga4-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || []; function gtag(){window.dataLayer.push(arguments);} window.gtag = gtag; gtag('js', new Date()); gtag('config', '${GA_MEASUREMENT_ID}', { anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false });`}
+        </Script>
         <ThemeClientProvider>
           <AnalyticsProvider />
           <LayoutContainer>{children}</LayoutContainer>

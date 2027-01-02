@@ -21,12 +21,17 @@ const nextConfig = async (phase) => {
     console.error('Failed to fetch GitHub user:', error);
   }
 
+  const isProd = process.env.NODE_ENV === 'production';
+  const scriptSrc = isProd
+    ? "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://unpkg.com"
+    : "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://unpkg.com";
+
   const securityHeaders = [
     {
       key: 'Content-Security-Policy',
       value: [
         "default-src 'self'",
-        "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://unpkg.com",
+        scriptSrc,
         "worker-src 'self' blob: https://unpkg.com",
         "style-src 'self' 'unsafe-inline'",
         "img-src 'self' data: blob: https://avatars.githubusercontent.com https://github.com https://*.github.com https://*.githubusercontent.com https://cdn.simpleicons.org https://www.google-analytics.com https://www.googletagmanager.com https:",
